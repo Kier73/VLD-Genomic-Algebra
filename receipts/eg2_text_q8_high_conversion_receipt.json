@@ -1,0 +1,101 @@
+{
+  "absorbed_norms": {
+    "language_model.norm.weight": "language_model.embedding_projection.weight"
+  },
+  "acgt_bases": 0,
+  "acgt_exported": false,
+  "codec_summary": {
+    "ABSORBED_DPLUS": {
+      "compression_ratio_milli": 0,
+      "gtn_payload_bytes": 0,
+      "mean_cosine_ppm": 1000000,
+      "min_cosine_ppm": 1000000,
+      "params": 512,
+      "raw_bytes": 1024,
+      "tensor_count": 1
+    },
+    "EXACT_Q16": {
+      "compression_ratio_milli": 500,
+      "gtn_payload_bytes": 305248,
+      "mean_cosine_ppm": 1000000,
+      "min_cosine_ppm": 1000000,
+      "params": 76312,
+      "raw_bytes": 152624,
+      "tensor_count": 193
+    },
+    "FWHT_Q8G32": {
+      "compression_ratio_milli": 1778,
+      "gtn_payload_bytes": 304791552,
+      "mean_cosine_ppm": 999986,
+      "min_cosine_ppm": 999986,
+      "params": 270925824,
+      "raw_bytes": 541851648,
+      "tensor_count": 219
+    }
+  },
+  "compression_ratio_payload_milli": 1776,
+  "compression_ratio_scope_milli": 1775,
+  "contains_float": false,
+  "contravariant_ref_candidates": [
+    {
+      "anchor_token_id": 0,
+      "cosine_to_pad_ppm": 999999,
+      "l2_norm_q16": 65530,
+      "recommended_codec": "CONTRAVARIANT_REF",
+      "tensor": "language_model.embed_tokens.weight",
+      "token_id": 3
+    },
+    {
+      "anchor_token_id": 0,
+      "cosine_to_pad_ppm": 1000000,
+      "l2_norm_q16": 65543,
+      "recommended_codec": "CONTRAVARIANT_REF",
+      "tensor": "language_model.embed_tokens.weight",
+      "token_id": 258880
+    },
+    {
+      "anchor_token_id": 0,
+      "cosine_to_pad_ppm": 999999,
+      "l2_norm_q16": 65530,
+      "recommended_codec": "CONTRAVARIANT_REF",
+      "tensor": "language_model.embed_tokens.weight",
+      "token_id": 258881
+    },
+    {
+      "anchor_token_id": 0,
+      "cosine_to_pad_ppm": 999999,
+      "l2_norm_q16": 65528,
+      "recommended_codec": "CONTRAVARIANT_REF",
+      "tensor": "language_model.embed_tokens.weight",
+      "token_id": 258884
+    }
+  ],
+  "effective_millibits_per_param": 9012,
+  "elapsed_ms": 104435,
+  "master_istar8_u32": [
+    2370990599,
+    1536026949,
+    2776329976,
+    3590397870,
+    1461620836,
+    871386144,
+    572245423,
+    942179769
+  ],
+  "master_sha256_prefix": "b34ce81b3dc0b0b929aa030507eb4d29bf885f0e5662536b07b72abe8ea31b8c",
+  "master_val5": {
+    "sum_mod_5_12": 107687816,
+    "v5_guard": 0
+  },
+  "output_gtn": "eg2_text_q8_high.gtn",
+  "output_gtn_bytes": 305278592,
+  "peak_rss_kib": 0,
+  "profile": "q8_high",
+  "schema": "vld.genomic_algebra.gtn_conversion_receipt/1.0",
+  "scope": "text",
+  "source_file": "model.safetensors",
+  "source_file_bytes": 1488915288,
+  "source_scope_raw_bytes": 542005296,
+  "total_params": 271002648,
+  "total_tensors": 413
+}

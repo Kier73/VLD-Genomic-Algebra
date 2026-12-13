@@ -1,0 +1,119 @@
+{
+  "absorbed_norms": {
+    "language_model.norm.weight": "language_model.embedding_projection.weight"
+  },
+  "acgt_bases": 0,
+  "acgt_exported": false,
+  "codec_summary": {
+    "ABSORBED_DPLUS": {
+      "compression_ratio_milli": 0,
+      "gtn_payload_bytes": 0,
+      "mean_cosine_ppm": 1000000,
+      "min_cosine_ppm": 1000000,
+      "params": 512,
+      "raw_bytes": 1024,
+      "tensor_count": 1
+    },
+    "DUAL_CONSENSUS_Q4": {
+      "compression_ratio_milli": 1600,
+      "gtn_payload_bytes": 13107200,
+      "mean_cosine_ppm": 997661,
+      "min_cosine_ppm": 997650,
+      "params": 10485760,
+      "raw_bytes": 20971520,
+      "tensor_count": 16
+    },
+    "EXACT_Q16": {
+      "compression_ratio_milli": 500,
+      "gtn_payload_bytes": 1365088,
+      "mean_cosine_ppm": 1000000,
+      "min_cosine_ppm": 1000000,
+      "params": 341272,
+      "raw_bytes": 682544,
+      "tensor_count": 906
+    },
+    "FWHT_Q4G32": {
+      "compression_ratio_milli": 3200,
+      "gtn_payload_bytes": 202219520,
+      "mean_cosine_ppm": 995332,
+      "min_cosine_ppm": 995234,
+      "params": 323551232,
+      "raw_bytes": 647102464,
+      "tensor_count": 235
+    },
+    "FWHT_TERNARY5": {
+      "compression_ratio_milli": 5818,
+      "gtn_payload_bytes": 140935168,
+      "mean_cosine_ppm": 904657,
+      "min_cosine_ppm": 903620,
+      "params": 409993216,
+      "raw_bytes": 819986432,
+      "tensor_count": 218
+    }
+  },
+  "compression_ratio_payload_milli": 4162,
+  "compression_ratio_scope_milli": 4156,
+  "contains_float": false,
+  "contravariant_ref_candidates": [
+    {
+      "anchor_token_id": 0,
+      "cosine_to_pad_ppm": 999999,
+      "l2_norm_q16": 65530,
+      "recommended_codec": "CONTRAVARIANT_REF",
+      "tensor": "language_model.embed_tokens.weight",
+      "token_id": 3
+    },
+    {
+      "anchor_token_id": 0,
+      "cosine_to_pad_ppm": 1000000,
+      "l2_norm_q16": 65543,
+      "recommended_codec": "CONTRAVARIANT_REF",
+      "tensor": "language_model.embed_tokens.weight",
+      "token_id": 258880
+    },
+    {
+      "anchor_token_id": 0,
+      "cosine_to_pad_ppm": 999999,
+      "l2_norm_q16": 65530,
+      "recommended_codec": "CONTRAVARIANT_REF",
+      "tensor": "language_model.embed_tokens.weight",
+      "token_id": 258881
+    },
+    {
+      "anchor_token_id": 0,
+      "cosine_to_pad_ppm": 999999,
+      "l2_norm_q16": 65528,
+      "recommended_codec": "CONTRAVARIANT_REF",
+      "tensor": "language_model.embed_tokens.weight",
+      "token_id": 258884
+    }
+  ],
+  "effective_millibits_per_param": 3850,
+  "elapsed_ms": 207991,
+  "master_istar8_u32": [
+    3880501577,
+    682158309,
+    2881675806,
+    2280819938,
+    2375411767,
+    1191479554,
+    4290419627,
+    1827129570
+  ],
+  "master_sha256_prefix": "fd4955847964084c39688172b66ffaf59d529f19861a1bd21f0df7d91dee8b3b",
+  "master_val5": {
+    "sum_mod_5_12": 183546728,
+    "v5_guard": 0
+  },
+  "output_gtn": "eg2_full_hybrid_v1.gtn",
+  "output_gtn_bytes": 358250240,
+  "peak_rss_kib": 0,
+  "profile": "hybrid_v1",
+  "schema": "vld.genomic_algebra.gtn_conversion_receipt/1.0",
+  "scope": "all",
+  "source_file": "model.safetensors",
+  "source_file_bytes": 1488915288,
+  "source_scope_raw_bytes": 1488743984,
+  "total_params": 744371992,
+  "total_tensors": 1376
+}

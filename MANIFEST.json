@@ -1,0 +1,395 @@
+{
+  "contains_float": false,
+  "file_count": 77,
+  "files": [
+    {
+      "bytes": 113,
+      "path": ".gitattributes",
+      "sha256": "c0c512d7f43d899f564c34f6b59e176f501eb3c5f25a10f9cfc72f6e2972e9b2"
+    },
+    {
+      "bytes": 902,
+      "path": ".github/workflows/ci.yml",
+      "sha256": "5305a75455acdd3742315472889e1635b4312f828d1e21f0c28e19ae6b8340f5"
+    },
+    {
+      "bytes": 566,
+      "path": ".gitignore",
+      "sha256": "09d03ec9f696185035456232ab44631846fad0cb7f56788a94a39152f7594bfc"
+    },
+    {
+      "bytes": 42961,
+      "path": "apps_script/EG2_vDNA_Ribosome.gs",
+      "sha256": "6a9b6338e78fd1b93f6ce5edb457fc44f80045e8f962beaa224bee3351fe08d6"
+    },
+    {
+      "bytes": 23148,
+      "path": "archives/vld_drive_latent_compute_suite.zip",
+      "sha256": "1f3f379046c09d9bc6e4c9c76a2ad67823c41bab1ddedc4016254f160a5277a8"
+    },
+    {
+      "bytes": 5483330,
+      "path": "archives/vld_eg2_compiler_suite.zip",
+      "sha256": "9c585f5388b51170076076fe98f0327e81b0381139478573993a55c7e0e18f83"
+    },
+    {
+      "bytes": 63380,
+      "path": "archives/vld_fast_ribosome_suite.zip",
+      "sha256": "1d2be728c7f761da6ac84df16489589735f4e7fcd9005c3f2a6deafcc274e505"
+    },
+    {
+      "bytes": 15869,
+      "path": "archives/vld_formal_genomic_algebra_suite.zip",
+      "sha256": "3bcba9f35d9547f0c515f90eba7a8b2e7131fb5b1cafa654a74adab1e297f076"
+    },
+    {
+      "bytes": 37281,
+      "path": "archives/vld_gap_closure_suite.zip",
+      "sha256": "c09134541e257ec5f03cdd1f01d818a4f4646c86bcda6375958c7f63b04f38cf"
+    },
+    {
+      "bytes": 1047087,
+      "path": "archives/vld_genometensor_translation_suite.zip",
+      "sha256": "a8ff903bcf6bf75dbabade2097e3737f918addb92caf9d8a72bb985d92dcb0fa"
+    },
+    {
+      "bytes": 678550,
+      "path": "archives/vld_genomic_evolution_suite.zip",
+      "sha256": "b0ae79865e01bfdef725b1cadf72c7c7b46def2e2914565935fb4e68fb5d87ff"
+    },
+    {
+      "bytes": 34797,
+      "path": "archives/vld_multimodal_genomic_suite.zip",
+      "sha256": "307d89f1f5fb448c72cf284a7abda4a5ec880c1ed70dd4abf382324f9827c94e"
+    },
+    {
+      "bytes": 29781,
+      "path": "archives/vld_turnkey_local_gtn_kit_v1.0.zip",
+      "sha256": "c565d66776355b5725602a051faf82c32fbe40d2c9587b56a5ae83e0801f0467"
+    },
+    {
+      "bytes": 30941,
+      "path": "archives/vld_wave2_frontiers_suite.zip",
+      "sha256": "dd9548203dd46048988bb1bec7ffa29d7864a2a51fe1be008d4d6bb45eff41a9"
+    },
+    {
+      "bytes": 11623,
+      "path": "benchmarks/benchmark_eg2_oracle.py",
+      "sha256": "4a8a0fae5f0f870e4c21d54b7700dca11c2be1639c6d89a5f3924d9705b6d45c"
+    },
+    {
+      "bytes": 2029197,
+      "path": "docs/reports/00_VLD_Genomic_Algebra_Master_RD_Report.docx",
+      "sha256": "ce2a6fa7463674ed19852b60ac3ac2b3e3b21940f90cb1e834d8c10b3e5a044b"
+    },
+    {
+      "bytes": 2022883,
+      "path": "docs/reports/01_Mathematical_Foundations_AI_to_VLD_Genomic_Algebra.docx",
+      "sha256": "24a3e52575d03c2a5105ee39de592b8ee54fbc9297b139a37912c77d10b7cff2"
+    },
+    {
+      "bytes": 2577486,
+      "path": "docs/reports/02_Genomic_Tensor_Format_Spec_and_EG2_Safetensors_Anatomy.docx",
+      "sha256": "40070cac144e64e2382caa96854991b21b1f834221976899d07e307a0f29506a"
+    },
+    {
+      "bytes": 14962,
+      "path": "kernels/build_wasm.py",
+      "sha256": "85e2fb14143a83d3f81225f87064d7ec0ac677372ad1d26ed93bacba2cb40b59"
+    },
+    {
+      "bytes": 3023,
+      "path": "kernels/kernel_a_scalar_branching.c",
+      "sha256": "882947ff0e40bb9074203a84c006d83d3aab2edfe2cf2dc4da640d0aa45faf26"
+    },
+    {
+      "bytes": 5156,
+      "path": "kernels/kernel_b_branchless_scalar.c",
+      "sha256": "bdd94d4ac4adc080ab9709407e4e2c670809ff55ad8b209b9d5072115078e447"
+    },
+    {
+      "bytes": 7194,
+      "path": "kernels/kernel_c_int_simd_avx2.c",
+      "sha256": "d9a4525abce3f0eb78052fdd183de11974ee8b05d30cd6546557de7bd7bc6d7d"
+    },
+    {
+      "bytes": 16878,
+      "path": "kernels/kernel_d_v8_parity.js",
+      "sha256": "4cc6ea15ee17888bafd640a107ea2f32ef08b04e6406fafc540e2d5cf31a411b"
+    },
+    {
+      "bytes": 14321,
+      "path": "kernels/run_benchmark_and_audit.py",
+      "sha256": "4f56ff8fb80a75f9c4ba63f529579be7c8946eaac53fee498a9d95dd0bd19889"
+    },
+    {
+      "bytes": 17203,
+      "path": "kernels/vld_common.h",
+      "sha256": "82a76a4339fdf7d3eb7409ca7413059b7e31e42a8871879af618273225e034a0"
+    },
+    {
+      "bytes": 520,
+      "path": "kernels/vld_core_fwht_ternary.wasm",
+      "sha256": "18a3e3db34353f582ae6463363e903d2d0d0f1e881456921faee8d93ecbc6bd7"
+    },
+    {
+      "bytes": 5849,
+      "path": "kernels/vld_core_fwht_ternary.wat",
+      "sha256": "451f98d4fbdec5776500a300a62bc2dbf9394b02df351dffc960078644143d3a"
+    },
+    {
+      "bytes": 5928,
+      "path": "kernels/vld_pipeline.h",
+      "sha256": "dfa72a0a1930684aed438a66d25ef58b4eefb9891ce82d16f27eb1e45518aa5b"
+    },
+    {
+      "bytes": 30214,
+      "path": "lean4/verify_genomic_algebra_laws.py",
+      "sha256": "a47a981ad315eea32c6d67fe262121a74d453a4d2c6d95894fd0bf57c63a1eea"
+    },
+    {
+      "bytes": 13802,
+      "path": "lean4/VLDGenomicAlgebra.lean",
+      "sha256": "057307f5714c7389129c9dc50baf683f14ed83771ebc1d9c002335cdf2f190a4"
+    },
+    {
+      "bytes": 1063,
+      "path": "LICENSE",
+      "sha256": "9a05cf22448bc765a227a90064abcdab21c2e5a9422437a1be12cb7d83f43602"
+    },
+    {
+      "bytes": 5246,
+      "path": "native/audit_disasm.py",
+      "sha256": "6db7d2b9241bc4a327db9cbf8f32000a554bfd10243759b05aec51b7782aeabc"
+    },
+    {
+      "bytes": 3992,
+      "path": "native/build.ps1",
+      "sha256": "753e9de0fabd2f44348527823acc4b9ef27566e525d1445e3f17322ec1ad2838"
+    },
+    {
+      "bytes": 309,
+      "path": "native/disasm_audit_receipt.json",
+      "sha256": "8ea38c93a6cf4bb62a48ff52461b6b597b8bd20262a15debd48d9581c04bbe31"
+    },
+    {
+      "bytes": 38603,
+      "path": "native/gtn_codecs.h",
+      "sha256": "c5966eec5a39115ef84622a8393d95a2d663d5adfb7ca39810ddf23f6a1bc6cb"
+    },
+    {
+      "bytes": 10533,
+      "path": "native/gtn_crypto.h",
+      "sha256": "72ae8626b7b2bf785877afe501d46c9329ec1fd35c9b9fe7fc02b277a259106a"
+    },
+    {
+      "bytes": 23414,
+      "path": "native/gtn_eg2_infer.h",
+      "sha256": "75304cdfb02b246ada3bf7edf20e2d93a07a9cd54c7e649d1ac270c2e48d4801"
+    },
+    {
+      "bytes": 54143,
+      "path": "native/gtn_luts.h",
+      "sha256": "c869729f923c12196acf3c44ea3dc6076e402bef73598b2c153e9edfc76a4089"
+    },
+    {
+      "bytes": 5667,
+      "path": "native/gtn_platform.h",
+      "sha256": "26df00ea55f2114e0bc0f5537b9a2e17f19d2171915c86a8ea1664df422532b2"
+    },
+    {
+      "bytes": 24461,
+      "path": "native/gtn_runtime.c",
+      "sha256": "b3e9788dc7f8c1dff1d9356fbac8a9edcdc6f6be754300e80fbeb88a8d63d902"
+    },
+    {
+      "bytes": 1298,
+      "path": "native/Makefile",
+      "sha256": "b790f29b871afc8d5590d8ebd14e5d31857eff9f73946e548543af16b393c1af"
+    },
+    {
+      "bytes": 6911,
+      "path": "native/native_parity_receipt.json",
+      "sha256": "80a8466145aebd7e7931ac6aaac1caea2af0a7f7c2d805696b182b70a287b0c4"
+    },
+    {
+      "bytes": 3584,
+      "path": "native/README.md",
+      "sha256": "42c8409a44cfaa1dfa0a42149b21453a877f4e3a6cedc36c0b871e603bf1e856"
+    },
+    {
+      "bytes": 10479,
+      "path": "native/test_native_parity.py",
+      "sha256": "bd84ab717f1b79643e301791994e48d0ec66616fa2b069dcf408213e3455ad1d"
+    },
+    {
+      "bytes": 1071,
+      "path": "pyproject.toml",
+      "sha256": "f2b92cd0e1435931ba1609240c0071e7eafe28155279731aa61d2bf91f22f732"
+    },
+    {
+      "bytes": 13178,
+      "path": "README.md",
+      "sha256": "dcdbfa7aa8d00c3e0b5c1b7794cd4103da2c9ce4d88952da8fd8e60ea71e9eae"
+    },
+    {
+      "bytes": 9805,
+      "path": "receipts/eg2_benchmark_tokens.json",
+      "sha256": "474b36babc48e73c37e0b7a23732871d871c4870e8f6c5833aa516ae809b01a4"
+    },
+    {
+      "bytes": 3366,
+      "path": "receipts/eg2_full_hybrid_v1_conversion_receipt.json",
+      "sha256": "aec110f8689ecc8b2d7de575aab08d84b5ab0122e55f14b9036812a3a7580a8b"
+    },
+    {
+      "bytes": 84111,
+      "path": "receipts/eg2_integer_luts.json",
+      "sha256": "bf9f69eb59b236bab3fa07d351612e165dff83fe34012067bf7898f246b5d8a1"
+    },
+    {
+      "bytes": 2275,
+      "path": "receipts/eg2_real_container_integrity_receipt.json",
+      "sha256": "67fede9471b21debcfe54a57662f58e0df63569e9ac7270232ea5cd82360dbe7"
+    },
+    {
+      "bytes": 7731,
+      "path": "receipts/eg2_real_oracle_fidelity_receipt.json",
+      "sha256": "bdda05408df1ec174b3e04cacc9820b38fd5eafbeb39e81359eccf068db6621f"
+    },
+    {
+      "bytes": 3357,
+      "path": "receipts/eg2_text_hybrid_v1_conversion_receipt.json",
+      "sha256": "25e278c1776b5135c9830d6579f3c35069bfe0ff257f37635e2cc15e8671d0e5"
+    },
+    {
+      "bytes": 3089,
+      "path": "receipts/eg2_text_q4_all_conversion_receipt.json",
+      "sha256": "746e56afa00f2c7c10d36623d8f8cf428fa02fea8726b8a0ea8bbd1b2065e0ff"
+    },
+    {
+      "bytes": 2829,
+      "path": "receipts/eg2_text_q8_high_conversion_receipt.json",
+      "sha256": "22720aeb7bd2b45645b5747b5eb29cd6f06719169bf049fe79bb6d7eb67dfd48"
+    },
+    {
+      "bytes": 17171,
+      "path": "receipts/legacy/eg2_safetensors_anatomy_receipt.json",
+      "sha256": "2c036c4f5934f5d87e0caf78416bcedc668c7066aa8c156ff2f0e846eb02e827"
+    },
+    {
+      "bytes": 3748,
+      "path": "receipts/legacy/vld_drive_compute_receipt.json",
+      "sha256": "4352a3076c9b89c80ef8973dcf08c6c4dfcdf361353f422f20cdeefebd87e1d7"
+    },
+    {
+      "bytes": 8010,
+      "path": "receipts/legacy/vld_eg2_compiler_receipt.json",
+      "sha256": "08bcd66e0ead96726dcad754afd599c9bb2c77f333317c7b12042d0abd5dd0b3"
+    },
+    {
+      "bytes": 7714,
+      "path": "receipts/legacy/vld_fast_ribosome_receipt.json",
+      "sha256": "8e3f5ddac646dbfa81921ce1deb4d9fa0b84950594a540f94983aa6c8ac307ca"
+    },
+    {
+      "bytes": 4877,
+      "path": "receipts/legacy/vld_formal_algebra_receipt.json",
+      "sha256": "313989d0eb3a854f18b39822a8bd8c8c299f45218195b7200ab93ca479836815"
+    },
+    {
+      "bytes": 12230,
+      "path": "receipts/legacy/vld_gap_closure_receipt.json",
+      "sha256": "f46f08858f27334f70de6eb01822d5d04408bea573b367d4288489c47e414683"
+    },
+    {
+      "bytes": 31943,
+      "path": "receipts/legacy/vld_genometensor_translation_receipt.json",
+      "sha256": "8f18eee7b95b9c3d98680ce7bbc8f829a690f057ed757cbd40cd2df4a3547af9"
+    },
+    {
+      "bytes": 69048,
+      "path": "receipts/legacy/vld_genomic_evolution_receipt.json",
+      "sha256": "7e219da64053a80232b29529e1e561343b5ab639762bea47d073043499424bfd"
+    },
+    {
+      "bytes": 4013,
+      "path": "receipts/legacy/vld_math_verification_receipt.json",
+      "sha256": "d80057861c082aae2631b9f9ee1cd4d57917d03a0891bc6c5dee064ef4b9542f"
+    },
+    {
+      "bytes": 24874,
+      "path": "receipts/legacy/vld_multimodal_genomic_receipt.json",
+      "sha256": "c74b3e58901873164d1f655976f53522dfd066545b1904a8a1cc91296b320208"
+    },
+    {
+      "bytes": 4470,
+      "path": "receipts/legacy/vld_turnkey_local_gtn_receipt.json",
+      "sha256": "ce9f2131f49b37f2863acc5980ade5861c62507ce4b87f7f071a238634e0f9a9"
+    },
+    {
+      "bytes": 17935,
+      "path": "receipts/legacy/vld_wave2_frontiers_receipt.json",
+      "sha256": "121059f38e5b6f478775bf0afb976da8a603ad8adbfb453814b3bdc905cab6a8"
+    },
+    {
+      "bytes": 1984,
+      "path": "samples/eg2_trained_lora_gcpu_v1.0.gtn",
+      "sha256": "38e093d7ba24719ba28486a36aaab743ddf794cc75bbd6f6f534dd4232dd626c"
+    },
+    {
+      "bytes": 1040192,
+      "path": "samples/eg2_translated.gtn",
+      "sha256": "74adb8322651493280b06b08527fc09943c5593f243b38ad02ad57b40b7e005a"
+    },
+    {
+      "bytes": 927,
+      "path": "src/vld_genomic_algebra/__init__.py",
+      "sha256": "e1b3aefeae8a0a18896865371adbc9a78eb6a52d8433ed8734a95734bd7cc17b"
+    },
+    {
+      "bytes": 4597,
+      "path": "src/vld_genomic_algebra/cli.py",
+      "sha256": "01beaa9977fdf29068b6bccb16e55e9030954ac547e9ff412573552c57b327bd"
+    },
+    {
+      "bytes": 41724,
+      "path": "src/vld_genomic_algebra/compiler.py",
+      "sha256": "a1f8139b425e5d84dbe4e9e8d850bdedabe3e71eb56c0824e2fdc9d33b9bbbe0"
+    },
+    {
+      "bytes": 9943,
+      "path": "src/vld_genomic_algebra/integrity.py",
+      "sha256": "89a8379a6a1f5978f0e870f9962432a3e995a6cfc427d6409d39fdd1d59e3ef6"
+    },
+    {
+      "bytes": 4635,
+      "path": "src/vld_genomic_algebra/luts.py",
+      "sha256": "fb500d572cf6049be892a82cf0ed8e02de08b295e8c42ebdeb8dc7328b2c435c"
+    },
+    {
+      "bytes": 42187,
+      "path": "src/vld_genomic_algebra/ribosome.py",
+      "sha256": "b2018f6aa897d69ad93fe8613dc7c4cbfc6b3b66b91d11a79f6e6ec435bfcde1"
+    },
+    {
+      "bytes": 9905,
+      "path": "tests/test_genomic_algebra.py",
+      "sha256": "21daec70516dc0ac31439a9573333a2c69aad8baf806de6c3de09cbaf104a3d9"
+    },
+    {
+      "bytes": 3462,
+      "path": "verifiers/audit_receipts.mjs",
+      "sha256": "261aae5d7dea71cd082754888d5919e7982c0848dd7fc2c4ad58f568348febbc"
+    },
+    {
+      "bytes": 3809,
+      "path": "verifiers/audit_receipts.py",
+      "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
+    }
+  ],
+  "manifest_sha256": "b3f3046728bbdbbb40fbb1b48353658b2ce913a77540a4a9f1dd2d68ee5ec5c5",
+  "max_file_bytes": 5483330,
+  "schema": "vld.genomic_algebra.repo_manifest/1.0",
+  "total_bytes": 15954858
+}
