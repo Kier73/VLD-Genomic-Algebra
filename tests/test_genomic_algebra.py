@@ -1,0 +1,248 @@
+"""Unit and integration tests for VLD Genomic-Algebra."""
+
+from __future__ import annotations
+
+import ast
+import json
+import math
+import struct
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from vld_genomic_algebra.compiler import compile_safetensors_to_gtn
+from vld_genomic_algebra.integrity import (
+    CODEC_ABSORBED_DPLUS,
+    CODEC_EXACT_Q16,
+    CODEC_FWHT_Q4G32,
+    CODEC_FWHT_Q8G32,
+    CODEC_FWHT_TERNARY5,
+    IStar8State,
+    Val5State,
+    bytes_to_acgt,
+)
+from vld_genomic_algebra.luts import load_integer_luts
+from vld_genomic_algebra.ribosome import (
+    _apply_rope_q16,
+    _div_round_nearest,
+    _exp_neg_q16,
+    _fwht_int32_vec,
+    _gelu_tanh_q16_vec,
+    _ifwht_int32_vec,
+    _isqrt64,
+    _q16_mul,
+    _rademacher_signs_int32,
+    _rmsnorm_q16_vec,
+    bench_gtn,
+    tamper_test_gtn,
+    verify_gtn,
+)
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _f32_to_bf16_bytes(arr: np.ndarray) -> bytes:
+    u32 = arr.astype("<f4", copy=False).view(np.uint32)
+    rounding = ((u32 >> 16) & 1) + 0x7FFF
+    return ((u32 + rounding) >> 16).astype("<u2").tobytes()
+
+
+def _write_synthetic_safetensors(path: Path) -> None:
+    rng = np.random.default_rng(20261213)
+    specs = [
+        # 0-D scalar (audio clipped-linear bound)
+        ("audio_tower.layers.0.feed_forward1.ffw_layer_1.input_max", "BF16", np.array(12.8125, dtype=np.float32)),
+        # 1-D layer_scalar & norms
+        ("language_model.layers.0.layer_scalar", "BF16", np.array([0.390625], dtype=np.float32)),
+        ("language_model.layers.0.input_layernorm.weight", "BF16", rng.uniform(0.5, 5.0, size=(512,)).astype(np.float32)),
+        # 3-D small conv kernel
+        ("audio_tower.layers.0.lconv1d.depthwise_conv1d.weight", "BF16", rng.normal(0.0, 0.05, size=(16, 1, 5)).astype(np.float32)),
+        # Embed tokens with collinear soft token
+        ("language_model.embed_tokens.weight", "BF16", rng.normal(0.0, 0.044, size=(64, 512)).astype(np.float32)),
+        # Sliding & full attention
+        ("language_model.layers.0.self_attn.q_proj.weight", "BF16", rng.normal(0.0, 0.038, size=(1024, 512)).astype(np.float32)),
+        ("language_model.layers.5.self_attn.q_proj.weight", "BF16", rng.normal(0.0, 0.036, size=(2048, 512)).astype(np.float32)),
+        # FFN
+        ("language_model.layers.0.mlp.gate_proj.weight", "BF16", rng.normal(0.0, 0.032, size=(512, 512)).astype(np.float32)),
+        # Final norm + embedding_projection (Theorem D+ pair)
+        ("language_model.norm.weight", "BF16", rng.uniform(1.0, 16.0, size=(512,)).astype(np.float32)),
+        ("language_model.embedding_projection.weight", "BF16", rng.normal(0.0, 0.8, size=(768, 512)).astype(np.float32)),
+    ]
+    # Make token 10 collinear with token 0 (<pad>)
+    emb = specs[4][2]
+    emb /= np.linalg.norm(emb, axis=1, keepdims=True)
+    emb[10] = emb[0] + rng.normal(0.0, 0.002, size=(512,)).astype(np.float32)
+    emb[10] /= np.linalg.norm(emb[10])
+
+    header = {"__metadata__": {"format": "pt"}}
+    chunks = []
+    off = 0
+    for name, dtype, arr in specs:
+        raw = _f32_to_bf16_bytes(arr)
+        header[name] = {
+            "dtype": dtype,
+            "shape": list(arr.shape),
+            "data_offsets": [off, off + len(raw)],
+        }
+        chunks.append(raw)
+        off += len(raw)
+    hdr_bytes = json.dumps(header, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    with open(path, "wb") as f:
+        f.write(struct.pack("<Q", len(hdr_bytes)))
+        f.write(hdr_bytes)
+        for ch in chunks:
+            f.write(ch)
+
+
+def test_zero_float_ast_purity_of_runtime_modules():
+    """Verify ribosome.py and integrity.py contain ZERO floating-point AST nodes or float ops."""
+    for mod_name in ("ribosome.py", "integrity.py"):
+        src = (REPO_ROOT / "src" / "vld_genomic_algebra" / mod_name).read_text(encoding="utf-8")
+        tree = ast.parse(src, filename=mod_name)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and isinstance(node.value, float):
+                pytest.fail(f"{mod_name}:{node.lineno} contains float literal {node.value!r}")
+            if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+                pytest.fail(f"{mod_name}:{node.lineno} contains true float division `/`")
+            if isinstance(node, ast.Name) and node.id in ("float", "float16", "float32", "float64"):
+                pytest.fail(f"{mod_name}:{node.lineno} references float symbol {node.id!r}")
+            if isinstance(node, ast.Attribute) and node.attr in (
+                "float", "float16", "float32", "float64", "sin", "cos", "exp", "tanh", "sqrt"
+            ):
+                pytest.fail(f"{mod_name}:{node.lineno} references float attribute {node.attr!r}")
+
+
+def test_istar8_unimodularity_and_val5():
+    st = IStar8State()
+    v5 = Val5State()
+    data = bytes(range(256)) * 3
+    st.update(data)
+    v5.update(data)
+    assert st.verify_unimodular()
+    assert len(st.digest_u32()) == 8
+    assert len(st.digest_folded_u16_bytes()) == 16
+    assert 0 <= v5.acc < 5**12
+    assert 0 <= v5.v5_guard() <= 12
+    # Non-commutativity check
+    st_rev = IStar8State()
+    st_rev.update(data[::-1])
+    assert st.digest_u32() != st_rev.digest_u32()
+    # Base-4 bijection check
+    acgt = bytes_to_acgt(b"\x00\x55\xAA\xFF")
+    assert acgt == b"AAAACCCCGGGGTTTT"
+
+
+def test_fwht256_involutory_and_integer_primitives():
+    signs = _rademacher_signs_int32(256, np.uint32(0x5A17D001))
+    rng = np.random.default_rng(7)
+    x = rng.integers(-65536, 65536, size=256, dtype=np.int32)
+    xh = _fwht_int32_vec(x, 256, signs)
+    xr = _ifwht_int32_vec(xh, 256, signs)
+    # 4 stages of >> 1 in each direction yields at most ~16 LSB truncation diff (<= 2.5e-4 in Q16.16)
+    assert int(np.max(np.abs(x.astype(np.int64) - xr.astype(np.int64)))) <= 16
+
+    for val in (0, 1, 2, 15, 16, 65536, 10**12, (1 << 60) - 1):
+        assert int(_isqrt64(np.uint64(val))) == math.isqrt(val)
+
+    assert int(_div_round_nearest(np.int64(7), np.int64(2))) == 4
+    assert int(_div_round_nearest(np.int64(-7), np.int64(2))) == -4
+    assert int(_q16_mul(np.int32(65536), np.int32(32768))) == 32768
+
+
+def test_integer_luts_accuracy():
+    luts = load_integer_luts()
+    # GELU_tanh accuracy check
+    xs = np.linspace(-6.0, 6.0, 200)
+    xs_q16 = np.rint(xs * 65536.0).astype(np.int32)
+    ys_q16 = _gelu_tanh_q16_vec(xs_q16, luts["gelu_lut"])
+    ys_ref = 0.5 * xs * (1.0 + np.tanh(math.sqrt(2.0 / math.pi) * (xs + 0.044715 * xs**3)))
+    assert float(np.max(np.abs(ys_q16 / 65536.0 - ys_ref))) < 1e-4
+
+    # exp(-t) accuracy check
+    for t in np.linspace(0.0, 11.5, 100):
+        d = np.int64(-round(t * 65536.0))
+        got = int(_exp_neg_q16(d, luts["exp_neg_lut"])) / 65536.0
+        assert abs(got - math.exp(-t)) < 1e-4
+
+    # RMSNorm accuracy check
+    rng = np.random.default_rng(42)
+    v = rng.normal(0.0, 1.5, size=512).astype(np.float64)
+    w = rng.uniform(0.2, 8.0, size=512).astype(np.float64)
+    v_q16 = np.rint(v * 65536.0).astype(np.int32)
+    w_q16 = np.rint(w * 65536.0).astype(np.int32)
+    out_q16 = _rmsnorm_q16_vec(v_q16, w_q16, True, np.int64(4295))
+    ref = (v / math.sqrt(float(np.mean(v**2)) + 1e-6)) * w
+    assert float(np.max(np.abs(out_q16 / 65536.0 - ref))) < 5e-4
+
+    # RoPE accuracy check (position 17, head_dim=256, theta=10000)
+    xh = rng.normal(0.0, 1.0, size=(4, 2, 256)).astype(np.float64)
+    xh_q16 = np.rint(xh * 65536.0).astype(np.int32)
+    rot_q16 = _apply_rope_q16(xh_q16, luts["inv_freq_sliding_q40"], luts["cos_turn_lut"])
+    inv_f = 1.0 / (10000.0 ** (np.arange(0, 256, 2) / 256.0))
+    for pos in range(4):
+        ang = pos * inv_f
+        c, s = np.cos(ang), np.sin(ang)
+        x1, x2 = xh[pos, :, :128], xh[pos, :, 128:]
+        r1 = x1 * c - x2 * s
+        r2 = x2 * c + x1 * s
+        ref_r = np.concatenate([r1, r2], axis=-1)
+        assert float(np.max(np.abs(rot_q16[pos] / 65536.0 - ref_r))) < 2e-4
+
+
+@pytest.mark.parametrize("profile", ["hybrid_v1", "q4_all", "q8_high"])
+def test_compile_verify_tamper_and_dual_audit(tmp_path: Path, profile: str):
+    st_path = tmp_path / "syn_eg2.safetensors"
+    gtn_path = tmp_path / f"syn_eg2_{profile}.gtn"
+    rec_path = tmp_path / f"syn_eg2_{profile}_receipt.json"
+    _write_synthetic_safetensors(st_path)
+
+    rec = compile_safetensors_to_gtn(
+        input_path=st_path,
+        output_path=gtn_path,
+        profile=profile,
+        scope="all",
+        receipt_path=rec_path,
+    )
+    assert rec["contains_float"] is False
+    assert rec["total_tensors"] == 10
+    assert rec["absorbed_norms"] == {
+        "language_model.norm.weight": "language_model.embedding_projection.weight"
+    }
+    assert "EXACT_Q16" in rec["codec_summary"]
+    assert rec["codec_summary"]["EXACT_Q16"]["tensor_count"] == 4
+    assert len(rec["contravariant_ref_candidates"]) >= 1
+
+    # Verify container
+    ver = verify_gtn(gtn_path, check_loci=True)
+    assert ver["passed"] is True
+    assert ver["loci_count"] == 10
+
+    # Tamper test: 100% 1-bit flip refusal
+    tam = tamper_test_gtn(gtn_path, max_loci=0)
+    assert tam["passed"] is True
+    assert tam["detected"] == tam["trials"]
+    assert tam["detection_rate_ppm"] == 1_000_000
+
+    # Parity benchmark
+    bn = bench_gtn(gtn_path)
+    assert bn["loci_evaluated"] == 9  # 10 total - 1 ABSORBED_DPLUS
+    assert len(bn["parity_sha256"]) == 64
+
+    # Dual zero-float receipt auditors (Python + Node.js)
+    p_py = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "verifiers" / "audit_receipts.py"), str(rec_path)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert "[AUDIT PASS]" in p_py.stdout
+    p_js = subprocess.run(
+        ["node", str(REPO_ROOT / "verifiers" / "audit_receipts.mjs"), str(rec_path)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert "[AUDIT PASS]" in p_js.stdout
