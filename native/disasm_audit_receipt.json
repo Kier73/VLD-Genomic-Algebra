@@ -1,0 +1,13 @@
+{
+  "abi_xmm_bitbag_move_count": 207,
+  "abi_xmm_bitbag_moves": {
+    "vmovaps": 190,
+    "vmovups": 17
+  },
+  "avx_int_simd_instructions": 963,
+  "contains_float": false,
+  "fp_compute_instruction_count": 0,
+  "fp_hits_sample": [],
+  "total_instructions": 14006,
+  "zero_float_verified": true
+}
