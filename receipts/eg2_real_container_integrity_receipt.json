@@ -1,0 +1,63 @@
+{
+  "all_passed": true,
+  "containers": {
+    "eg2_full_hybrid_v1.gtn": {
+      "detection_rate_ppm": 1000000,
+      "elapsed_ms": 98134,
+      "exhaustive_1bit_tamper_detected": 4123,
+      "exhaustive_1bit_tamper_trials": 4123,
+      "file_bytes": 358250240,
+      "loci_count": 1376,
+      "master_sha256": "fd4955847964084c39688172b66ffaf59d529f19861a1bd21f0df7d91dee8b3b",
+      "native_avx2_full_algebraic_verify_passed": true,
+      "passed": true,
+      "profile": "hybrid_v1",
+      "python_header_sha_verify_passed": true,
+      "scope": "all"
+    },
+    "eg2_text_hybrid_v1.gtn": {
+      "detection_rate_ppm": 1000000,
+      "elapsed_ms": 46397,
+      "exhaustive_1bit_tamper_detected": 1240,
+      "exhaustive_1bit_tamper_trials": 1240,
+      "file_bytes": 149827840,
+      "loci_count": 413,
+      "master_sha256": "d69c61f522f70ac3a61940a6e3f1f74470b3331d34602752af3b37fe3d49d5d4",
+      "native_avx2_full_algebraic_verify_passed": true,
+      "passed": true,
+      "profile": "hybrid_v1",
+      "python_header_sha_verify_passed": true,
+      "scope": "text"
+    },
+    "eg2_text_q4_all.gtn": {
+      "detection_rate_ppm": 1000000,
+      "elapsed_ms": 54591,
+      "exhaustive_1bit_tamper_detected": 1240,
+      "exhaustive_1bit_tamper_trials": 1240,
+      "file_bytes": 176615360,
+      "loci_count": 413,
+      "master_sha256": "c6853854ba23963de8e81fc345c1578661445c4d7c15a88bc901140323b15196",
+      "native_avx2_full_algebraic_verify_passed": true,
+      "passed": true,
+      "profile": "q4_all",
+      "python_header_sha_verify_passed": true,
+      "scope": "text"
+    },
+    "eg2_text_q8_high.gtn": {
+      "detection_rate_ppm": 1000000,
+      "elapsed_ms": 84347,
+      "exhaustive_1bit_tamper_detected": 1237,
+      "exhaustive_1bit_tamper_trials": 1237,
+      "file_bytes": 305278592,
+      "loci_count": 413,
+      "master_sha256": "b34ce81b3dc0b0b929aa030507eb4d29bf885f0e5662536b07b72abe8ea31b8c",
+      "native_avx2_full_algebraic_verify_passed": true,
+      "passed": true,
+      "profile": "q8_high",
+      "python_header_sha_verify_passed": true,
+      "scope": "text"
+    }
+  },
+  "contains_float": false,
+  "schema": "vld.genomic_algebra.real_container_integrity_receipt/1.0"
+}
