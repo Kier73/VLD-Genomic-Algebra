@@ -1,0 +1,865 @@
+{
+  "schema": "vld.wave2.genometensor-translation-receipt/2.0",
+  "date": "2026-12-13",
+  "target_drive_folder_id": "13rqG1xMKDsENbK3AQGNPFM6w38iUJns1",
+  "c11_binary_audit": {
+    "compiler_flags": "gcc -O3 -std=c11 -Wall -Wextra -mno-sse -mno-sse2 -mno-avx -mno-80387",
+    "objdump_fp_instruction_count": 0,
+    "binary_sha256": "f39d2317c793f157eaa1bc2b6cc4ae3630d80efb01e3c0771bcea6ac0e954b6f"
+  },
+  "tamper_detection_aggregate": {
+    "total_1bit_flip_trials": 11360,
+    "caught_by_holonomy_and_padic5": 11360,
+    "detection_rate_pct": 100.0
+  },
+  "verified_parity": {
+    "eg2_trained_lora_gcpu_v1.0.safetensors": {
+      "gtn_file": "eg2_trained_lora_gcpu_v1.0.gtn",
+      "gtn_bytes": 1984,
+      "gtn_sha256": "38e093d7ba24719ba28486a36aaab743ddf794cc75bbd6f6f534dd4232dd626c",
+      "python_int32_inference_sha256": "1c62824dea60a73e6f2dde7daffd467042b5be315abc456b75d26573c806889f",
+      "c11_int32_inference_sha256": "1c62824dea60a73e6f2dde7daffd467042b5be315abc456b75d26573c806889f",
+      "bit_exact_parity": true,
+      "all_loci_64b_aligned": true,
+      "seals_verified": true,
+      "tamper_1bit_trials": 1024,
+      "tamper_caught_holonomy": 1024,
+      "tamper_caught_padic5": 1024,
+      "tamper_caught_either": 1024
+    },
+    "eg2_procedural_expanded_v1.1.safetensors": {
+      "gtn_file": "eg2_procedural_expanded_v1.1.gtn",
+      "gtn_bytes": 43072,
+      "gtn_sha256": "e0d44d7ad9a4d8fb93715722b5852238a0e13b655cc49debe215eca3f7d4f117",
+      "python_int32_inference_sha256": "35fa356142936e755d948ce36570b5cca989235eb01c4ac2b070e0d4b44f9bb8",
+      "c11_int32_inference_sha256": "35fa356142936e755d948ce36570b5cca989235eb01c4ac2b070e0d4b44f9bb8",
+      "bit_exact_parity": true,
+      "all_loci_64b_aligned": true,
+      "seals_verified": true,
+      "tamper_1bit_trials": 6240,
+      "tamper_caught_holonomy": 6240,
+      "tamper_caught_padic5": 6240,
+      "tamper_caught_either": 6240
+    },
+    "eg2_source_copy.safetensors": {
+      "gtn_file": "eg2_translated.gtn",
+      "gtn_bytes": 1040192,
+      "gtn_sha256": "74adb8322651493280b06b08527fc09943c5593f243b38ad02ad57b40b7e005a",
+      "python_int32_inference_sha256": "50dac62ec814c0f56b0c32110375991f950e2aa68665dc626b37fc5217b437f0",
+      "c11_int32_inference_sha256": "50dac62ec814c0f56b0c32110375991f950e2aa68665dc626b37fc5217b437f0",
+      "bit_exact_parity": true,
+      "all_loci_64b_aligned": true,
+      "seals_verified": true,
+      "tamper_1bit_trials": 4096,
+      "tamper_caught_holonomy": 4096,
+      "tamper_caught_padic5": 4096,
+      "tamper_caught_either": 4096
+    }
+  },
+  "translations": {
+    "eg2_trained_lora_gcpu_v1.0.safetensors": {
+      "source_file": "eg2_trained_lora_gcpu_v1.0.safetensors",
+      "source_bytes": 4559,
+      "source_sha256": "07df824d2c5d565f4ee0eb4249b1a909859b2c966ac01a9dec3e3fa2a3225189",
+      "pass1": {
+        "path": "/tmp/vld_wave2_gtn/outputs/eg2_trained_lora_gcpu_v1.0.pass1.gtn",
+        "bytes": 2880,
+        "ratio_vs_src": 1.583,
+        "sha256": "d153c001231f6b0c4e7cf31c2b8438607f000be32faffb57e434a03e83992932",
+        "tensors": {
+          "lora_A": {
+            "cosine": 0.9999751481327777,
+            "mse": 6.057098718599552e-07,
+            "rmse": 0.0007782736484424712,
+            "max_abs_err": 0.001352548599243164,
+            "orig_bytes": 2048,
+            "gtn_bytes": 1024,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "lora_B": {
+            "cosine": 0.9999809554209267,
+            "mse": 6.429023872989159e-08,
+            "rmse": 0.00025355519858581406,
+            "max_abs_err": 0.00043404102325439453,
+            "orig_bytes": 2048,
+            "gtn_bytes": 1024,
+            "codec": "PASS1_INT8_DIRECT"
+          }
+        }
+      },
+      "pass2": {
+        "path": "/tmp/vld_wave2_gtn/outputs/eg2_trained_lora_gcpu_v1.0.gtn",
+        "bytes": 1984,
+        "ratio_vs_src": 2.2979,
+        "ratio_vs_pass1": 1.4516,
+        "sha256": "38e093d7ba24719ba28486a36aaab743ddf794cc75bbd6f6f534dd4232dd626c",
+        "acgt_path": "/tmp/vld_wave2_gtn/outputs/eg2_trained_lora_gcpu_v1.0.gtn.acgt",
+        "acgt_chars": 7936,
+        "acgt_roundtrip_ok": true,
+        "dplus_absorbed_pairs": {},
+        "tensors": {
+          "lora_A": {
+            "cosine": 0.9951799451301788,
+            "mse": 0.00011859068014538621,
+            "rmse": 0.010889934809051255,
+            "max_abs_err": 0.034245967864990234,
+            "orig_bytes": 2048,
+            "gtn_bytes": 576,
+            "codec": "FWHT_Q4G32"
+          },
+          "lora_B": {
+            "cosine": 0.9948894161024061,
+            "mse": 1.731679837735367e-05,
+            "rmse": 0.004161345741145966,
+            "max_abs_err": 0.013723611831665039,
+            "orig_bytes": 2048,
+            "gtn_bytes": 576,
+            "codec": "FWHT_Q4G32"
+          }
+        },
+        "py_int32_verify": {
+          "file_sha256": "38e093d7ba24719ba28486a36aaab743ddf794cc75bbd6f6f534dd4232dd626c",
+          "inference_sha256": "1c62824dea60a73e6f2dde7daffd467042b5be315abc456b75d26573c806889f",
+          "loci": [
+            {
+              "name": "lora_A",
+              "codec": "FWHT_Q4G32",
+              "rows": 8,
+              "cols": 128,
+              "y_sha256": "625de996f4c83ec6dad33030e5fef9ccfa6f2bad158b0dbe19cf3d764f32fd73"
+            },
+            {
+              "name": "lora_B",
+              "codec": "FWHT_Q4G32",
+              "rows": 128,
+              "cols": 8,
+              "y_sha256": "47fb51b4d39ebf14dead5f9411e297b9aeed8ffe2bc062bada9da8438df2161f"
+            }
+          ]
+        }
+      }
+    },
+    "eg2_procedural_expanded_v1.1.safetensors": {
+      "source_file": "eg2_procedural_expanded_v1.1.safetensors",
+      "source_bytes": 301918,
+      "source_sha256": "475513bd8aa5ef08f4dfa9e13e7f9321c05c298a4d6f2f27869e67998d9dd1f4",
+      "pass1": {
+        "path": "/tmp/vld_wave2_gtn/outputs/eg2_procedural_expanded_v1.1.pass1.gtn",
+        "bytes": 155072,
+        "ratio_vs_src": 1.947,
+        "sha256": "f5aee3f4dd89dba9084be3ce1abe7f0f07ae31617dbebb982f49e0972b21aca8",
+        "tensors": {
+          "eg2_g_cpu.base_weight": {
+            "cosine": 0.9999999999999999,
+            "mse": 8.881784197001252e-16,
+            "rmse": 2.9802322387695312e-08,
+            "max_abs_err": 4.76837158203125e-07,
+            "orig_bytes": 65536,
+            "gtn_bytes": 32768,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "eg2_g_cpu.lora_A": {
+            "cosine": 0.9999808100130856,
+            "mse": 2.1266073794348056e-06,
+            "rmse": 0.0014582891960906812,
+            "max_abs_err": 0.002582550048828125,
+            "orig_bytes": 3072,
+            "gtn_bytes": 1536,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "eg2_g_cpu.lora_B": {
+            "cosine": 0.9999843376266347,
+            "mse": 1.3128562539136783e-06,
+            "rmse": 0.0011457993951445769,
+            "max_abs_err": 0.0027979612350463867,
+            "orig_bytes": 6144,
+            "gtn_bytes": 3072,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "eg2_g_cpu.norm.weight": {
+            "cosine": 1.0,
+            "mse": 0.0,
+            "rmse": 0.0,
+            "max_abs_err": 0.0,
+            "orig_bytes": 256,
+            "gtn_bytes": 128,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "eg2_hardware_rtl.base_weight": {
+            "cosine": 0.9999999999999999,
+            "mse": 8.881784197001252e-16,
+            "rmse": 2.9802322387695312e-08,
+            "max_abs_err": 4.76837158203125e-07,
+            "orig_bytes": 65536,
+            "gtn_bytes": 32768,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "eg2_hardware_rtl.lora_A": {
+            "cosine": 0.9999768831828341,
+            "mse": 2.6988995516045535e-06,
+            "rmse": 0.0016428327826058724,
+            "max_abs_err": 0.0027669668197631836,
+            "orig_bytes": 3072,
+            "gtn_bytes": 1536,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "eg2_hardware_rtl.lora_B": {
+            "cosine": 0.9999831805953591,
+            "mse": 1.4456915919530688e-06,
+            "rmse": 0.0012023691579348952,
+            "max_abs_err": 0.0029064416885375977,
+            "orig_bytes": 6144,
+            "gtn_bytes": 3072,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "eg2_hardware_rtl.norm.weight": {
+            "cosine": 1.0,
+            "mse": 0.0,
+            "rmse": 0.0,
+            "max_abs_err": 0.0,
+            "orig_bytes": 256,
+            "gtn_bytes": 128,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "eg2_sheaf_algebra.base_weight": {
+            "cosine": 0.9999999999999999,
+            "mse": 8.881784197001252e-16,
+            "rmse": 2.9802322387695312e-08,
+            "max_abs_err": 4.76837158203125e-07,
+            "orig_bytes": 65536,
+            "gtn_bytes": 32768,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "eg2_sheaf_algebra.lora_A": {
+            "cosine": 0.9999786887953125,
+            "mse": 2.128809419107517e-06,
+            "rmse": 0.0014590440086260307,
+            "max_abs_err": 0.002521514892578125,
+            "orig_bytes": 3072,
+            "gtn_bytes": 1536,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "eg2_sheaf_algebra.lora_B": {
+            "cosine": 0.9999830653560188,
+            "mse": 1.2478010592611073e-06,
+            "rmse": 0.0011170501596889494,
+            "max_abs_err": 0.0026894807815551758,
+            "orig_bytes": 6144,
+            "gtn_bytes": 3072,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "eg2_sheaf_algebra.norm.weight": {
+            "cosine": 1.0,
+            "mse": 0.0,
+            "rmse": 0.0,
+            "max_abs_err": 0.0,
+            "orig_bytes": 256,
+            "gtn_bytes": 128,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "eg2_vl_core.base_weight": {
+            "cosine": 0.9999999999999999,
+            "mse": 8.881784197001252e-16,
+            "rmse": 2.9802322387695312e-08,
+            "max_abs_err": 4.76837158203125e-07,
+            "orig_bytes": 65536,
+            "gtn_bytes": 32768,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "eg2_vl_core.lora_A": {
+            "cosine": 0.9999743713349303,
+            "mse": 2.110711954643e-06,
+            "rmse": 0.0014528289488590872,
+            "max_abs_err": 0.002536773681640625,
+            "orig_bytes": 3072,
+            "gtn_bytes": 1536,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "eg2_vl_core.lora_B": {
+            "cosine": 0.9999805236543456,
+            "mse": 1.219841639060748e-06,
+            "rmse": 0.0011044644127633757,
+            "max_abs_err": 0.002751469612121582,
+            "orig_bytes": 6144,
+            "gtn_bytes": 3072,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "eg2_vl_core.norm.weight": {
+            "cosine": 1.0,
+            "mse": 0.0,
+            "rmse": 0.0,
+            "max_abs_err": 0.0,
+            "orig_bytes": 256,
+            "gtn_bytes": 128,
+            "codec": "PASS1_INT8_DIRECT"
+          }
+        }
+      },
+      "pass2": {
+        "path": "/tmp/vld_wave2_gtn/outputs/eg2_procedural_expanded_v1.1.gtn",
+        "bytes": 43072,
+        "ratio_vs_src": 7.0096,
+        "ratio_vs_pass1": 3.6003,
+        "sha256": "e0d44d7ad9a4d8fb93715722b5852238a0e13b655cc49debe215eca3f7d4f117",
+        "acgt_path": "/tmp/vld_wave2_gtn/outputs/eg2_procedural_expanded_v1.1.gtn.acgt",
+        "acgt_chars": 172288,
+        "acgt_roundtrip_ok": true,
+        "dplus_absorbed_pairs": {
+          "eg2_g_cpu.norm.weight": "eg2_g_cpu.base_weight",
+          "eg2_hardware_rtl.norm.weight": "eg2_hardware_rtl.base_weight",
+          "eg2_sheaf_algebra.norm.weight": "eg2_sheaf_algebra.base_weight",
+          "eg2_vl_core.norm.weight": "eg2_vl_core.base_weight"
+        },
+        "tensors": {
+          "eg2_g_cpu.base_weight": {
+            "cosine": 0.9999999999999998,
+            "mse": 0.0,
+            "rmse": 0.0,
+            "max_abs_err": 0.0,
+            "orig_bytes": 65536,
+            "gtn_bytes": 6912,
+            "codec": "FWHT_TERNARY5+DPLUS"
+          },
+          "eg2_g_cpu.lora_A": {
+            "cosine": 0.9954116550988265,
+            "mse": 0.0005085649052881443,
+            "rmse": 0.02255138366682063,
+            "max_abs_err": 0.0848691463470459,
+            "orig_bytes": 3072,
+            "gtn_bytes": 864,
+            "codec": "FWHT_Q4G32"
+          },
+          "eg2_g_cpu.lora_B": {
+            "cosine": 0.9946723298628747,
+            "mse": 0.0004509355112682911,
+            "rmse": 0.021235242199426196,
+            "max_abs_err": 0.10002517700195312,
+            "orig_bytes": 6144,
+            "gtn_bytes": 1728,
+            "codec": "FWHT_Q4G32"
+          },
+          "eg2_g_cpu.norm.weight": {
+            "cosine": 1.0,
+            "mse": 0.0,
+            "rmse": 0.0,
+            "max_abs_err": 0.0,
+            "orig_bytes": 256,
+            "gtn_bytes": 0,
+            "codec": "ABSORBED_DPLUS->eg2_g_cpu.base_weight"
+          },
+          "eg2_hardware_rtl.base_weight": {
+            "cosine": 0.9999999999999998,
+            "mse": 0.0,
+            "rmse": 0.0,
+            "max_abs_err": 0.0,
+            "orig_bytes": 65536,
+            "gtn_bytes": 6912,
+            "codec": "FWHT_TERNARY5+DPLUS"
+          },
+          "eg2_hardware_rtl.lora_A": {
+            "cosine": 0.9949632513279355,
+            "mse": 0.0005989819928178264,
+            "rmse": 0.02447410862151728,
+            "max_abs_err": 0.10858392715454102,
+            "orig_bytes": 3072,
+            "gtn_bytes": 864,
+            "codec": "FWHT_Q4G32"
+          },
+          "eg2_hardware_rtl.lora_B": {
+            "cosine": 0.9949119721723702,
+            "mse": 0.00044234946536194736,
+            "rmse": 0.021032105585555322,
+            "max_abs_err": 0.09604787826538086,
+            "orig_bytes": 6144,
+            "gtn_bytes": 1728,
+            "codec": "FWHT_Q4G32"
+          },
+          "eg2_hardware_rtl.norm.weight": {
+            "cosine": 1.0,
+            "mse": 0.0,
+            "rmse": 0.0,
+            "max_abs_err": 0.0,
+            "orig_bytes": 256,
+            "gtn_bytes": 0,
+            "codec": "ABSORBED_DPLUS->eg2_hardware_rtl.base_weight"
+          },
+          "eg2_sheaf_algebra.base_weight": {
+            "cosine": 0.9999999999999998,
+            "mse": 0.0,
+            "rmse": 0.0,
+            "max_abs_err": 0.0,
+            "orig_bytes": 65536,
+            "gtn_bytes": 6912,
+            "codec": "FWHT_TERNARY5+DPLUS"
+          },
+          "eg2_sheaf_algebra.lora_A": {
+            "cosine": 0.9955667838521888,
+            "mse": 0.000443803749587246,
+            "rmse": 0.021066650174796326,
+            "max_abs_err": 0.07717669010162354,
+            "orig_bytes": 3072,
+            "gtn_bytes": 864,
+            "codec": "FWHT_Q4G32"
+          },
+          "eg2_sheaf_algebra.lora_B": {
+            "cosine": 0.994295515997169,
+            "mse": 0.0004266848195608001,
+            "rmse": 0.020656350586703356,
+            "max_abs_err": 0.10763716697692871,
+            "orig_bytes": 6144,
+            "gtn_bytes": 1728,
+            "codec": "FWHT_Q4G32"
+          },
+          "eg2_sheaf_algebra.norm.weight": {
+            "cosine": 1.0,
+            "mse": 0.0,
+            "rmse": 0.0,
+            "max_abs_err": 0.0,
+            "orig_bytes": 256,
+            "gtn_bytes": 0,
+            "codec": "ABSORBED_DPLUS->eg2_sheaf_algebra.base_weight"
+          },
+          "eg2_vl_core.base_weight": {
+            "cosine": 0.9999999999999998,
+            "mse": 0.0,
+            "rmse": 0.0,
+            "max_abs_err": 0.0,
+            "orig_bytes": 65536,
+            "gtn_bytes": 6912,
+            "codec": "FWHT_TERNARY5+DPLUS"
+          },
+          "eg2_vl_core.lora_A": {
+            "cosine": 0.9950324885572713,
+            "mse": 0.0004121842553648965,
+            "rmse": 0.02030232142797706,
+            "max_abs_err": 0.08804512023925781,
+            "orig_bytes": 3072,
+            "gtn_bytes": 864,
+            "codec": "FWHT_Q4G32"
+          },
+          "eg2_vl_core.lora_B": {
+            "cosine": 0.9955687398356823,
+            "mse": 0.00027972468511220744,
+            "rmse": 0.016724971901686633,
+            "max_abs_err": 0.08539128303527832,
+            "orig_bytes": 6144,
+            "gtn_bytes": 1728,
+            "codec": "FWHT_Q4G32"
+          },
+          "eg2_vl_core.norm.weight": {
+            "cosine": 1.0,
+            "mse": 0.0,
+            "rmse": 0.0,
+            "max_abs_err": 0.0,
+            "orig_bytes": 256,
+            "gtn_bytes": 0,
+            "codec": "ABSORBED_DPLUS->eg2_vl_core.base_weight"
+          }
+        },
+        "py_int32_verify": {
+          "file_sha256": "e0d44d7ad9a4d8fb93715722b5852238a0e13b655cc49debe215eca3f7d4f117",
+          "inference_sha256": "35fa356142936e755d948ce36570b5cca989235eb01c4ac2b070e0d4b44f9bb8",
+          "loci": [
+            {
+              "name": "eg2_g_cpu.base_weight",
+              "codec": "FWHT_TERNARY5",
+              "rows": 256,
+              "cols": 128,
+              "y_sha256": "feb9f708785793e0a909bb86e34c500f118d5b570bd5a1cfd68be9d4eb8068ea"
+            },
+            {
+              "name": "eg2_g_cpu.lora_A",
+              "codec": "FWHT_Q4G32",
+              "rows": 12,
+              "cols": 128,
+              "y_sha256": "3297601158ffaf143fd5fd35d12c1245fdf8992f4aba036e8338638e7edb6bdc"
+            },
+            {
+              "name": "eg2_g_cpu.lora_B",
+              "codec": "FWHT_Q4G32",
+              "rows": 256,
+              "cols": 12,
+              "y_sha256": "3a71e16d53510cb7226b27eb0a8077239959cf1237935c5e89590276f78403a6"
+            },
+            {
+              "name": "eg2_g_cpu.norm.weight",
+              "codec": "ABSORBED_DPLUS",
+              "rows": 1,
+              "cols": 128,
+              "y_sha256": "absorbed_zero_bytes"
+            },
+            {
+              "name": "eg2_hardware_rtl.base_weight",
+              "codec": "FWHT_TERNARY5",
+              "rows": 256,
+              "cols": 128,
+              "y_sha256": "feb9f708785793e0a909bb86e34c500f118d5b570bd5a1cfd68be9d4eb8068ea"
+            },
+            {
+              "name": "eg2_hardware_rtl.lora_A",
+              "codec": "FWHT_Q4G32",
+              "rows": 12,
+              "cols": 128,
+              "y_sha256": "5475733376e588f3a7fb38ec5acc9993c0aa0650ee1aced9fc4e1480bfb1ef6a"
+            },
+            {
+              "name": "eg2_hardware_rtl.lora_B",
+              "codec": "FWHT_Q4G32",
+              "rows": 256,
+              "cols": 12,
+              "y_sha256": "5819617fb43a2c833f1198e81732820f770592b43b5cc774376c8c5725895fd0"
+            },
+            {
+              "name": "eg2_hardware_rtl.norm.weight",
+              "codec": "ABSORBED_DPLUS",
+              "rows": 1,
+              "cols": 128,
+              "y_sha256": "absorbed_zero_bytes"
+            },
+            {
+              "name": "eg2_sheaf_algebra.base_weight",
+              "codec": "FWHT_TERNARY5",
+              "rows": 256,
+              "cols": 128,
+              "y_sha256": "feb9f708785793e0a909bb86e34c500f118d5b570bd5a1cfd68be9d4eb8068ea"
+            },
+            {
+              "name": "eg2_sheaf_algebra.lora_A",
+              "codec": "FWHT_Q4G32",
+              "rows": 12,
+              "cols": 128,
+              "y_sha256": "6e0a82f7beed76218177510852c5d7e5fa9fd06d97a50c7ee2021cb3e70a1314"
+            },
+            {
+              "name": "eg2_sheaf_algebra.lora_B",
+              "codec": "FWHT_Q4G32",
+              "rows": 256,
+              "cols": 12,
+              "y_sha256": "292ad546d1ea2e79acccb6f1f30fe1eb408fcb4de2fbd17e791d8e5756ce86f6"
+            },
+            {
+              "name": "eg2_sheaf_algebra.norm.weight",
+              "codec": "ABSORBED_DPLUS",
+              "rows": 1,
+              "cols": 128,
+              "y_sha256": "absorbed_zero_bytes"
+            },
+            {
+              "name": "eg2_vl_core.base_weight",
+              "codec": "FWHT_TERNARY5",
+              "rows": 256,
+              "cols": 128,
+              "y_sha256": "feb9f708785793e0a909bb86e34c500f118d5b570bd5a1cfd68be9d4eb8068ea"
+            },
+            {
+              "name": "eg2_vl_core.lora_A",
+              "codec": "FWHT_Q4G32",
+              "rows": 12,
+              "cols": 128,
+              "y_sha256": "8c89593e7099c2e2f70649b87f22bf3515a50af064088228da25b4ffd46977e7"
+            },
+            {
+              "name": "eg2_vl_core.lora_B",
+              "codec": "FWHT_Q4G32",
+              "rows": 256,
+              "cols": 12,
+              "y_sha256": "9246479aa1d7753b46ca9b612890391fb383ceed64feae3b48bff9c38ab2dece"
+            },
+            {
+              "name": "eg2_vl_core.norm.weight",
+              "codec": "ABSORBED_DPLUS",
+              "rows": 1,
+              "cols": 128,
+              "y_sha256": "absorbed_zero_bytes"
+            }
+          ]
+        }
+      }
+    },
+    "eg2_source_copy.safetensors": {
+      "source_file": "eg2_source_copy.safetensors",
+      "source_bytes": 5000757,
+      "source_sha256": "fecc292f604acdb3428ccd781846b680cf05f1647865d154d453219fce4018da",
+      "pass1": {
+        "path": "/tmp/vld_wave2_gtn/outputs/eg2_translated.pass1.gtn",
+        "bytes": 2502976,
+        "ratio_vs_src": 1.9979,
+        "sha256": "7e5a1837484ff6be44f656bff5226b36fe6211a5f97acd40d8d8d85aa3227834",
+        "tensors": {
+          "language_model.embed_tokens.m1_pages.weight": {
+            "cosine": 0.9998354417657614,
+            "mse": 8.39585700791416e-07,
+            "rmse": 0.0009162890923673686,
+            "max_abs_err": 0.0015895962715148926,
+            "orig_bytes": 12288,
+            "gtn_bytes": 6144,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "language_model.layers.0.input_layernorm.weight": {
+            "cosine": 0.9999811031165023,
+            "mse": 1.0620294966373622e-07,
+            "rmse": 0.0003258879403471939,
+            "max_abs_err": 0.000576019287109375,
+            "orig_bytes": 1024,
+            "gtn_bytes": 512,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "language_model.layers.0.mlp.gate_proj.weight": {
+            "cosine": 0.9998365425941963,
+            "mse": 6.041980363086734e-07,
+            "rmse": 0.0007773017665673181,
+            "max_abs_err": 0.001352548599243164,
+            "orig_bytes": 2097152,
+            "gtn_bytes": 1048576,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "language_model.layers.0.self_attn.k_proj.weight": {
+            "cosine": 0.9998344054734324,
+            "mse": 8.425178776109356e-07,
+            "rmse": 0.0009178877260378502,
+            "max_abs_err": 0.0015895962715148926,
+            "orig_bytes": 524288,
+            "gtn_bytes": 262144,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "language_model.layers.0.self_attn.q_proj.weight": {
+            "cosine": 0.9998349862942242,
+            "mse": 8.392808553286516e-07,
+            "rmse": 0.0009161227294029177,
+            "max_abs_err": 0.0015895962715148926,
+            "orig_bytes": 1048576,
+            "gtn_bytes": 524288,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "language_model.layers.5.self_attn.k_proj.weight": {
+            "cosine": 0.9998355577380325,
+            "mse": 8.408969896752367e-07,
+            "rmse": 0.0009170043564101736,
+            "max_abs_err": 0.0015895962715148926,
+            "orig_bytes": 524288,
+            "gtn_bytes": 262144,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "language_model.norm.weight": {
+            "cosine": 0.9999724234897258,
+            "mse": 3.501107105341461e-07,
+            "rmse": 0.0005917015383908902,
+            "max_abs_err": 0.0010526180267333984,
+            "orig_bytes": 1024,
+            "gtn_bytes": 512,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "lora.mrl_proj.lora_A": {
+            "cosine": 0.9999751481327777,
+            "mse": 6.057098718599552e-07,
+            "rmse": 0.0007782736484424712,
+            "max_abs_err": 0.001352548599243164,
+            "orig_bytes": 2048,
+            "gtn_bytes": 1024,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "lora.mrl_proj.lora_B": {
+            "cosine": 0.9999809554209267,
+            "mse": 6.429023872989159e-08,
+            "rmse": 0.00025355519858581406,
+            "max_abs_err": 0.00043404102325439453,
+            "orig_bytes": 2048,
+            "gtn_bytes": 1024,
+            "codec": "PASS1_INT8_DIRECT"
+          },
+          "mrl_proj.weight": {
+            "cosine": 0.9998347076058224,
+            "mse": 8.39885343312909e-07,
+            "rmse": 0.0009164525865056572,
+            "max_abs_err": 0.0015895962715148926,
+            "orig_bytes": 786432,
+            "gtn_bytes": 393216,
+            "codec": "PASS1_INT8_DIRECT"
+          }
+        }
+      },
+      "pass2": {
+        "path": "/tmp/vld_wave2_gtn/eg2_translated.gtn",
+        "bytes": 1040192,
+        "ratio_vs_src": 4.8075,
+        "ratio_vs_pass1": 2.4063,
+        "sha256": "74adb8322651493280b06b08527fc09943c5593f243b38ad02ad57b40b7e005a",
+        "acgt_path": "/tmp/vld_wave2_gtn/eg2_translated.gtn.acgt",
+        "acgt_chars": 1048576,
+        "acgt_roundtrip_ok": true,
+        "dplus_absorbed_pairs": {
+          "language_model.layers.0.input_layernorm.weight": "language_model.layers.0.self_attn.q_proj.weight",
+          "language_model.norm.weight": "mrl_proj.weight"
+        },
+        "tensors": {
+          "language_model.embed_tokens.m1_pages.weight": {
+            "cosine": 0.9953754267224223,
+            "mse": 2.3824586658527293e-05,
+            "rmse": 0.004881043603424097,
+            "max_abs_err": 0.025290191173553467,
+            "orig_bytes": 12288,
+            "gtn_bytes": 3456,
+            "codec": "FWHT_Q4G32"
+          },
+          "language_model.layers.0.input_layernorm.weight": {
+            "cosine": 1.0,
+            "mse": 0.0,
+            "rmse": 0.0,
+            "max_abs_err": 0.0,
+            "orig_bytes": 1024,
+            "gtn_bytes": 0,
+            "codec": "ABSORBED_DPLUS->language_model.layers.0.self_attn.q_proj.weight"
+          },
+          "language_model.layers.0.mlp.gate_proj.weight": {
+            "cosine": 0.901411728555876,
+            "mse": 0.0003461331023998039,
+            "rmse": 0.018604652708390016,
+            "max_abs_err": 0.11196112632751465,
+            "orig_bytes": 2097152,
+            "gtn_bytes": 221184,
+            "codec": "FWHT_TERNARY5"
+          },
+          "language_model.layers.0.self_attn.k_proj.weight": {
+            "cosine": 0.9953768858373638,
+            "mse": 2.3711085418842407e-05,
+            "rmse": 0.004869402983820748,
+            "max_abs_err": 0.022949516773223877,
+            "orig_bytes": 524288,
+            "gtn_bytes": 147456,
+            "codec": "FWHT_Q4G32"
+          },
+          "language_model.layers.0.self_attn.q_proj.weight": {
+            "cosine": 0.9953821409072193,
+            "mse": 2.3752318233538607e-05,
+            "rmse": 0.004873635012343313,
+            "max_abs_err": 0.026310980319976807,
+            "orig_bytes": 1048576,
+            "gtn_bytes": 294912,
+            "codec": "FWHT_Q4G32+DPLUS"
+          },
+          "language_model.layers.5.self_attn.k_proj.weight": {
+            "cosine": 0.995387601364919,
+            "mse": 2.3779455183917695e-05,
+            "rmse": 0.004876418274093979,
+            "max_abs_err": 0.026393234729766846,
+            "orig_bytes": 524288,
+            "gtn_bytes": 147456,
+            "codec": "FWHT_Q4G32"
+          },
+          "language_model.norm.weight": {
+            "cosine": 1.0,
+            "mse": 0.0,
+            "rmse": 0.0,
+            "max_abs_err": 0.0,
+            "orig_bytes": 1024,
+            "gtn_bytes": 0,
+            "codec": "ABSORBED_DPLUS->mrl_proj.weight"
+          },
+          "lora.mrl_proj.lora_A": {
+            "cosine": 0.9951799451301788,
+            "mse": 0.00011859068014538621,
+            "rmse": 0.010889934809051255,
+            "max_abs_err": 0.034245967864990234,
+            "orig_bytes": 2048,
+            "gtn_bytes": 576,
+            "codec": "FWHT_Q4G32"
+          },
+          "lora.mrl_proj.lora_B": {
+            "cosine": 0.9948894161024061,
+            "mse": 1.731679837735367e-05,
+            "rmse": 0.004161345741145966,
+            "max_abs_err": 0.013723611831665039,
+            "orig_bytes": 2048,
+            "gtn_bytes": 576,
+            "codec": "FWHT_Q4G32"
+          },
+          "mrl_proj.weight": {
+            "cosine": 0.9953699488602704,
+            "mse": 2.3833900386435837e-05,
+            "rmse": 0.004881997581568004,
+            "max_abs_err": 0.02394619584083557,
+            "orig_bytes": 786432,
+            "gtn_bytes": 221184,
+            "codec": "FWHT_Q4G32+DPLUS"
+          }
+        },
+        "py_int32_verify": {
+          "file_sha256": "74adb8322651493280b06b08527fc09943c5593f243b38ad02ad57b40b7e005a",
+          "inference_sha256": "50dac62ec814c0f56b0c32110375991f950e2aa68665dc626b37fc5217b437f0",
+          "loci": [
+            {
+              "name": "language_model.embed_tokens.m1_pages.weight",
+              "codec": "FWHT_Q4G32",
+              "rows": 12,
+              "cols": 512,
+              "y_sha256": "5d63e7e639aa017e5a81e87d9e90e3f1674ef55292feeb263c7cb82a7920d0b4"
+            },
+            {
+              "name": "language_model.layers.0.input_layernorm.weight",
+              "codec": "ABSORBED_DPLUS",
+              "rows": 1,
+              "cols": 512,
+              "y_sha256": "absorbed_zero_bytes"
+            },
+            {
+              "name": "language_model.layers.0.mlp.gate_proj.weight",
+              "codec": "FWHT_TERNARY5",
+              "rows": 2048,
+              "cols": 512,
+              "y_sha256": "4af8e47f5e348a43141ed2531617f83b7814cf04130e04783955a072e7a0ff7a"
+            },
+            {
+              "name": "language_model.layers.0.self_attn.k_proj.weight",
+              "codec": "FWHT_Q4G32",
+              "rows": 512,
+              "cols": 512,
+              "y_sha256": "92770b4085c367f497484978784e9bada8a57d0a29a1894a1458d6ea379dfd06"
+            },
+            {
+              "name": "language_model.layers.0.self_attn.q_proj.weight",
+              "codec": "FWHT_Q4G32",
+              "rows": 1024,
+              "cols": 512,
+              "y_sha256": "b3415312fd4a530fbf8796b16f39e7572682879f2ab588f72d45a45a2abe8313"
+            },
+            {
+              "name": "language_model.layers.5.self_attn.k_proj.weight",
+              "codec": "FWHT_Q4G32",
+              "rows": 512,
+              "cols": 512,
+              "y_sha256": "69482639bb9e698a0bb647ae9acb37e1681eee1017e584a0f6db8328dbe18c2c"
+            },
+            {
+              "name": "language_model.norm.weight",
+              "codec": "ABSORBED_DPLUS",
+              "rows": 1,
+              "cols": 512,
+              "y_sha256": "absorbed_zero_bytes"
+            },
+            {
+              "name": "lora.mrl_proj.lora_A",
+              "codec": "FWHT_Q4G32",
+              "rows": 8,
+              "cols": 128,
+              "y_sha256": "625de996f4c83ec6dad33030e5fef9ccfa6f2bad158b0dbe19cf3d764f32fd73"
+            },
+            {
+              "name": "lora.mrl_proj.lora_B",
+              "codec": "FWHT_Q4G32",
+              "rows": 128,
+              "cols": 8,
+              "y_sha256": "47fb51b4d39ebf14dead5f9411e297b9aeed8ffe2bc062bada9da8438df2161f"
+            },
+            {
+              "name": "mrl_proj.weight",
+              "codec": "FWHT_Q4G32",
+              "rows": 768,
+              "cols": 512,
+              "y_sha256": "a70bfb4c52d5f8061b47a6ab35d3666827b78d5996269d08739cbec8185df6a0"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

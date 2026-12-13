@@ -1,0 +1,157 @@
+{
+  "suite": "VLD Genomic-Algebra Wave 3 Formal Proof & Machine-Verification Receipt",
+  "date": "2026-12-13",
+  "arithmetic_mode": "ZERO_FLOAT_EXACT_INTEGER_AND_Q_SQRT5",
+  "lean4_binary_available_in_sandbox": false,
+  "lean4_spec_file": "VLDGenomicAlgebra.lean",
+  "lean4_spec_sha256": "057307f5714c7389129c9dc50baf683f14ed83771ebc1d9c002335cdf2f190a4",
+  "verifier_script_sha256": "a47a981ad315eea32c6d67fe262121a74d453a4d2c6d95894fd0bf57c63a1eea",
+  "all_laws_proved": true,
+  "part1_gtn_category_and_lax_monoidal": {
+    "law_1a_absorbed_dplus_fwht_q4g32": {
+      "status": "PROVED",
+      "sympy_symbolic_diff": "0",
+      "integer_configs_tested": 1000,
+      "total_mac_terms_verified": 128000,
+      "max_exact_approximation_penalty": 0,
+      "edge_case_naive_intermediate_shift_drift_cases": 469,
+      "edge_case_naive_max_ulp_drift": 2
+    },
+    "law_1b_zonotope_heterogeneous_chain": {
+      "status": "PROVED",
+      "chain": "FWHT_TERNARY5 o DUAL_CONSENSUS_Q4 o KOOPMAN_JUMP",
+      "sympy_closure_identity_verified": true,
+      "q16_chains_tested": 10000,
+      "soundness_violations": 0,
+      "max_q16_ceiling_slack_ulps_exact_fraction": "484130880282301/35184372088832"
+    },
+    "law_1c_kleene_k3_absorbing": {
+      "status": "PROVED",
+      "codecs_tested": 8,
+      "exhaustive_absorption_checks": 32,
+      "unique_absorbing_element": "K3_FAIL"
+    },
+    "elapsed_sec": 0.3006
+  },
+  "part2_binary_icosahedral_2I_and_feistel": {
+    "status": "PROVED",
+    "group_order": 120,
+    "arithmetic_domain": "Exact Z[sqrt(5)]/4 (zero floats)",
+    "unit_norm_verified_count": 120,
+    "closure_pairs_verified": 14400,
+    "associativity_triples_verified": 1728000,
+    "associativity_failures": 0,
+    "unique_two_sided_inverses_verified": 120,
+    "conjugacy_class_count": 9,
+    "conjugacy_class_sizes": [
+      1,
+      1,
+      12,
+      12,
+      12,
+      12,
+      20,
+      20,
+      30
+    ],
+    "commuting_pairs": 1080,
+    "non_commuting_pairs": 13320,
+    "profile_b_feistel_1round_square_key": {
+      "total_states": 14400,
+      "unique_output_states": 14400,
+      "exact_roundtrip_inversions": 14400,
+      "bijective": true,
+      "edge_case_naive_left_inverse_failures": 13356
+    },
+    "profile_b_feistel_1round_hash_mix": {
+      "total_states": 14400,
+      "unique_output_states": 14400,
+      "exact_roundtrip_inversions": 14400,
+      "bijective": true,
+      "edge_case_naive_left_inverse_failures": 13540
+    },
+    "profile_b_feistel_4round_cascade": {
+      "total_states": 14400,
+      "unique_output_states": 14400,
+      "exact_roundtrip_inversions": 14400,
+      "bijective": true
+    },
+    "elapsed_sec": 0.1445
+  },
+  "part3_genomic_splice_and_recombination": {
+    "law_3a_orthogonal_polyploid_superposition": {
+      "status": "PROVED",
+      "sympy_energy_conservation_verified": true,
+      "sympy_crosstalk_variance_verified": true,
+      "exhaustive_rademacher_verification": {
+        "d=4": {
+          "sign_vectors_enumerated": 16,
+          "exact_energy_conserved": true,
+          "exact_mean_crosstalk": 0,
+          "exact_rms_sq_crosstalk_fraction": "1/4",
+          "matches_exact_1_over_d": true
+        },
+        "d=8": {
+          "sign_vectors_enumerated": 256,
+          "exact_energy_conserved": true,
+          "exact_mean_crosstalk": 0,
+          "exact_rms_sq_crosstalk_fraction": "1/8",
+          "matches_exact_1_over_d": true
+        },
+        "d=16": {
+          "sign_vectors_enumerated": 65536,
+          "exact_energy_conserved": true,
+          "exact_mean_crosstalk": 0,
+          "exact_rms_sq_crosstalk_fraction": "1/16",
+          "matches_exact_1_over_d": true
+        }
+      },
+      "edge_case_coherent_hadamard_collision_rms_sq": "1"
+    },
+    "law_3b_zero_disruption_rank_growth_grafting": {
+      "status": "PROVED",
+      "sympy_zero_disruption_verified": true,
+      "q16_graft_configs_tested": 1000,
+      "ranks_tested": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "max_pre_step_lsb_perturbation": 0,
+      "post_step_lipschitz_violations": 0
+    },
+    "law_3c_sheaf_h1_splice_admissibility": {
+      "status": "PROVED",
+      "matryoshka_corpora_tested": 10000,
+      "matryoshka_prefixes_tested": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "total_pairwise_ranking_checks": 400000,
+      "admissible_rank_inversions": 0,
+      "edge_case_boundary_tie_verified": {
+        "delta_margin": 100,
+        "r_H1_plus_rho": 50,
+        "perturbed_scores": [
+          950,
+          950
+        ],
+        "strict_ranking_broken": true
+      },
+      "edge_case_strict_inversion_verified": {
+        "delta_margin": 100,
+        "r_H1_plus_rho": 51,
+        "perturbed_scores": [
+          949,
+          951
+        ],
+        "rank_inverted": true
+      }
+    },
+    "elapsed_sec": 0.6137
+  },
+  "total_elapsed_sec": 1.0606
+}

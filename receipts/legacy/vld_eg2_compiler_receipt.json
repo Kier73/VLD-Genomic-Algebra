@@ -1,0 +1,304 @@
+{
+  "schema": "vld.eg2-compiler-receipt.v1",
+  "timestamp_utc": "2026-12-12T23:45:00Z",
+  "model_geometry": {
+    "d_model": 512,
+    "d_ff": 2048,
+    "n_heads": 4,
+    "n_kv_heads": 1,
+    "head_dim": 128,
+    "gqa_ratio": "4:1",
+    "local_global_ratio": "5:1",
+    "n_layers_original": 24,
+    "active_layers": [
+      0,
+      7,
+      8,
+      15,
+      16,
+      23
+    ],
+    "koopman_jumps": [
+      {
+        "id": 0,
+        "after_active_idx": 0,
+        "skip_start": 1,
+        "skip_end": 6
+      },
+      {
+        "id": 1,
+        "after_active_idx": 2,
+        "skip_start": 9,
+        "skip_end": 14
+      },
+      {
+        "id": 2,
+        "after_active_idx": 4,
+        "skip_start": 17,
+        "skip_end": 22
+      }
+    ],
+    "d_out": 768,
+    "mrl_dims": [
+      128,
+      256,
+      512,
+      768
+    ]
+  },
+  "ground_view_manifest": {
+    "safetensors_file": "model.safetensors",
+    "file_bytes": 1488915288,
+    "tensor_count": 1376,
+    "header_sha256": "e946873673d8849bb96c1c32e0ef01b6608cc2d5c4af56c487b26a4676c34294",
+    "manifest_digest": "075217988e98f4ebd8b9057ba49a538863b6af08206f7d39f81039cdf81a88c2",
+    "embed_tensor_name": "language_model.embed_tokens.weight",
+    "embed_data_offsets": [
+      612009472,
+      880444928
+    ]
+  },
+  "real_eg2_bf16_page_ground_tests": [
+    {
+      "file": "m1_page_eg2_149458.json",
+      "page_index": 149458,
+      "byte_extent": [
+        612179968,
+        612184064
+      ],
+      "bf16_bytes": 4096,
+      "page_sha256": "d86526980c235a0e278b8dd47c0bb59734262397ea7f374ca689caa86bb3b0e9",
+      "sha256_verified": true,
+      "in_embed_tokens_extent": true,
+      "raw_std": 0.04281,
+      "raw_kurtosis": 8.3499,
+      "post_fwht256_kurtosis": 2.9713,
+      "kurtosis_reduction_pct": 64.42,
+      "ternary_5t_bytes": 448,
+      "ternary_compression_ratio": 9.143,
+      "ternary_raw_cosine": 0.82712,
+      "ternary_fwht_cosine": 0.9016,
+      "ternary_fwht_snr_db": 7.279,
+      "q4_g32_bytes": 1280,
+      "q4_g32_compression_ratio": 3.2,
+      "q4_g32_raw_cosine": 0.99145,
+      "q4_g32_fwht_cosine": 0.99535,
+      "q4_g32_fwht_snr_db": 20.269
+    },
+    {
+      "file": "m1_page_eg2_149483.json",
+      "page_index": 149483,
+      "byte_extent": [
+        612282368,
+        612286464
+      ],
+      "bf16_bytes": 4096,
+      "page_sha256": "7e643a6ae8f0bbf6b694c91f2aabcc39ff98947138b32c30058076f93ed56a39",
+      "sha256_verified": true,
+      "in_embed_tokens_extent": true,
+      "raw_std": 0.043916,
+      "raw_kurtosis": 3.4148,
+      "post_fwht256_kurtosis": 3.0791,
+      "kurtosis_reduction_pct": 9.83,
+      "ternary_5t_bytes": 448,
+      "ternary_compression_ratio": 9.143,
+      "ternary_raw_cosine": 0.89161,
+      "ternary_fwht_cosine": 0.89799,
+      "ternary_fwht_snr_db": 7.131,
+      "q4_g32_bytes": 1280,
+      "q4_g32_compression_ratio": 3.2,
+      "q4_g32_raw_cosine": 0.99454,
+      "q4_g32_fwht_cosine": 0.99523,
+      "q4_g32_fwht_snr_db": 20.146
+    },
+    {
+      "file": "m1_page_eg2_214178.json",
+      "page_index": 214178,
+      "byte_extent": [
+        877273088,
+        877277184
+      ],
+      "bf16_bytes": 4096,
+      "page_sha256": "9856207ce8ae09cb841c1d311c7b7233536d785a1f480e4c65a5e1f7311586cd",
+      "sha256_verified": true,
+      "in_embed_tokens_extent": true,
+      "raw_std": 0.062308,
+      "raw_kurtosis": 6.3382,
+      "post_fwht256_kurtosis": 4.3895,
+      "kurtosis_reduction_pct": 30.74,
+      "ternary_5t_bytes": 448,
+      "ternary_compression_ratio": 9.143,
+      "ternary_raw_cosine": 0.86075,
+      "ternary_fwht_cosine": 0.90155,
+      "ternary_fwht_snr_db": 7.277,
+      "q4_g32_bytes": 1280,
+      "q4_g32_compression_ratio": 3.2,
+      "q4_g32_raw_cosine": 0.99329,
+      "q4_g32_fwht_cosine": 0.99546,
+      "q4_g32_fwht_snr_db": 20.386
+    }
+  ],
+  "compression": {
+    "bf16_24layer_bytes": 183288832,
+    "vdna_binary_bytes": 5813675,
+    "overall_compression_ratio": 31.527,
+    "vdna_base4_acgt_bases": 23254712,
+    "vdna_sha256": "b3cf0980d5235231ed6e3ad4110c6e120300188f51e814cf694b521233116e35",
+    "base4_roundtrip_verified": true,
+    "compile_seconds": 5.295
+  },
+  "koopman_dmd": [
+    {
+      "jump_id": 0,
+      "after_active_idx": 0,
+      "skipped_layers": [
+        1,
+        6
+      ],
+      "calib_cosine": 0.999969
+    },
+    {
+      "jump_id": 1,
+      "after_active_idx": 2,
+      "skipped_layers": [
+        9,
+        14
+      ],
+      "calib_cosine": 0.999969
+    },
+    {
+      "jump_id": 2,
+      "after_active_idx": 4,
+      "skipped_layers": [
+        17,
+        22
+      ],
+      "calib_cosine": 0.999962
+    }
+  ],
+  "theorem_d_plus_certification": {
+    "passed": 32,
+    "total": 32,
+    "certified": true,
+    "min_cosine_similarity": 0.99999988,
+    "max_1_minus_cos": 2.38e-07
+  },
+  "ribosome_a_c11_performance": {
+    "n_sequences": 256,
+    "seq_len": 8,
+    "total_tokens": 2048,
+    "total_integer_ops": 48469901312,
+    "elapsed_seconds": 260.7641,
+    "ops_per_sec": 185876401,
+    "gops_per_sec": 0.1859,
+    "ns_per_op": 5.3799,
+    "latency_ms_per_token": 127.3262,
+    "bf16_python_ref_ms_per_token": 7.6358,
+    "peak_rss_kb": 507408,
+    "active_working_set_bytes": 370688,
+    "zero_float_audit": {
+      "binary_path": "/tmp/vld_compiler/vdna_ribosome",
+      "binary_bytes": 25352,
+      "total_disassembled_instructions": 3113,
+      "floating_point_or_simd_fp_instructions": 0,
+      "zero_float_verified": true
+    }
+  },
+  "matryoshka_retrieval_128q": {
+    "corpus_size": 128,
+    "num_queries": 128,
+    "bf16_reference": {
+      "128": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0
+      },
+      "256": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0
+      },
+      "512": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0
+      },
+      "768": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "vdna_c11_ribosome_a": {
+      "128": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0
+      },
+      "256": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0
+      },
+      "512": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0
+      },
+      "768": {
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "mean_embedding_cosine_bf16_vs_vdna": {
+      "128": 0.8669,
+      "256": 0.86905,
+      "512": 0.86926,
+      "768": 0.86782
+    }
+  },
+  "cross_substrate_bit_exactness": {
+    "ribosome_a_c11_seq0_sha256": "f8efa56f5a92d93cdcdfcda90f1ada0349e45757639c01d967420520eca78266",
+    "ribosome_a_c11_batch256_sha256": "276e658871b787047779494bbfaa3aeb712a725e94ed24f1487b6cdfb52d1653",
+    "ribosome_b_crn_source": "eg2_compiled.vdna.acgt",
+    "ribosome_b_crn_schedules": [
+      {
+        "schedule": "forward",
+        "seed": 0,
+        "reactions_fired": 618,
+        "sha256": "f8efa56f5a92d93cdcdfcda90f1ada0349e45757639c01d967420520eca78266",
+        "bit_exact_match_c11": true
+      },
+      {
+        "schedule": "reverse",
+        "seed": 0,
+        "reactions_fired": 618,
+        "sha256": "f8efa56f5a92d93cdcdfcda90f1ada0349e45757639c01d967420520eca78266",
+        "bit_exact_match_c11": true
+      },
+      {
+        "schedule": "random",
+        "seed": 101,
+        "reactions_fired": 618,
+        "sha256": "f8efa56f5a92d93cdcdfcda90f1ada0349e45757639c01d967420520eca78266",
+        "bit_exact_match_c11": true
+      },
+      {
+        "schedule": "random",
+        "seed": 202,
+        "reactions_fired": 618,
+        "sha256": "f8efa56f5a92d93cdcdfcda90f1ada0349e45757639c01d967420520eca78266",
+        "bit_exact_match_c11": true
+      },
+      {
+        "schedule": "random",
+        "seed": 303,
+        "reactions_fired": 618,
+        "sha256": "f8efa56f5a92d93cdcdfcda90f1ada0349e45757639c01d967420520eca78266",
+        "bit_exact_match_c11": true
+      }
+    ],
+    "all_schedules_bit_exact": true
+  }
+}

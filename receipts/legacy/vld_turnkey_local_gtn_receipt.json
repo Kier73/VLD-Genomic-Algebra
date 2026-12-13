@@ -1,0 +1,145 @@
+{
+  "all_checks_passed": true,
+  "bit_exact_3way_parity": {
+    "all_equal": true,
+    "avx2_speedup_x": 0.65,
+    "c11_avx2_elapsed_us": 9351,
+    "c11_avx2_sha256": "5de55b45d8b51ca9a9dbc205f8ff296e11255d527f37f77bf3eea1471320eb48",
+    "c11_scalar_elapsed_us": 6104,
+    "c11_scalar_sha256": "5de55b45d8b51ca9a9dbc205f8ff296e11255d527f37f77bf3eea1471320eb48",
+    "loci_evaluated": 11,
+    "python_sha256": "5de55b45d8b51ca9a9dbc205f8ff296e11255d527f37f77bf3eea1471320eb48"
+  },
+  "date_utc": "2026-12-13",
+  "eg2_full_model_projection": {
+    "projected_compression_ratio": 4.58,
+    "projected_effective_bpp": 3.494,
+    "projected_gtn_bytes": 325060000,
+    "projected_gtn_mb": 325.06,
+    "selective_1in6_text_core_bpp": 3.0671,
+    "source_bytes": 1488915288,
+    "source_model": "google/embeddinggemma-2 (model.safetensors)",
+    "source_params_bf16": 744371988
+  },
+  "objdump_fp_audit": {
+    "gtn_runtime_avx2": {
+      "avx2_int_simd_instructions": 434,
+      "fp_instruction_count": 0,
+      "total_instructions_audited": 3487
+    },
+    "gtn_runtime_scalar": {
+      "avx2_int_simd_instructions": 0,
+      "fp_instruction_count": 0,
+      "total_instructions_audited": 3511
+    }
+  },
+  "receipt_schema": "vld.genomic_algebra.wave3_turnkey_local_gtn_receipt/1.0",
+  "self_test_conversion": {
+    "absorbed_norms": {
+      "language_model.norm.weight": "language_model.mrl_proj.weight"
+    },
+    "acgt_bases": 20569344,
+    "acgt_exported": true,
+    "codec_summary": {
+      "ABSORBED_DPLUS": {
+        "compression_ratio": "inf (absorbed)",
+        "gtn_payload_bytes": 0,
+        "mean_cosine": 1.0,
+        "min_cosine": 1.0,
+        "params": 512,
+        "raw_bytes": 2048,
+        "tensor_count": 1
+      },
+      "DUAL_CONSENSUS_Q4": {
+        "compression_ratio": 1.6,
+        "gtn_payload_bytes": 1638400,
+        "mean_cosine": 0.997657,
+        "min_cosine": 0.997654,
+        "params": 1310720,
+        "raw_bytes": 2621440,
+        "tensor_count": 2
+      },
+      "FWHT_Q4G32": {
+        "compression_ratio": 3.2,
+        "gtn_payload_bytes": 2416640,
+        "mean_cosine": 0.995337,
+        "min_cosine": 0.995325,
+        "params": 3866624,
+        "raw_bytes": 7733248,
+        "tensor_count": 6
+      },
+      "FWHT_TERNARY5": {
+        "compression_ratio": 5.8182,
+        "gtn_payload_bytes": 1081344,
+        "mean_cosine": 0.904525,
+        "min_cosine": 0.904438,
+        "params": 3145728,
+        "raw_bytes": 6291456,
+        "tensor_count": 3
+      }
+    },
+    "compression_ratio_payload": 3.2412,
+    "compression_ratio_total": 3.2378,
+    "contravariant_ref_candidates": [
+      {
+        "anchor_token_id": 0,
+        "cosine_to_pad": 0.998256,
+        "l2_norm": 1.000336,
+        "recommended_codec": "CONTRAVARIANT_REF",
+        "tensor": "language_model.embed_tokens.weight",
+        "token_id": 2040
+      },
+      {
+        "anchor_token_id": 0,
+        "cosine_to_pad": 0.994464,
+        "l2_norm": 0.99993,
+        "recommended_codec": "CONTRAVARIANT_REF",
+        "tensor": "language_model.embed_tokens.weight",
+        "token_id": 2041
+      }
+    ],
+    "eg2_full_model_projection": {
+      "projected_compression_ratio": 4.58,
+      "projected_effective_bpp": 3.494,
+      "projected_gtn_bytes": 325060000,
+      "projected_gtn_mb": 325.06,
+      "selective_1in6_text_core_bpp": 3.0671,
+      "source_bytes": 1488915288,
+      "source_model": "google/embeddinggemma-2 (model.safetensors)",
+      "source_params_bf16": 744371988
+    },
+    "elapsed_sec": 25.3037,
+    "master_istar8_u32": [
+      138102285,
+      3455919797,
+      3404755122,
+      1404329563,
+      279238763,
+      3867562121,
+      1427696695,
+      1170853740
+    ],
+    "master_sha256_prefix": "9af1d8bdfd959ebfb24c4e17d0a0eb7061b1e33c1b735fe36c61982791ad6bc3",
+    "master_val5": {
+      "sum_mod_5_12": 232814364,
+      "v5_guard": 0
+    },
+    "output_gtn": "test_eg2_schema.gtn",
+    "output_gtn_bytes": 5142336,
+    "peak_rss_mib": 112.1,
+    "schema": "vld.genomic_algebra.turnkey_gtn_conversion_receipt/1.0",
+    "source_bytes": 16649661,
+    "source_file": "test_eg2_schema.safetensors",
+    "total_params": 8323584,
+    "total_tensors": 12
+  },
+  "stealth_1bit_tamper_detection": {
+    "avx2_detected": 37,
+    "avx2_detection_rate_pct": 100.0,
+    "avx2_trials": 37,
+    "scalar_detected": 37,
+    "scalar_detection_rate_pct": 100.0,
+    "scalar_trials": 37
+  },
+  "target_drive_folder_id": "13rqG1xMKDsENbK3AQGNPFM6w38iUJns1"
+}

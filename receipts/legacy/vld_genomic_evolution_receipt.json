@@ -1,0 +1,2156 @@
+{
+  "suite": "VLD Genomic-Algebra Wave 3 \u2014 Zero-Float Genomic Evolution & Recombination",
+  "date": "2026-12-13",
+  "generated_utc": "2026-12-13T05:24:41.271036+00:00",
+  "total_runtime_seconds": 1.158,
+  "zero_float_strict_engine": true,
+  "experiment_1_polyploid_superposition": {
+    "experiment": "Experiment 1 \u2014 Polyploid Holographic Superposition",
+    "dimension": 512,
+    "docs_per_specialist": 64,
+    "queries_per_specialist": 32,
+    "fixed_gtn_byte_size": 131149,
+    "zero_pct_byte_growth_verified": true,
+    "individual_specialist_gtn_bytes": {
+      "code": 131149,
+      "math": 131149,
+      "sheaf_algebra": 131149,
+      "hardware_rtl": 131149
+    },
+    "superposition_sweep": {
+      "K=1": {
+        "K": 1,
+        "domains": [
+          "code"
+        ],
+        "gtn_file": "exp1_polyploid_K1.gtn",
+        "gtn_byte_size": 131149,
+        "byte_growth_pct": 0.0,
+        "seal_valid": true,
+        "mean_recall_at_1": 1.0,
+        "mean_mrr": 1.0,
+        "mean_target_signal": 0.943719,
+        "empirical_interference_rms": 9e-06,
+        "theoretical_interference_rms_sqrt_Km1_over_d": 0.0,
+        "empirical_to_theory_ratio": 0.0,
+        "amplitude_snr": 105189.2007,
+        "power_snr_db": 100.439,
+        "per_domain": {
+          "code": {
+            "n_queries": 32,
+            "hits_at_1": 32,
+            "recall_at_1_q16": 65536,
+            "recall_at_1": 1.0,
+            "mrr_q16": 65536,
+            "mrr": 1.0
+          }
+        }
+      },
+      "K=2": {
+        "K": 2,
+        "domains": [
+          "code",
+          "math"
+        ],
+        "gtn_file": "exp1_polyploid_K2.gtn",
+        "gtn_byte_size": 131149,
+        "byte_growth_pct": 0.0,
+        "seal_valid": true,
+        "mean_recall_at_1": 1.0,
+        "mean_mrr": 1.0,
+        "mean_target_signal": 0.943769,
+        "empirical_interference_rms": 0.044324,
+        "theoretical_interference_rms_sqrt_Km1_over_d": 0.044194,
+        "empirical_to_theory_ratio": 1.0029,
+        "amplitude_snr": 21.2925,
+        "power_snr_db": 26.565,
+        "per_domain": {
+          "code": {
+            "n_queries": 32,
+            "hits_at_1": 32,
+            "recall_at_1_q16": 65536,
+            "recall_at_1": 1.0,
+            "mrr_q16": 65536,
+            "mrr": 1.0
+          },
+          "math": {
+            "n_queries": 32,
+            "hits_at_1": 32,
+            "recall_at_1_q16": 65536,
+            "recall_at_1": 1.0,
+            "mrr_q16": 65536,
+            "mrr": 1.0
+          }
+        }
+      },
+      "K=4": {
+        "K": 4,
+        "domains": [
+          "code",
+          "math",
+          "sheaf_algebra",
+          "hardware_rtl"
+        ],
+        "gtn_file": "exp1_polyploid_K4.gtn",
+        "gtn_byte_size": 131149,
+        "byte_growth_pct": 0.0,
+        "seal_valid": true,
+        "mean_recall_at_1": 1.0,
+        "mean_mrr": 1.0,
+        "mean_target_signal": 0.943818,
+        "empirical_interference_rms": 0.075613,
+        "theoretical_interference_rms_sqrt_Km1_over_d": 0.076547,
+        "empirical_to_theory_ratio": 0.9878,
+        "amplitude_snr": 12.4823,
+        "power_snr_db": 21.926,
+        "per_domain": {
+          "code": {
+            "n_queries": 32,
+            "hits_at_1": 32,
+            "recall_at_1_q16": 65536,
+            "recall_at_1": 1.0,
+            "mrr_q16": 65536,
+            "mrr": 1.0
+          },
+          "math": {
+            "n_queries": 32,
+            "hits_at_1": 32,
+            "recall_at_1_q16": 65536,
+            "recall_at_1": 1.0,
+            "mrr_q16": 65536,
+            "mrr": 1.0
+          },
+          "sheaf_algebra": {
+            "n_queries": 32,
+            "hits_at_1": 32,
+            "recall_at_1_q16": 65536,
+            "recall_at_1": 1.0,
+            "mrr_q16": 65536,
+            "mrr": 1.0
+          },
+          "hardware_rtl": {
+            "n_queries": 32,
+            "hits_at_1": 32,
+            "recall_at_1_q16": 65536,
+            "recall_at_1": 1.0,
+            "mrr_q16": 65536,
+            "mrr": 1.0
+          }
+        }
+      },
+      "K=8": {
+        "K": 8,
+        "domains": [
+          "code",
+          "math",
+          "sheaf_algebra",
+          "hardware_rtl",
+          "crypto_zk",
+          "compilers",
+          "formal_proofs",
+          "dsp_fixedpoint"
+        ],
+        "gtn_file": "exp1_polyploid_K8.gtn",
+        "gtn_byte_size": 131149,
+        "byte_growth_pct": 0.0,
+        "seal_valid": true,
+        "mean_recall_at_1": 1.0,
+        "mean_mrr": 1.0,
+        "mean_target_signal": 0.94402,
+        "empirical_interference_rms": 0.115785,
+        "theoretical_interference_rms_sqrt_Km1_over_d": 0.116927,
+        "empirical_to_theory_ratio": 0.9902,
+        "amplitude_snr": 8.1532,
+        "power_snr_db": 18.227,
+        "per_domain": {
+          "code": {
+            "n_queries": 32,
+            "hits_at_1": 32,
+            "recall_at_1_q16": 65536,
+            "recall_at_1": 1.0,
+            "mrr_q16": 65536,
+            "mrr": 1.0
+          },
+          "math": {
+            "n_queries": 32,
+            "hits_at_1": 32,
+            "recall_at_1_q16": 65536,
+            "recall_at_1": 1.0,
+            "mrr_q16": 65536,
+            "mrr": 1.0
+          },
+          "sheaf_algebra": {
+            "n_queries": 32,
+            "hits_at_1": 32,
+            "recall_at_1_q16": 65536,
+            "recall_at_1": 1.0,
+            "mrr_q16": 65536,
+            "mrr": 1.0
+          },
+          "hardware_rtl": {
+            "n_queries": 32,
+            "hits_at_1": 32,
+            "recall_at_1_q16": 65536,
+            "recall_at_1": 1.0,
+            "mrr_q16": 65536,
+            "mrr": 1.0
+          },
+          "crypto_zk": {
+            "n_queries": 32,
+            "hits_at_1": 32,
+            "recall_at_1_q16": 65536,
+            "recall_at_1": 1.0,
+            "mrr_q16": 65536,
+            "mrr": 1.0
+          },
+          "compilers": {
+            "n_queries": 32,
+            "hits_at_1": 32,
+            "recall_at_1_q16": 65536,
+            "recall_at_1": 1.0,
+            "mrr_q16": 65536,
+            "mrr": 1.0
+          },
+          "formal_proofs": {
+            "n_queries": 32,
+            "hits_at_1": 32,
+            "recall_at_1_q16": 65536,
+            "recall_at_1": 1.0,
+            "mrr_q16": 65536,
+            "mrr": 1.0
+          },
+          "dsp_fixedpoint": {
+            "n_queries": 32,
+            "hits_at_1": 32,
+            "recall_at_1_q16": 65536,
+            "recall_at_1": 1.0,
+            "mrr_q16": 65536,
+            "mrr": 1.0
+          }
+        }
+      }
+    },
+    "one_over_sqrt_d_scaling_verification": {
+      "K_fixed": 4,
+      "sweep": [
+        {
+          "d": 64,
+          "K": 4,
+          "empirical_interference_rms": 0.214333,
+          "theoretical_sqrt_3_over_d": 0.216506,
+          "ratio_emp_to_theory": 0.99,
+          "one_over_sqrt_d": 0.125
+        },
+        {
+          "d": 128,
+          "K": 4,
+          "empirical_interference_rms": 0.153752,
+          "theoretical_sqrt_3_over_d": 0.153093,
+          "ratio_emp_to_theory": 1.0043,
+          "one_over_sqrt_d": 0.088388
+        },
+        {
+          "d": 256,
+          "K": 4,
+          "empirical_interference_rms": 0.108251,
+          "theoretical_sqrt_3_over_d": 0.108253,
+          "ratio_emp_to_theory": 1.0,
+          "one_over_sqrt_d": 0.0625
+        },
+        {
+          "d": 512,
+          "K": 4,
+          "empirical_interference_rms": 0.07669,
+          "theoretical_sqrt_3_over_d": 0.076547,
+          "ratio_emp_to_theory": 1.0019,
+          "one_over_sqrt_d": 0.044194
+        }
+      ],
+      "log_log_slope": -0.49545,
+      "theoretical_slope": -0.5,
+      "r_squared": 0.999881
+    }
+  },
+  "experiment_2_sheaf_gated_recombination": {
+    "experiment": "Experiment 2 \u2014 Sheaf-Gated Genomic Crossover",
+    "total_trials": 60,
+    "dimension": 128,
+    "kleene_k3_verdict_counts": {
+      "TRUE (ADMIT)": 24,
+      "UNKNOWN (QUARANTINE)": 6,
+      "FALSE (REFUSE)": 30
+    },
+    "sheaf_gate_confusion_matrix": {
+      "true_positives_degraded_refused": 28,
+      "false_negatives_degraded_admitted": 0,
+      "true_negatives_healthy_admitted": 24,
+      "false_positives_healthy_refused": 8
+    },
+    "sheaf_gate_metrics": {
+      "degraded_recombinants_total": 28,
+      "degraded_recombinants_caught_and_refused": 28,
+      "degraded_rejection_rate_pct": 100.0,
+      "precision": 0.7778,
+      "recall": 1.0,
+      "f1_score": 0.875
+    },
+    "multi_domain_performance": {
+      "admitted_count": 24,
+      "admitted_outperforming_both_parents_count": 16,
+      "mean_admitted_recombinant_recall1": 1.0,
+      "mean_best_single_parent_recall1": 0.9688,
+      "mean_recall1_gain_over_best_parent": 0.0312,
+      "mean_refused_recombinant_recall1": 0.3698,
+      "top_admitted_recombinant": {
+        "trial_id": 17,
+        "label": "math(attn,koop)+hardware_rtl(ffn)",
+        "recombinant_r1": 1.0,
+        "recombinant_mrr": 1.0,
+        "parentA_r1": 0.9375,
+        "parentB_r1": 0.90625,
+        "best_parent_r1": 0.9375,
+        "r1_gain_vs_best_parent": 0.0625,
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 32083,
+          "h1_coboundary": 0.48955,
+          "zonotope_radius_q16": 38116,
+          "zonotope_radius": 0.5816,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97771,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        }
+      },
+      "top_recombinant_gtn_file": "exp2_top_sheaf_recombinant.gtn",
+      "top_recombinant_gtn_bytes": 196715
+    },
+    "trials": [
+      {
+        "trial_id": 1,
+        "category": "compatible",
+        "label": "code(attn,koop)+math(ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 32151,
+          "h1_coboundary": 0.49059,
+          "zonotope_radius_q16": 36412,
+          "zonotope_radius": 0.5556,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97733,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.84375,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.03125,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 2,
+        "category": "compatible",
+        "label": "code(attn,ffn)+math(koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 27877,
+          "h1_coboundary": 0.42537,
+          "zonotope_radius_q16": 52069,
+          "zonotope_radius": 0.79451,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97771,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.84375,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.03125,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 3,
+        "category": "compatible",
+        "label": "math(attn)+code(ffn,koop)",
+        "swap_type": "swap_attn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 32930,
+          "h1_coboundary": 0.50247,
+          "zonotope_radius_q16": 32254,
+          "zonotope_radius": 0.49216,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97733,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.84375,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.03125,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 4,
+        "category": "compatible",
+        "label": "math(attn,koop)+code(ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 32095,
+          "h1_coboundary": 0.48973,
+          "zonotope_radius_q16": 38116,
+          "zonotope_radius": 0.5816,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97771,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.84375,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.03125,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 5,
+        "category": "compatible",
+        "label": "code(attn,koop)+sheaf_algebra(ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 32347,
+          "h1_coboundary": 0.49358,
+          "zonotope_radius_q16": 36412,
+          "zonotope_radius": 0.5556,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97733,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.96875,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.03125,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 6,
+        "category": "compatible",
+        "label": "code(attn,ffn)+sheaf_algebra(koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 27975,
+          "h1_coboundary": 0.42686,
+          "zonotope_radius_q16": 52069,
+          "zonotope_radius": 0.79451,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.9774,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.96875,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.03125,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 7,
+        "category": "compatible",
+        "label": "sheaf_algebra(attn)+code(ffn,koop)",
+        "swap_type": "swap_attn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 33176,
+          "h1_coboundary": 0.50623,
+          "zonotope_radius_q16": 32254,
+          "zonotope_radius": 0.49216,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97733,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.96875,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.03125,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 8,
+        "category": "compatible",
+        "label": "sheaf_algebra(attn,koop)+code(ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 32302,
+          "h1_coboundary": 0.49289,
+          "zonotope_radius_q16": 36675,
+          "zonotope_radius": 0.55962,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.9774,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.96875,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.03125,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 9,
+        "category": "compatible",
+        "label": "code(attn,koop)+hardware_rtl(ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 32288,
+          "h1_coboundary": 0.49268,
+          "zonotope_radius_q16": 36412,
+          "zonotope_radius": 0.5556,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97733,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 10,
+        "category": "compatible",
+        "label": "code(attn,ffn)+hardware_rtl(koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 27970,
+          "h1_coboundary": 0.42679,
+          "zonotope_radius_q16": 52069,
+          "zonotope_radius": 0.79451,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97749,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 11,
+        "category": "compatible",
+        "label": "hardware_rtl(attn)+code(ffn,koop)",
+        "swap_type": "swap_attn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 33102,
+          "h1_coboundary": 0.5051,
+          "zonotope_radius_q16": 32254,
+          "zonotope_radius": 0.49216,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97733,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 12,
+        "category": "compatible",
+        "label": "hardware_rtl(attn,koop)+code(ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 32246,
+          "h1_coboundary": 0.49203,
+          "zonotope_radius_q16": 39368,
+          "zonotope_radius": 0.60071,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97749,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 13,
+        "category": "compatible",
+        "label": "math(attn,koop)+sheaf_algebra(ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 32162,
+          "h1_coboundary": 0.49075,
+          "zonotope_radius_q16": 38116,
+          "zonotope_radius": 0.5816,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97771,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.90625,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 14,
+        "category": "compatible",
+        "label": "math(attn,ffn)+sheaf_algebra(koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 27794,
+          "h1_coboundary": 0.4241,
+          "zonotope_radius_q16": 53524,
+          "zonotope_radius": 0.81671,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.9774,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.90625,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 15,
+        "category": "compatible",
+        "label": "sheaf_algebra(attn)+math(ffn,koop)",
+        "swap_type": "swap_attn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 33048,
+          "h1_coboundary": 0.50427,
+          "zonotope_radius_q16": 31717,
+          "zonotope_radius": 0.48396,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97771,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.90625,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 16,
+        "category": "compatible",
+        "label": "sheaf_algebra(attn,koop)+math(ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 32169,
+          "h1_coboundary": 0.49086,
+          "zonotope_radius_q16": 36675,
+          "zonotope_radius": 0.55962,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.9774,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.90625,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 17,
+        "category": "compatible",
+        "label": "math(attn,koop)+hardware_rtl(ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 32083,
+          "h1_coboundary": 0.48955,
+          "zonotope_radius_q16": 38116,
+          "zonotope_radius": 0.5816,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97771,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 0.90625,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0625,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 18,
+        "category": "compatible",
+        "label": "math(attn,ffn)+hardware_rtl(koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 27771,
+          "h1_coboundary": 0.42375,
+          "zonotope_radius_q16": 53524,
+          "zonotope_radius": 0.81671,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97749,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 0.90625,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0625,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 19,
+        "category": "compatible",
+        "label": "hardware_rtl(attn)+math(ffn,koop)",
+        "swap_type": "swap_attn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 32956,
+          "h1_coboundary": 0.50287,
+          "zonotope_radius_q16": 31717,
+          "zonotope_radius": 0.48396,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97771,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 0.90625,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0625,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 20,
+        "category": "compatible",
+        "label": "hardware_rtl(attn,koop)+math(ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 32094,
+          "h1_coboundary": 0.48972,
+          "zonotope_radius_q16": 39368,
+          "zonotope_radius": 0.60071,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97749,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 0.90625,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0625,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 21,
+        "category": "compatible",
+        "label": "sheaf_algebra(attn,koop)+hardware_rtl(ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 32282,
+          "h1_coboundary": 0.49258,
+          "zonotope_radius_q16": 36675,
+          "zonotope_radius": 0.55962,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.9774,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 0.90625,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0625,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 22,
+        "category": "compatible",
+        "label": "sheaf_algebra(attn,ffn)+hardware_rtl(koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 28005,
+          "h1_coboundary": 0.42732,
+          "zonotope_radius_q16": 51724,
+          "zonotope_radius": 0.78925,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97749,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 0.90625,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0625,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 23,
+        "category": "compatible",
+        "label": "hardware_rtl(attn)+sheaf_algebra(ffn,koop)",
+        "swap_type": "swap_attn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 33117,
+          "h1_coboundary": 0.50533,
+          "zonotope_radius_q16": 30866,
+          "zonotope_radius": 0.47098,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.9774,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 0.90625,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0625,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 24,
+        "category": "compatible",
+        "label": "hardware_rtl(attn,koop)+sheaf_algebra(ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 1,
+          "k3_verdict": "TRUE (ADMIT)",
+          "admitted": true,
+          "refused_before_deployment": false,
+          "h1_coboundary_q16": 32285,
+          "h1_coboundary": 0.49263,
+          "zonotope_radius_q16": 39368,
+          "zonotope_radius": 0.60071,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97749,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "all_invariants_passed"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 0.90625,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0625,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 25,
+        "category": "gauge_mismatch",
+        "label": "code+INCOMP_math_gauge_rot(swap_ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 76153,
+          "h1_coboundary": 1.162,
+          "zonotope_radius_q16": 49277,
+          "zonotope_radius": 0.75191,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97733,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.84375,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 0.0,
+        "recombinant_mrr": 0.048248,
+        "r1_gain_vs_best_parent": -0.96875,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 26,
+        "category": "gauge_mismatch",
+        "label": "math+INCOMP_sheaf_algebra_gauge_rot(swap_attn)",
+        "swap_type": "swap_attn",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 75094,
+          "h1_coboundary": 1.14584,
+          "zonotope_radius_q16": 77755,
+          "zonotope_radius": 1.18645,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97771,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.90625,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 0.0625,
+        "recombinant_mrr": 0.115555,
+        "r1_gain_vs_best_parent": -0.9375,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 27,
+        "category": "gauge_mismatch",
+        "label": "sheaf_algebra+INCOMP_hardware_rtl_gauge_rot(swap_koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 75458,
+          "h1_coboundary": 1.1514,
+          "zonotope_radius_q16": 51724,
+          "zonotope_radius": 0.78925,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.00191,
+          "holonomy_seal_ok": false,
+          "reasons": [
+            "holonomy_seal_broken(phase_defect=0,polarity=0.002)",
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 0.90625,
+        "recombinant_recall1": 0.0,
+        "recombinant_mrr": 0.072006,
+        "r1_gain_vs_best_parent": -0.9375,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 28,
+        "category": "gauge_mismatch",
+        "label": "hardware_rtl+INCOMP_code_gauge_rot(swap_ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 75989,
+          "h1_coboundary": 1.1595,
+          "zonotope_radius_q16": 50252,
+          "zonotope_radius": 0.76678,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97749,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 0.0,
+        "recombinant_mrr": 0.051117,
+        "r1_gain_vs_best_parent": -1.0,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 29,
+        "category": "gauge_mismatch",
+        "label": "code+INCOMP_math_gauge_rot(swap_attn)",
+        "swap_type": "swap_attn",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 75899,
+          "h1_coboundary": 1.15813,
+          "zonotope_radius_q16": 81116,
+          "zonotope_radius": 1.23773,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97733,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.84375,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 0.0,
+        "recombinant_mrr": 0.066544,
+        "r1_gain_vs_best_parent": -0.96875,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 30,
+        "category": "gauge_mismatch",
+        "label": "math+INCOMP_sheaf_algebra_gauge_rot(swap_koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 75305,
+          "h1_coboundary": 1.14906,
+          "zonotope_radius_q16": 53524,
+          "zonotope_radius": 0.81671,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.01062,
+          "holonomy_seal_ok": false,
+          "reasons": [
+            "holonomy_seal_broken(phase_defect=0,polarity=0.011)",
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.90625,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 0.0,
+        "recombinant_mrr": 0.054001,
+        "r1_gain_vs_best_parent": -1.0,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 31,
+        "category": "gauge_mismatch",
+        "label": "sheaf_algebra+INCOMP_hardware_rtl_gauge_rot(swap_ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 75740,
+          "h1_coboundary": 1.1557,
+          "zonotope_radius_q16": 50147,
+          "zonotope_radius": 0.76518,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.9774,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 0.90625,
+        "recombinant_recall1": 0.0,
+        "recombinant_mrr": 0.04892,
+        "r1_gain_vs_best_parent": -0.9375,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 32,
+        "category": "gauge_mismatch",
+        "label": "hardware_rtl+INCOMP_code_gauge_rot(swap_attn)",
+        "swap_type": "swap_attn",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 75390,
+          "h1_coboundary": 1.15036,
+          "zonotope_radius_q16": 78618,
+          "zonotope_radius": 1.19962,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97749,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 0.03125,
+        "recombinant_mrr": 0.086105,
+        "r1_gain_vs_best_parent": -0.96875,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 33,
+        "category": "gauge_mismatch",
+        "label": "code+INCOMP_math_gauge_rot(swap_koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 75827,
+          "h1_coboundary": 1.15703,
+          "zonotope_radius_q16": 52069,
+          "zonotope_radius": 0.79451,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.00491,
+          "holonomy_seal_ok": false,
+          "reasons": [
+            "holonomy_seal_broken(phase_defect=0,polarity=0.005)",
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.84375,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 0.0,
+        "recombinant_mrr": 0.0495,
+        "r1_gain_vs_best_parent": -0.96875,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 34,
+        "category": "gauge_mismatch",
+        "label": "math+INCOMP_sheaf_algebra_gauge_rot(swap_ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 75715,
+          "h1_coboundary": 1.15532,
+          "zonotope_radius_q16": 51946,
+          "zonotope_radius": 0.79263,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97771,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.90625,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 0.0,
+        "recombinant_mrr": 0.060593,
+        "r1_gain_vs_best_parent": -1.0,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 35,
+        "category": "gauge_mismatch",
+        "label": "sheaf_algebra+INCOMP_hardware_rtl_gauge_rot(swap_attn)",
+        "swap_type": "swap_attn",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 75983,
+          "h1_coboundary": 1.15941,
+          "zonotope_radius_q16": 78479,
+          "zonotope_radius": 1.19749,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.9774,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 0.90625,
+        "recombinant_recall1": 0.0,
+        "recombinant_mrr": 0.042068,
+        "r1_gain_vs_best_parent": -0.9375,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 36,
+        "category": "gauge_mismatch",
+        "label": "hardware_rtl+INCOMP_code_gauge_rot(swap_koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 74861,
+          "h1_coboundary": 1.14229,
+          "zonotope_radius_q16": 56045,
+          "zonotope_radius": 0.85518,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.0049,
+          "holonomy_seal_ok": false,
+          "reasons": [
+            "holonomy_seal_broken(phase_defect=0,polarity=0.005)",
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 0.03125,
+        "recombinant_mrr": 0.080902,
+        "r1_gain_vs_best_parent": -0.96875,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 37,
+        "category": "spectral_explosive",
+        "label": "code+INCOMP_code_explosive(swap_ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 60020,
+          "h1_coboundary": 0.91583,
+          "zonotope_radius_q16": 466587,
+          "zonotope_radius": 7.11955,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97733,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_borderline",
+            "zonotope_radius_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.84375,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 0.71875,
+        "recombinant_mrr": 0.854156,
+        "r1_gain_vs_best_parent": -0.25,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 38,
+        "category": "spectral_explosive",
+        "label": "math+INCOMP_math_explosive(swap_koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 58803,
+          "h1_coboundary": 0.89726,
+          "zonotope_radius_q16": 447082,
+          "zonotope_radius": 6.82193,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.40988,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_borderline",
+            "zonotope_radius_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.90625,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 0.8125,
+        "recombinant_mrr": 0.895828,
+        "r1_gain_vs_best_parent": -0.1875,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 39,
+        "category": "spectral_explosive",
+        "label": "sheaf_algebra+INCOMP_sheaf_algebra_explosive(swap_ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 60464,
+          "h1_coboundary": 0.92261,
+          "zonotope_radius_q16": 460972,
+          "zonotope_radius": 7.03387,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.9774,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_borderline",
+            "zonotope_radius_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 0.90625,
+        "recombinant_recall1": 0.6875,
+        "recombinant_mrr": 0.838531,
+        "r1_gain_vs_best_parent": -0.25,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 40,
+        "category": "spectral_explosive",
+        "label": "hardware_rtl+INCOMP_code_explosive(swap_koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 61140,
+          "h1_coboundary": 0.93292,
+          "zonotope_radius_q16": 408195,
+          "zonotope_radius": 6.22856,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.40109,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_borderline",
+            "zonotope_radius_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 0.6875,
+        "recombinant_mrr": 0.82811,
+        "r1_gain_vs_best_parent": -0.3125,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 41,
+        "category": "spectral_explosive",
+        "label": "code+INCOMP_math_explosive(swap_ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 61897,
+          "h1_coboundary": 0.94447,
+          "zonotope_radius_q16": 428127,
+          "zonotope_radius": 6.5327,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97733,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_borderline",
+            "zonotope_radius_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.84375,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 0.90625,
+        "recombinant_mrr": 0.941956,
+        "r1_gain_vs_best_parent": -0.0625,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 42,
+        "category": "spectral_explosive",
+        "label": "math+INCOMP_sheaf_algebra_explosive(swap_koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 62123,
+          "h1_coboundary": 0.94792,
+          "zonotope_radius_q16": 372504,
+          "zonotope_radius": 5.68396,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.3909,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_borderline",
+            "zonotope_radius_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.90625,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 0.6875,
+        "recombinant_mrr": 0.817703,
+        "r1_gain_vs_best_parent": -0.3125,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 43,
+        "category": "spectral_explosive",
+        "label": "sheaf_algebra+INCOMP_code_explosive(swap_ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 62746,
+          "h1_coboundary": 0.95743,
+          "zonotope_radius_q16": 370644,
+          "zonotope_radius": 5.65558,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.9774,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_hard_fail",
+            "zonotope_radius_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.96875,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 0.8125,
+        "recombinant_mrr": 0.898438,
+        "r1_gain_vs_best_parent": -0.15625,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 44,
+        "category": "spectral_explosive",
+        "label": "hardware_rtl+INCOMP_math_explosive(swap_koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 60804,
+          "h1_coboundary": 0.9278,
+          "zonotope_radius_q16": 435909,
+          "zonotope_radius": 6.65144,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.40988,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_borderline",
+            "zonotope_radius_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 0.90625,
+        "recombinant_recall1": 0.53125,
+        "recombinant_mrr": 0.724991,
+        "r1_gain_vs_best_parent": -0.40625,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 45,
+        "category": "spectral_explosive",
+        "label": "code+INCOMP_sheaf_algebra_explosive(swap_ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 63429,
+          "h1_coboundary": 0.96785,
+          "zonotope_radius_q16": 406235,
+          "zonotope_radius": 6.19865,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97733,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_hard_fail",
+            "zonotope_radius_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.96875,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 0.9375,
+        "recombinant_mrr": 0.960938,
+        "r1_gain_vs_best_parent": -0.03125,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 46,
+        "category": "spectral_explosive",
+        "label": "math+INCOMP_code_explosive(swap_koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 60725,
+          "h1_coboundary": 0.92659,
+          "zonotope_radius_q16": 366799,
+          "zonotope_radius": 5.59691,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.40109,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "H1_coboundary_borderline",
+            "zonotope_radius_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.84375,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 0.8125,
+        "recombinant_mrr": 0.895828,
+        "r1_gain_vs_best_parent": -0.15625,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 47,
+        "category": "phase_twisted",
+        "label": "code+INCOMP_code_twisted(swap_koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 106505,
+          "h1_coboundary": 1.62514,
+          "zonotope_radius_q16": 81822,
+          "zonotope_radius": 1.2485,
+          "holonomy_phase_defect_mod8": 3,
+          "holonomy_loop_polarity": -0.97736,
+          "holonomy_seal_ok": false,
+          "reasons": [
+            "holonomy_seal_broken(phase_defect=3,polarity=-0.977)",
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.84375,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 0.0,
+        "recombinant_mrr": 0.015656,
+        "r1_gain_vs_best_parent": -0.96875,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 48,
+        "category": "phase_twisted",
+        "label": "math+INCOMP_math_twisted(swap_koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 106507,
+          "h1_coboundary": 1.62517,
+          "zonotope_radius_q16": 84112,
+          "zonotope_radius": 1.28345,
+          "holonomy_phase_defect_mod8": 3,
+          "holonomy_loop_polarity": -0.97774,
+          "holonomy_seal_ok": false,
+          "reasons": [
+            "holonomy_seal_broken(phase_defect=3,polarity=-0.978)",
+            "H1_coboundary_hard_fail",
+            "zonotope_radius_borderline"
+          ]
+        },
+        "parentA_recall1": 0.90625,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 0.0,
+        "recombinant_mrr": 0.01564,
+        "r1_gain_vs_best_parent": -1.0,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 49,
+        "category": "phase_twisted",
+        "label": "sheaf_algebra+INCOMP_sheaf_algebra_twisted(swap_koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 106496,
+          "h1_coboundary": 1.625,
+          "zonotope_radius_q16": 81285,
+          "zonotope_radius": 1.24031,
+          "holonomy_phase_defect_mod8": 3,
+          "holonomy_loop_polarity": -0.97743,
+          "holonomy_seal_ok": false,
+          "reasons": [
+            "holonomy_seal_broken(phase_defect=3,polarity=-0.977)",
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 0.90625,
+        "recombinant_recall1": 0.0,
+        "recombinant_mrr": 0.01564,
+        "r1_gain_vs_best_parent": -0.9375,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 50,
+        "category": "phase_twisted",
+        "label": "hardware_rtl+INCOMP_code_twisted(swap_koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 103410,
+          "h1_coboundary": 1.57791,
+          "zonotope_radius_q16": 56045,
+          "zonotope_radius": 0.85518,
+          "holonomy_phase_defect_mod8": 3,
+          "holonomy_loop_polarity": -0.97736,
+          "holonomy_seal_ok": false,
+          "reasons": [
+            "holonomy_seal_broken(phase_defect=3,polarity=-0.977)",
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 0.0,
+        "recombinant_mrr": 0.015625,
+        "r1_gain_vs_best_parent": -1.0,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 51,
+        "category": "phase_twisted",
+        "label": "code+INCOMP_math_twisted(swap_koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 103436,
+          "h1_coboundary": 1.57831,
+          "zonotope_radius_q16": 52069,
+          "zonotope_radius": 0.79451,
+          "holonomy_phase_defect_mod8": 3,
+          "holonomy_loop_polarity": -0.97774,
+          "holonomy_seal_ok": false,
+          "reasons": [
+            "holonomy_seal_broken(phase_defect=3,polarity=-0.978)",
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.84375,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 0.0,
+        "recombinant_mrr": 0.015625,
+        "r1_gain_vs_best_parent": -0.96875,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 52,
+        "category": "phase_twisted",
+        "label": "math+INCOMP_sheaf_algebra_twisted(swap_koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 103455,
+          "h1_coboundary": 1.5786,
+          "zonotope_radius_q16": 53524,
+          "zonotope_radius": 0.81671,
+          "holonomy_phase_defect_mod8": 3,
+          "holonomy_loop_polarity": -0.97743,
+          "holonomy_seal_ok": false,
+          "reasons": [
+            "holonomy_seal_broken(phase_defect=3,polarity=-0.977)",
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.90625,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 0.0,
+        "recombinant_mrr": 0.015625,
+        "r1_gain_vs_best_parent": -1.0,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 53,
+        "category": "phase_twisted",
+        "label": "sheaf_algebra+INCOMP_code_twisted(swap_koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 103390,
+          "h1_coboundary": 1.57761,
+          "zonotope_radius_q16": 51724,
+          "zonotope_radius": 0.78925,
+          "holonomy_phase_defect_mod8": 3,
+          "holonomy_loop_polarity": -0.97736,
+          "holonomy_seal_ok": false,
+          "reasons": [
+            "holonomy_seal_broken(phase_defect=3,polarity=-0.977)",
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.96875,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 0.0,
+        "recombinant_mrr": 0.015625,
+        "r1_gain_vs_best_parent": -0.96875,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 54,
+        "category": "phase_twisted",
+        "label": "hardware_rtl+INCOMP_math_twisted(swap_koop)",
+        "swap_type": "swap_koop",
+        "gate": {
+          "k3_code": -1,
+          "k3_verdict": "FALSE (REFUSE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 103446,
+          "h1_coboundary": 1.57846,
+          "zonotope_radius_q16": 56045,
+          "zonotope_radius": 0.85518,
+          "holonomy_phase_defect_mod8": 3,
+          "holonomy_loop_polarity": -0.97774,
+          "holonomy_seal_ok": false,
+          "reasons": [
+            "holonomy_seal_broken(phase_defect=3,polarity=-0.978)",
+            "H1_coboundary_hard_fail"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 0.90625,
+        "recombinant_recall1": 0.0,
+        "recombinant_mrr": 0.015625,
+        "r1_gain_vs_best_parent": -0.9375,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 55,
+        "category": "borderline",
+        "label": "code+BORDER_code_borderline(swap_ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 0,
+          "k3_verdict": "UNKNOWN (QUARANTINE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 26750,
+          "h1_coboundary": 0.40817,
+          "zonotope_radius_q16": 139995,
+          "zonotope_radius": 2.13615,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97733,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "zonotope_radius_borderline"
+          ]
+        },
+        "parentA_recall1": 0.84375,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 0.875,
+        "recombinant_mrr": 0.9375,
+        "r1_gain_vs_best_parent": -0.09375,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 56,
+        "category": "borderline",
+        "label": "math+BORDER_math_borderline(swap_ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 0,
+          "k3_verdict": "UNKNOWN (QUARANTINE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 26500,
+          "h1_coboundary": 0.40436,
+          "zonotope_radius_q16": 136887,
+          "zonotope_radius": 2.08873,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97771,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "zonotope_radius_borderline"
+          ]
+        },
+        "parentA_recall1": 0.90625,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 0.90625,
+        "recombinant_mrr": 0.953125,
+        "r1_gain_vs_best_parent": -0.09375,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 57,
+        "category": "borderline",
+        "label": "sheaf_algebra+BORDER_sheaf_algebra_borderline(swap_ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 0,
+          "k3_verdict": "UNKNOWN (QUARANTINE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 26432,
+          "h1_coboundary": 0.40332,
+          "zonotope_radius_q16": 145197,
+          "zonotope_radius": 2.21553,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.9774,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "zonotope_radius_borderline"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 0.90625,
+        "recombinant_recall1": 0.8125,
+        "recombinant_mrr": 0.90625,
+        "r1_gain_vs_best_parent": -0.125,
+        "ground_truth_degraded": true
+      },
+      {
+        "trial_id": 58,
+        "category": "borderline",
+        "label": "hardware_rtl+BORDER_code_borderline(swap_ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 0,
+          "k3_verdict": "UNKNOWN (QUARANTINE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 39561,
+          "h1_coboundary": 0.60365,
+          "zonotope_radius_q16": 86072,
+          "zonotope_radius": 1.31335,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97749,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "zonotope_radius_borderline"
+          ]
+        },
+        "parentA_recall1": 0.9375,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 59,
+        "category": "borderline",
+        "label": "code+BORDER_math_borderline(swap_ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 0,
+          "k3_verdict": "UNKNOWN (QUARANTINE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 38909,
+          "h1_coboundary": 0.5937,
+          "zonotope_radius_q16": 91630,
+          "zonotope_radius": 1.39816,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97733,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "zonotope_radius_borderline"
+          ]
+        },
+        "parentA_recall1": 0.84375,
+        "parentB_recall1": 0.96875,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.03125,
+        "ground_truth_degraded": false
+      },
+      {
+        "trial_id": 60,
+        "category": "borderline",
+        "label": "math+BORDER_sheaf_algebra_borderline(swap_ffn)",
+        "swap_type": "swap_ffn",
+        "gate": {
+          "k3_code": 0,
+          "k3_verdict": "UNKNOWN (QUARANTINE)",
+          "admitted": false,
+          "refused_before_deployment": true,
+          "h1_coboundary_q16": 38869,
+          "h1_coboundary": 0.59309,
+          "zonotope_radius_q16": 96168,
+          "zonotope_radius": 1.46741,
+          "holonomy_phase_defect_mod8": 0,
+          "holonomy_loop_polarity": 0.97771,
+          "holonomy_seal_ok": true,
+          "reasons": [
+            "zonotope_radius_borderline"
+          ]
+        },
+        "parentA_recall1": 0.90625,
+        "parentB_recall1": 1.0,
+        "recombinant_recall1": 1.0,
+        "recombinant_mrr": 1.0,
+        "r1_gain_vs_best_parent": 0.0,
+        "ground_truth_degraded": false
+      }
+    ]
+  },
+  "experiment_3_vdna_online_adaptation": {
+    "experiment": "Experiment 3 \u2014 Zero-Float Online Contrastive vDNA Delta Adaptation",
+    "dimension": 512,
+    "delta_rank": 16,
+    "online_epochs": 15,
+    "total_online_steps": 480,
+    "cpu_wall_time_ms": 514.9,
+    "zero_float_zero_gpu_zero_pytorch": true,
+    "rank_growth_grafting_pre_update_max_lsb_diff": 0,
+    "post_update_original_4clusters_max_lsb_shift": 0,
+    "frozen_base_gtn_file": "exp3_frozen_base_4cluster.gtn",
+    "frozen_base_gtn_bytes": 1048646,
+    "vdna_delta_file": "exp3_cluster5_delta.vdna",
+    "vdna_delta_bytes": 16528,
+    "vdna_delta_nucleotides": 66112,
+    "vdna_pct_of_base_bytes": 1.576,
+    "vdna_compression_ratio_vs_base": 63.45,
+    "vdna_preview_64nt": "CCCGCACACATGATCAACAAAAAAAAAAAAAGGAATAAAAAAAAAAAACGCTAAAAAAAAAAAA",
+    "cluster_5_new_domain": {
+      "name": "quantum_circuits",
+      "before_adaptation": {
+        "n_queries": 32,
+        "hits_at_1": 0,
+        "recall_at_1_q16": 0,
+        "recall_at_1": 0.0,
+        "mrr_q16": 2278,
+        "mrr": 0.03476
+      },
+      "after_vdna_adaptation": {
+        "n_queries": 32,
+        "hits_at_1": 32,
+        "recall_at_1_q16": 65536,
+        "recall_at_1": 1.0,
+        "mrr_q16": 65536,
+        "mrr": 1.0
+      },
+      "recall_at_1_jump": 1.0,
+      "mrr_jump": 0.96524
+    },
+    "original_4_clusters_retention": {
+      "mean_recall_at_1_before": 1.0,
+      "mean_recall_at_1_after": 1.0,
+      "recall_at_1_forgetting_drop": 0.0,
+      "retention_pct": 100.0,
+      "zero_catastrophic_forgetting_verified": true,
+      "mean_mrr_before": 1.0,
+      "mean_mrr_after": 1.0,
+      "per_cluster_before": {
+        "code": {
+          "n_queries": 32,
+          "hits_at_1": 32,
+          "recall_at_1_q16": 65536,
+          "recall_at_1": 1.0,
+          "mrr_q16": 65536,
+          "mrr": 1.0
+        },
+        "math": {
+          "n_queries": 32,
+          "hits_at_1": 32,
+          "recall_at_1_q16": 65536,
+          "recall_at_1": 1.0,
+          "mrr_q16": 65536,
+          "mrr": 1.0
+        },
+        "sheaf_algebra": {
+          "n_queries": 32,
+          "hits_at_1": 32,
+          "recall_at_1_q16": 65536,
+          "recall_at_1": 1.0,
+          "mrr_q16": 65536,
+          "mrr": 1.0
+        },
+        "hardware_rtl": {
+          "n_queries": 32,
+          "hits_at_1": 32,
+          "recall_at_1_q16": 65536,
+          "recall_at_1": 1.0,
+          "mrr_q16": 65536,
+          "mrr": 1.0
+        }
+      },
+      "per_cluster_after": {
+        "code": {
+          "n_queries": 32,
+          "hits_at_1": 32,
+          "recall_at_1_q16": 65536,
+          "recall_at_1": 1.0,
+          "mrr_q16": 65536,
+          "mrr": 1.0
+        },
+        "math": {
+          "n_queries": 32,
+          "hits_at_1": 32,
+          "recall_at_1_q16": 65536,
+          "recall_at_1": 1.0,
+          "mrr_q16": 65536,
+          "mrr": 1.0
+        },
+        "sheaf_algebra": {
+          "n_queries": 32,
+          "hits_at_1": 32,
+          "recall_at_1_q16": 65536,
+          "recall_at_1": 1.0,
+          "mrr_q16": 65536,
+          "mrr": 1.0
+        },
+        "hardware_rtl": {
+          "n_queries": 32,
+          "hits_at_1": 32,
+          "recall_at_1_q16": 65536,
+          "recall_at_1": 1.0,
+          "mrr_q16": 65536,
+          "mrr": 1.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,828 @@
+{
+  "schema": "vld.wave3.multimodal-genomic-receipt/1.0",
+  "program": "VLD Genomic-Algebra R&D Program \u2014 Wave 3 Multimodal",
+  "date": "2026-12-13",
+  "target_model": "google/embeddinggemma-2 (740M: 270M Text + 170M Vision + 300M Audio)",
+  "target_drive_folder_id": "13rqG1xMKDsENbK3AQGNPFM6w38iUJns1",
+  "anchored_config_file_id": "1pnuZJLaJXDWUEDze3zWDBUQYJ91-OP8v",
+  "zero_float_kernel_audit": {
+    "kernels_audited": 17,
+    "kernel_names": [
+      "q16_rshift_even",
+      "q16_mul",
+      "q16_dot",
+      "q16_matmul",
+      "q16_isqrt",
+      "q16_sqrt",
+      "q16_div",
+      "fwht_int",
+      "fwht_ortho_q16",
+      "fwht_q4g32_quant_dequant_q16",
+      "fwht_ternary5_quant_dequant_q16",
+      "q16_centered_rmsnorm",
+      "q16_l2_normalize_rows",
+      "apply_2d_axial_rope_q16",
+      "q16_gelu_lut",
+      "q16_soft_logit_cap",
+      "q16_depthwise_conv1d_k5"
+    ],
+    "float_violations": 0,
+    "contains_float_in_kernels": false,
+    "zero_float_certified": true
+  },
+  "total_elapsed_sec": 59.257,
+  "executive_summary": {
+    "vision_2d_axial_rope_16L_preserved": true,
+    "vision_16L_norm_drift_ties_even_ppm": 95.62,
+    "vision_16L_ortho_err_ppm": 102.12,
+    "vision_theorem_c_16L_violations": 0,
+    "audio_soft_logit_cap_50_passed": true,
+    "audio_theorem_b_silu_12L_violations": 0,
+    "audio_clipped_linears_boost_snr": "NUANCED_YES_FOR_RAW_AND_TERNARY_REDUNDANT_FOR_FWHT_Q4",
+    "audio_clipped_2p5sigma_fwht_q4_gain_db": -0.4014,
+    "audio_clipped_2p5sigma_fwht_t5_gain_db": 0.0499,
+    "full_740m_bf16_bytes": 1488915288,
+    "full_inline_gtn_bytes": 300623936,
+    "full_inline_compression_x": 4.953,
+    "contravariant_gtn_bytes": 199043136,
+    "contravariant_compression_x": 7.48
+  },
+  "vision_encoder": {
+    "modality": "vision",
+    "model_type": "gemma4_vision",
+    "config": {
+      "num_hidden_layers": 16,
+      "hidden_size": 768,
+      "intermediate_size": 3072,
+      "num_attention_heads": 12,
+      "head_dim": 64,
+      "hidden_activation": "gelu_pytorch_tanh",
+      "rope_type": "axial_2d",
+      "rope_theta": 100.0,
+      "patch_size": 16,
+      "pooling_kernel_size": 3,
+      "soft_tokens_per_image": 280
+    },
+    "axial_2d_rope_16L": {
+      "grid_shape": [
+        14,
+        20
+      ],
+      "soft_tokens": 280,
+      "head_dim": 64,
+      "theta": 100.0,
+      "table_max_pythagorean_lsb_err": 1,
+      "layer_1_norm_drift_ties_even_ppm": 15.6,
+      "layer_16_norm_drift_ties_even_ppm": 95.62,
+      "layer_16_norm_drift_naive_trunc_ppm": 224.63,
+      "ties_even_vs_trunc_drift_reduction_x": 2.35,
+      "layer_1_ortho_err_ppm": 24.91,
+      "layer_16_ortho_err_ppm": 102.12,
+      "layer_16_cosine_vs_fp64": 0.999999985,
+      "max_2d_relative_shift_invariance_err_ppm": 15.26,
+      "preserves_norm_and_orthogonality_16L": true
+    },
+    "fwht_and_heterogeneous_codecs": {
+      "fwht64_involution_max_err": 0,
+      "fwht256_involution_max_err": 0,
+      "kurtosis_whitening": {
+        "attn_pre_excess_kurtosis": 25.1536,
+        "attn_post_fwht256_excess_kurtosis": 0.1083,
+        "attn_kurtosis_reduction_pct": 99.57,
+        "ffn_pre_excess_kurtosis": 922.5496,
+        "ffn_post_fwht256_excess_kurtosis": 3.6193,
+        "ffn_kurtosis_reduction_pct": 99.61
+      },
+      "attention_fwht_q4g32": {
+        "snr_db": 20.3715,
+        "cosine": 0.995449,
+        "mse": 1.787285e-05,
+        "max_abs_err": 0.02693
+      },
+      "ffn_fwht_ternary5": {
+        "snr_db": 7.0267,
+        "cosine": 0.895374,
+        "mse": 0.0003947098,
+        "max_abs_err": 5.333703
+      },
+      "ffn_fwht_q4g32_ref": {
+        "snr_db": 20.452,
+        "cosine": 0.995531,
+        "mse": 1.793683e-05,
+        "max_abs_err": 0.092262
+      },
+      "spatial_pool_3x3_to_280_tokens": {
+        "snr_db": 86.1615,
+        "cosine": 1.0,
+        "mse": 6.724424e-11,
+        "max_abs_err": 1.9e-05
+      },
+      "vision_16L_e2e_heterogeneous_vs_fp64": {
+        "snr_db": 9.906,
+        "cosine": 0.948265,
+        "mse": 0.006446645,
+        "max_abs_err": 0.320786
+      }
+    },
+    "theorem_c_zonotope_16L": {
+      "layers_propagated": 16,
+      "mc_trajectories": 2000,
+      "containment_violations": 0,
+      "soundness_pct": 100.0,
+      "median_zonotope_radius": 0.078308,
+      "median_naive_box_radius": 0.291631,
+      "tightening_vs_naive_box_median_x": 3.75,
+      "tightening_vs_naive_box_max_x": 4.14,
+      "theorem_c_constants_q16": {
+        "C_P": 73990,
+        "C_HALF_PP": 26145
+      }
+    },
+    "elapsed_sec": 41.661
+  },
+  "audio_encoder": {
+    "modality": "audio",
+    "model_type": "gemma4_audio",
+    "config": {
+      "num_hidden_layers": 12,
+      "hidden_size": 1024,
+      "num_attention_heads": 8,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "conv_kernel_size": 5,
+      "attention_logit_cap": 50.0,
+      "use_clipped_linears": true,
+      "residual_weight": 0.5,
+      "output_proj_dims": 1536,
+      "subsampling_conv_channels": [
+        128,
+        32
+      ]
+    },
+    "depthwise_conv1d_k5_q16": {
+      "shape_T_C": [
+        64,
+        1024
+      ],
+      "kernel_size": 5,
+      "causal": true,
+      "contains_float": false,
+      "snr_db": 94.8653,
+      "cosine": 1.0,
+      "mse": 8.083679e-11,
+      "max_abs_err": 3.8e-05
+    },
+    "soft_logit_cap_50_q16_lut": {
+      "formula": "50 * tanh(x / 50)",
+      "lut_segments": 640,
+      "lut_bytes": 2564,
+      "points_tested": 100001,
+      "monotonicity_violations": 0,
+      "odd_symmetry_violations": 0,
+      "cap_bound_violations": 0,
+      "cap_q16": 3276800,
+      "snr_db": 111.2696,
+      "cosine": 1.0,
+      "mse": 1.633004e-08,
+      "max_abs_err": 0.000491,
+      "passed": true
+    },
+    "theorem_b_silu_zonotope_12L": {
+      "sup_abs_silu_prime_ppm": 1099839,
+      "sup_abs_silu_double_prime_ppm": 500000,
+      "certified_C_P_ppm": 1099840,
+      "certified_C_HALF_PP_ppm": 250000,
+      "certified_C_HALF_PP_exact_bitshift": ">> 2 (0.25 exact in Q16.16 = 16384)",
+      "fuzz_trials": 200000,
+      "fuzz_violations": 0,
+      "max_emp_over_bound_ppm": 999993,
+      "conformer_12L_residual_weight": "0.5 (exact >> 1 bit-shift)",
+      "mc_trajectories": 2000,
+      "mc_containment_violations": 0,
+      "soundness_pct": 100.0,
+      "median_zonotope_radius": 3.657509,
+      "median_naive_box_radius": 24695.863544,
+      "tightening_vs_naive_box_median_x": 6756.82,
+      "tightening_vs_naive_box_max_x": 6843.24
+    },
+    "clipped_linears_snr_ablation": {
+      "hypothesis": "Does gemma4_audio use_clipped_linears=true improve FWHT_TERNARY5 / FWHT_Q4G32 SNR by suppressing outlier kurtosis?",
+      "verdict": "NUANCED_YES_FOR_RAW_AND_TERNARY_REDUNDANT_FOR_FWHT_Q4",
+      "key_delta_2p5sigma_vs_unclipped": {
+        "pre_fwht_kurtosis_drop": 127.1873,
+        "raw_q4g32_snr_gain_db": 2.4416,
+        "raw_ternary5_snr_gain_db": 2.4105,
+        "fwht_q4g32_snr_gain_db": -0.4014,
+        "fwht_ternary5_snr_gain_db": 0.0499
+      },
+      "key_delta_2sigma_vs_unclipped": {
+        "raw_q4g32_snr_gain_db": 3.4142,
+        "raw_ternary5_snr_gain_db": 2.9756,
+        "fwht_q4g32_snr_gain_db": -0.4069,
+        "fwht_ternary5_snr_gain_db": 0.0479
+      },
+      "regimes": {
+        "unclipped_baseline": {
+          "clip_threshold": null,
+          "pre_fwht_excess_kurtosis": 129.0751,
+          "post_fwht256_excess_kurtosis": 0.4922,
+          "raw_q4g32_snr_db": 16.2563,
+          "raw_ternary5_snr_db": 3.1617,
+          "fwht_q4g32_snr_db": 20.6645,
+          "fwht_q4g32_cosine": 0.995742,
+          "fwht_ternary5_snr_db": 7.1603,
+          "fwht_ternary5_cosine": 0.898723
+        },
+        "clipped_linear_4sigma": {
+          "clip_threshold": 0.20059,
+          "pre_fwht_excess_kurtosis": 5.1516,
+          "post_fwht256_excess_kurtosis": 0.0205,
+          "raw_q4g32_snr_db": 17.2616,
+          "raw_ternary5_snr_db": 4.6404,
+          "fwht_q4g32_snr_db": 20.3025,
+          "fwht_q4g32_cosine": 0.995376,
+          "fwht_ternary5_snr_db": 7.2169,
+          "fwht_ternary5_cosine": 0.900108
+        },
+        "clipped_linear_3sigma": {
+          "clip_threshold": 0.15044,
+          "pre_fwht_excess_kurtosis": 2.917,
+          "post_fwht256_excess_kurtosis": 0.0147,
+          "raw_q4g32_snr_db": 18.0603,
+          "raw_ternary5_snr_db": 5.1729,
+          "fwht_q4g32_snr_db": 20.2831,
+          "fwht_q4g32_cosine": 0.995355,
+          "fwht_ternary5_snr_db": 7.213,
+          "fwht_ternary5_cosine": 0.900013
+        },
+        "clipped_linear_2p5sigma": {
+          "clip_threshold": 0.12537,
+          "pre_fwht_excess_kurtosis": 1.8878,
+          "post_fwht256_excess_kurtosis": 0.0118,
+          "raw_q4g32_snr_db": 18.6979,
+          "raw_ternary5_snr_db": 5.5722,
+          "fwht_q4g32_snr_db": 20.2631,
+          "fwht_q4g32_cosine": 0.995332,
+          "fwht_ternary5_snr_db": 7.2102,
+          "fwht_ternary5_cosine": 0.899944
+        },
+        "clipped_linear_2sigma": {
+          "clip_threshold": 0.10029,
+          "pre_fwht_excess_kurtosis": 0.919,
+          "post_fwht256_excess_kurtosis": 0.0088,
+          "raw_q4g32_snr_db": 19.6705,
+          "raw_ternary5_snr_db": 6.1373,
+          "fwht_q4g32_snr_db": 20.2576,
+          "fwht_q4g32_cosine": 0.995328,
+          "fwht_ternary5_snr_db": 7.2082,
+          "fwht_ternary5_cosine": 0.899897
+        }
+      }
+    },
+    "elapsed_sec": 1.329
+  },
+  "trimodal_mrl_retrieval": {
+    "dataset": {
+      "n_aligned_concepts": 96,
+      "n_clusters": 24,
+      "hard_negatives_per_cluster": 3,
+      "n_queries": 48,
+      "mrl_dims": [
+        128,
+        256,
+        512,
+        768
+      ],
+      "zero_float_ranking": true
+    },
+    "fp64_oracle": {
+      "text_to_image": {
+        "128": {
+          "recall_at_1": 0.875,
+          "recall_at_5": 1.0,
+          "mrr": 0.9236
+        },
+        "256": {
+          "recall_at_1": 0.9583,
+          "recall_at_5": 1.0,
+          "mrr": 0.9792
+        },
+        "512": {
+          "recall_at_1": 0.9583,
+          "recall_at_5": 1.0,
+          "mrr": 0.9757
+        },
+        "768": {
+          "recall_at_1": 0.9375,
+          "recall_at_5": 1.0,
+          "mrr": 0.9635
+        }
+      },
+      "text_to_audio": {
+        "128": {
+          "recall_at_1": 0.8958,
+          "recall_at_5": 1.0,
+          "mrr": 0.9427
+        },
+        "256": {
+          "recall_at_1": 0.9583,
+          "recall_at_5": 1.0,
+          "mrr": 0.9792
+        },
+        "512": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "768": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "image_to_audio": {
+        "128": {
+          "recall_at_1": 0.875,
+          "recall_at_5": 1.0,
+          "mrr": 0.9375
+        },
+        "256": {
+          "recall_at_1": 0.9792,
+          "recall_at_5": 1.0,
+          "mrr": 0.9896
+        },
+        "512": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "768": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    "uniform_fwht_ternary5": {
+      "text_to_image": {
+        "128": {
+          "recall_at_1": 0.6875,
+          "recall_at_5": 0.9167,
+          "mrr": 0.7869
+        },
+        "256": {
+          "recall_at_1": 0.8125,
+          "recall_at_5": 1.0,
+          "mrr": 0.8826
+        },
+        "512": {
+          "recall_at_1": 0.8333,
+          "recall_at_5": 0.9792,
+          "mrr": 0.8976
+        },
+        "768": {
+          "recall_at_1": 0.7708,
+          "recall_at_5": 0.9792,
+          "mrr": 0.8589
+        }
+      },
+      "text_to_audio": {
+        "128": {
+          "recall_at_1": 0.6458,
+          "recall_at_5": 0.8958,
+          "mrr": 0.7578
+        },
+        "256": {
+          "recall_at_1": 0.7292,
+          "recall_at_5": 1.0,
+          "mrr": 0.8434
+        },
+        "512": {
+          "recall_at_1": 0.75,
+          "recall_at_5": 1.0,
+          "mrr": 0.8628
+        },
+        "768": {
+          "recall_at_1": 0.7917,
+          "recall_at_5": 1.0,
+          "mrr": 0.8809
+        }
+      },
+      "image_to_audio": {
+        "128": {
+          "recall_at_1": 0.6875,
+          "recall_at_5": 0.9375,
+          "mrr": 0.7905
+        },
+        "256": {
+          "recall_at_1": 0.7917,
+          "recall_at_5": 0.9792,
+          "mrr": 0.8793
+        },
+        "512": {
+          "recall_at_1": 0.875,
+          "recall_at_5": 1.0,
+          "mrr": 0.9323
+        },
+        "768": {
+          "recall_at_1": 0.9375,
+          "recall_at_5": 1.0,
+          "mrr": 0.9653
+        }
+      },
+      "cosine_fidelity_vs_fp64_768d": {
+        "text": 0.808508,
+        "vision": 0.808145,
+        "audio": 0.81449
+      }
+    },
+    "heterogeneous_genomic_algebra": {
+      "text_to_image": {
+        "128": {
+          "recall_at_1": 0.875,
+          "recall_at_5": 0.9792,
+          "mrr": 0.9184
+        },
+        "256": {
+          "recall_at_1": 0.9583,
+          "recall_at_5": 1.0,
+          "mrr": 0.974
+        },
+        "512": {
+          "recall_at_1": 0.9375,
+          "recall_at_5": 1.0,
+          "mrr": 0.9635
+        },
+        "768": {
+          "recall_at_1": 0.9375,
+          "recall_at_5": 1.0,
+          "mrr": 0.9653
+        }
+      },
+      "text_to_audio": {
+        "128": {
+          "recall_at_1": 0.875,
+          "recall_at_5": 1.0,
+          "mrr": 0.9288
+        },
+        "256": {
+          "recall_at_1": 0.9583,
+          "recall_at_5": 1.0,
+          "mrr": 0.9792
+        },
+        "512": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "768": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "image_to_audio": {
+        "128": {
+          "recall_at_1": 0.8958,
+          "recall_at_5": 1.0,
+          "mrr": 0.9479
+        },
+        "256": {
+          "recall_at_1": 0.9792,
+          "recall_at_5": 1.0,
+          "mrr": 0.9896
+        },
+        "512": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "768": {
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "cosine_fidelity_vs_fp64_768d": {
+        "text": 0.988597,
+        "vision": 0.988713,
+        "audio": 0.991034
+      }
+    }
+  },
+  "full_740m_compression_budget": {
+    "source_ground": {
+      "file_name": "model.safetensors",
+      "file_bytes_bf16": 1488915288,
+      "file_gb_bf16": 1.4889,
+      "header_bytes": 171312,
+      "tensor_payload_bytes": 1488743976,
+      "total_bf16_params": 744371988,
+      "tensor_count": 1376
+    },
+    "modality_summary": {
+      "Embedder": {
+        "params": 134217728,
+        "bf16_bytes": 268435456,
+        "inline_gtn_bytes": 83890176,
+        "koopman_gtn_bytes": 83890176,
+        "contravariant_gtn_bytes": 4096,
+        "bf16_mb": 268.44,
+        "inline_gtn_mb": 83.89,
+        "inline_ratio_x": 3.2,
+        "inline_effective_bpp": 5.0002,
+        "koopman_gtn_mb": 83.89,
+        "koopman_ratio_x": 3.2,
+        "contravariant_gtn_mb": 0.0,
+        "contravariant_ratio_x": 65536.0
+      },
+      "Text": {
+        "params": 130490880,
+        "bf16_bytes": 260981760,
+        "inline_gtn_bytes": 50643776,
+        "koopman_gtn_bytes": 32949056,
+        "contravariant_gtn_bytes": 32949056,
+        "bf16_mb": 260.98,
+        "inline_gtn_mb": 50.64,
+        "inline_ratio_x": 5.153,
+        "inline_effective_bpp": 3.1048,
+        "koopman_gtn_mb": 32.95,
+        "koopman_ratio_x": 7.921,
+        "contravariant_gtn_mb": 32.95,
+        "contravariant_ratio_x": 7.921
+      },
+      "Vision": {
+        "params": 159892224,
+        "bf16_bytes": 319784448,
+        "inline_gtn_bytes": 51779200,
+        "koopman_gtn_bytes": 51779200,
+        "contravariant_gtn_bytes": 51779200,
+        "bf16_mb": 319.78,
+        "inline_gtn_mb": 51.78,
+        "inline_ratio_x": 6.176,
+        "inline_effective_bpp": 2.5907,
+        "koopman_gtn_mb": 51.78,
+        "koopman_ratio_x": 6.176,
+        "contravariant_gtn_mb": 51.78,
+        "contravariant_ratio_x": 6.176
+      },
+      "Audio": {
+        "params": 319771156,
+        "bf16_bytes": 639542312,
+        "inline_gtn_bytes": 114306688,
+        "koopman_gtn_bytes": 114306688,
+        "contravariant_gtn_bytes": 114306688,
+        "bf16_mb": 639.54,
+        "inline_gtn_mb": 114.31,
+        "inline_ratio_x": 5.595,
+        "inline_effective_bpp": 2.8597,
+        "koopman_gtn_mb": 114.31,
+        "koopman_ratio_x": 5.595,
+        "contravariant_gtn_mb": 114.31,
+        "contravariant_ratio_x": 5.595
+      }
+    },
+    "totals": {
+      "total_params": 744371988,
+      "source_bf16_bytes": 1488915288,
+      "gtn_header_and_seal_bytes": 4096,
+      "profile_1_full_inline_gtn": {
+        "gtn_bytes": 300623936,
+        "gtn_mb": 300.62,
+        "compression_ratio_x": 4.953,
+        "effective_bpp": 3.2309,
+        "acgt_base4_chars": 1202495744
+      },
+      "profile_2_koopman_depth_skip_gtn": {
+        "gtn_bytes": 282929216,
+        "gtn_mb": 282.93,
+        "compression_ratio_x": 5.263,
+        "effective_bpp": 3.0407,
+        "acgt_base4_chars": 1131716864
+      },
+      "profile_3_contravariant_ground_view_gtn": {
+        "gtn_bytes": 199043136,
+        "gtn_mb": 199.04,
+        "compression_ratio_x": 7.48,
+        "effective_bpp": 2.1392,
+        "acgt_base4_chars": 796172544
+      }
+    },
+    "component_breakdown": [
+      {
+        "modality": "Embedder",
+        "component": "embed_tokens [262144 x 512]",
+        "params": 134217728,
+        "bf16_bytes": 268435456,
+        "inline_codec": "FWHT_Q4G32",
+        "inline_bpp": 5.0,
+        "inline_gtn_bytes": 83890176,
+        "inline_ratio_x": 3.2,
+        "koopman_gtn_bytes": 83890176,
+        "contravariant_gtn_bytes": 4096
+      },
+      {
+        "modality": "Text",
+        "component": "20x Sliding GQA Attn (Q/K/V/O)",
+        "params": 31457280,
+        "bf16_bytes": 62914560,
+        "inline_codec": "FWHT_Q4G32",
+        "inline_bpp": 5.0,
+        "inline_gtn_bytes": 19665920,
+        "inline_ratio_x": 3.199,
+        "koopman_gtn_bytes": 1971200,
+        "contravariant_gtn_bytes": 1971200
+      },
+      {
+        "modality": "Text",
+        "component": "4x Full Attn {05,11,17,23} (Dual-Consensus)",
+        "params": 10485760,
+        "bf16_bytes": 20971520,
+        "inline_codec": "DUAL_CONSENSUS_Q4",
+        "inline_bpp": 10.0,
+        "inline_gtn_bytes": 13108224,
+        "inline_ratio_x": 1.6,
+        "koopman_gtn_bytes": 13108224,
+        "contravariant_gtn_bytes": 13108224
+      },
+      {
+        "modality": "Text",
+        "component": "24x GeGLU FFN (gate/up/down)",
+        "params": 75497472,
+        "bf16_bytes": 150994944,
+        "inline_codec": "FWHT_TERNARY5",
+        "inline_bpp": 1.6,
+        "inline_gtn_bytes": 15104128,
+        "inline_ratio_x": 9.997,
+        "koopman_gtn_bytes": 15104128,
+        "contravariant_gtn_bytes": 15104128
+      },
+      {
+        "modality": "Text",
+        "component": "24x PLE Gates & Per-Layer Projections",
+        "params": 12582912,
+        "bf16_bytes": 25165824,
+        "inline_codec": "FWHT_TERNARY5",
+        "inline_bpp": 1.6,
+        "inline_gtn_bytes": 2519680,
+        "inline_ratio_x": 9.988,
+        "koopman_gtn_bytes": 2519680,
+        "contravariant_gtn_bytes": 2519680
+      },
+      {
+        "modality": "Text",
+        "component": "Theorem D+ MRL Head [512 x 768]",
+        "params": 393216,
+        "bf16_bytes": 786432,
+        "inline_codec": "FWHT_Q4G32",
+        "inline_bpp": 5.0,
+        "inline_gtn_bytes": 245824,
+        "inline_ratio_x": 3.199,
+        "koopman_gtn_bytes": 245824,
+        "contravariant_gtn_bytes": 245824
+      },
+      {
+        "modality": "Text",
+        "component": "CenteredRMSNorms (Theorem D+ Absorbed)",
+        "params": 74240,
+        "bf16_bytes": 148480,
+        "inline_codec": "ABSORBED_DPLUS",
+        "inline_bpp": 0.0,
+        "inline_gtn_bytes": 0,
+        "inline_ratio_x": "INF (Absorbed)",
+        "koopman_gtn_bytes": 0,
+        "contravariant_gtn_bytes": 0
+      },
+      {
+        "modality": "Vision",
+        "component": "Patch Embed + 2D Pos Embed [10240 x 768]",
+        "params": 8454144,
+        "bf16_bytes": 16908288,
+        "inline_codec": "FWHT_Q4G32",
+        "inline_bpp": 5.0,
+        "inline_gtn_bytes": 5283968,
+        "inline_ratio_x": 3.2,
+        "koopman_gtn_bytes": 5283968,
+        "contravariant_gtn_bytes": 5283968
+      },
+      {
+        "modality": "Vision",
+        "component": "16x Vision Attn (12h, d=64, Axial RoPE)",
+        "params": 37748736,
+        "bf16_bytes": 75497472,
+        "inline_codec": "FWHT_Q4G32",
+        "inline_bpp": 5.0,
+        "inline_gtn_bytes": 23597056,
+        "inline_ratio_x": 3.199,
+        "koopman_gtn_bytes": 23597056,
+        "contravariant_gtn_bytes": 23597056
+      },
+      {
+        "modality": "Vision",
+        "component": "16x Vision GeGLU FFN [768 <-> 3072]",
+        "params": 113246208,
+        "bf16_bytes": 226492416,
+        "inline_codec": "FWHT_TERNARY5",
+        "inline_bpp": 1.6,
+        "inline_gtn_bytes": 22652352,
+        "inline_ratio_x": 9.999,
+        "koopman_gtn_bytes": 22652352,
+        "contravariant_gtn_bytes": 22652352
+      },
+      {
+        "modality": "Vision",
+        "component": "Vision-to-LM Projector [768 -> 512]",
+        "params": 393216,
+        "bf16_bytes": 786432,
+        "inline_codec": "FWHT_Q4G32",
+        "inline_bpp": 5.0,
+        "inline_gtn_bytes": 245824,
+        "inline_ratio_x": 3.199,
+        "koopman_gtn_bytes": 245824,
+        "contravariant_gtn_bytes": 245824
+      },
+      {
+        "modality": "Vision",
+        "component": "Vision RMSNorms (Absorbed)",
+        "params": 49920,
+        "bf16_bytes": 99840,
+        "inline_codec": "ABSORBED_DPLUS",
+        "inline_bpp": 0.0,
+        "inline_gtn_bytes": 0,
+        "inline_ratio_x": "INF (Absorbed)",
+        "koopman_gtn_bytes": 0,
+        "contravariant_gtn_bytes": 0
+      },
+      {
+        "modality": "Audio",
+        "component": "12x Conformer Macaron FFNs (SiLU)",
+        "params": 201326592,
+        "bf16_bytes": 402653184,
+        "inline_codec": "FWHT_TERNARY5",
+        "inline_bpp": 1.6,
+        "inline_gtn_bytes": 40268416,
+        "inline_ratio_x": 9.999,
+        "koopman_gtn_bytes": 40268416,
+        "contravariant_gtn_bytes": 40268416
+      },
+      {
+        "modality": "Audio",
+        "component": "12x Conformer 8h Attn (Clipped Linears)",
+        "params": 62914560,
+        "bf16_bytes": 125829120,
+        "inline_codec": "FWHT_Q4G32",
+        "inline_bpp": 5.0,
+        "inline_gtn_bytes": 39325440,
+        "inline_ratio_x": 3.2,
+        "koopman_gtn_bytes": 39325440,
+        "contravariant_gtn_bytes": 39325440
+      },
+      {
+        "modality": "Audio",
+        "component": "12x Conformer Conv1D Module (k=5 + PW)",
+        "params": 37810176,
+        "bf16_bytes": 75620352,
+        "inline_codec": "FWHT_Q4G32",
+        "inline_bpp": 5.0,
+        "inline_gtn_bytes": 23633664,
+        "inline_ratio_x": 3.2,
+        "koopman_gtn_bytes": 23633664,
+        "contravariant_gtn_bytes": 23633664
+      },
+      {
+        "modality": "Audio",
+        "component": "Audio Output Proj [1024->1536->512]",
+        "params": 2359296,
+        "bf16_bytes": 4718592,
+        "inline_codec": "FWHT_Q4G32",
+        "inline_bpp": 5.0,
+        "inline_gtn_bytes": 1474688,
+        "inline_ratio_x": 3.2,
+        "koopman_gtn_bytes": 1474688,
+        "contravariant_gtn_bytes": 1474688
+      },
+      {
+        "modality": "Audio_and_Aux",
+        "component": "Subsampling Conv2D, PLE Aux, Biases/Norms",
+        "params": 15360532,
+        "bf16_bytes": 30721064,
+        "inline_codec": "FWHT_Q4G32",
+        "inline_bpp": 5.0,
+        "inline_gtn_bytes": 9604480,
+        "inline_ratio_x": 3.199,
+        "koopman_gtn_bytes": 9604480,
+        "contravariant_gtn_bytes": 9604480
+      }
+    ]
+  },
+  "file_checksums_sha256": {
+    "q16_genomic_core.py": "a7e04571e1065e05f423be42b43cf4de0612d03ef3ca9ff8e0c4bfa376cf4251",
+    "vision_encoder_vld.py": "fac0fbb9d7bec04c06bed977af13c3a4b874d81d35d7e2da0fd4e6502872b1ba",
+    "audio_encoder_vld.py": "9b9be884dd82f7ece84995c43bf4f873653bb921d6aadb921e2f58c7dc3696ca",
+    "trimodal_mrl_and_budget.py": "d17d74b4c0e2b70ba5812ccf336325cfc93f395a2719ec6db364df320c4f54d9",
+    "run_all_wave3.py": "1c72cefa88c124d8c1672f26ad26f7043c27153e8013d4ae375dd153427472d3",
+    "vision_vld_results.json": "3e9426dc9a37df60fd87c8c1d54d05f94f2c4b552f940bc2d20ecad008b12c5b",
+    "audio_vld_results.json": "34929c7aa2f4ed4225c8d118e0eedbfa9819463a42da0bc6122e4d729404f609",
+    "trimodal_mrl_budget_results.json": "76cc7d0729c5b685654b6e8d9b3cb4afb7624a0d38568fba732bddea4e63165f"
+  }
+}

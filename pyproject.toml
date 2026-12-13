@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vld-genomic-algebra"
+version = "1.0.0"
+description = "Zero-float Genomic-Algebra compiler (Safetensors -> GenomicTensor v1.0 .gtn) and bit-exact integer EmbeddingGemma-2 ribosome under Virtual Layer Dynamics (VLD)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Kier73", email = "kier73research@gmail.com" }]
+keywords = [
+    "virtual-layer-dynamics",
+    "genomic-algebra",
+    "zero-float",
+    "fwht",
+    "embeddinggemma",
+    "quantization",
+    "savce",
+    "vdna-lang",
+]
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+accel = ["numba>=0.60"]
+oracle = [
+    "torch>=2.6",
+    "transformers>=5.18",
+    "sentence-transformers>=6.1",
+    "safetensors>=0.5",
+    "tokenizers>=0.21",
+]
+dev = ["pytest>=8.0", "scipy>=1.13"]
+
+[project.scripts]
+vld-ga = "vld_genomic_algebra.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,40 @@
+# Large compiled model containers & raw weights (hosted on Google Drive 5 TB ground)
+artifacts/
+*.safetensors
+*.gtn.acgt
+# Keep small wave-2 samples under samples/, ignore large local compiled .gtn
+*.gtn
+!samples/*.gtn
+
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.venv/
+venv/
+
+# Native compiler outputs
+*.obj
+*.o
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.exe
+*.dll
+*.so
+*.dylib
+native/target/
+native/gtn_runtime
+native/gtn_runtime_scalar
+native/gtn_runtime_avx2
+
+# Temporary / scratch
+.gtn_arena_*
+*.tmp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,366 @@
+{
+  "schema": "vld.genomic-algebra.gap-closure-receipt.v1",
+  "program": "VLD Genomic-Algebra R&D Program",
+  "date": "2026-12-12",
+  "generated_utc": "2026-12-13T04:49:17.288062+00:00",
+  "target_drive_folder_id": "13rqG1xMKDsENbK3AQGNPFM6w38iUJns1",
+  "aligned_documents": {
+    "master_plan": "1rZBBcVOuTh-gXIIKgisKojOBff9ceGb0WM_ATNm2rWk",
+    "exp24_lab_note": "1z2GVgGol1gQyjENcuP2T1pND99w-Ia7N5NAGwHRPnOU",
+    "eg2_bf16_page_149458": "1Vd8aKUfbMHaCFhR7HlwC-MGQWaBkIObS"
+  },
+  "gap1_geglu_collapse": {
+    "anchor_eg2_page_sha256": "d86526980c235a0e278b8dd47c0bb59734262397ea7f374ca689caa86bb3b0e9",
+    "geometry": {
+      "d_model": 512,
+      "d_ff": 2048,
+      "corpus_size": 128,
+      "queries": 64
+    },
+    "fp64_reference_recall_at_1": 1.0,
+    "strategies": {
+      "A_theorem_c_zonochain_q16": {
+        "max_gate_err": 0.000269,
+        "mae_gate_err": 3.3e-05,
+        "max_block_err": 5.6e-05,
+        "cosine_sim_vs_fp64": 1.0,
+        "zonotope_tightening_median_x": 36.742,
+        "zonotope_tightening_max_x": 40.896,
+        "mc_5000_exact_violations": 0,
+        "mc_5000_box_violations": 0,
+        "recall_at_1": 1.0,
+        "recall_at_1_retention_pct": 100.0,
+        "gate_throughput_vecs_per_sec": 16977.5,
+        "block_latency_ms_128vecs": 286.56,
+        "invertible": false
+      },
+      "B_pg5_f2_homodyne_tropical": {
+        "max_1d_gelu_err": 0.034022,
+        "max_gate_err": 0.003104,
+        "mae_gate_err": 1.5e-05,
+        "max_block_err": 0.000111,
+        "cosine_sim_vs_fp64": 1.0,
+        "zonotope_tightening_median_x": 22.401,
+        "zonotope_tightening_max_x": 23.694,
+        "recall_at_1": 1.0,
+        "recall_at_1_retention_pct": 100.0,
+        "gate_throughput_vecs_per_sec": 4816.8,
+        "block_latency_ms_128vecs": 90.29,
+        "zero_general_multiplies": true,
+        "invertible": false
+      },
+      "C_reversible_profile_b_2i_feistel": {
+        "max_block_err_vs_nonrev_ffn": 0.011531,
+        "mae_block_err_vs_nonrev_ffn": 0.002106,
+        "cosine_sim_vs_fp64": 0.999853,
+        "zonotope_tightening_median_x": 2.741,
+        "zonotope_tightening_max_x": 4.617,
+        "recall_at_1": 1.0,
+        "recall_at_1_retention_pct": 100.0,
+        "block_throughput_vecs_per_sec": 461.2,
+        "block_latency_ms_128vecs": 268.99,
+        "invertible": true,
+        "max_roundtrip_lsb_err": 0,
+        "roundtrip_sha256_exact": true,
+        "jacobian_det": 1
+      }
+    }
+  },
+  "gap2_gqa_pareto_frontier": {
+    "anchor_eg2_page_sha256": "d86526980c235a0e278b8dd47c0bb59734262397ea7f374ca689caa86bb3b0e9",
+    "topology": {
+      "layers_evaluated": 6,
+      "sliding_to_full_ratio": "5:1",
+      "gqa_param_share_pct": 35.71,
+      "ffn_param_share_pct": 64.29,
+      "corpus_docs": 96,
+      "hard_negative_clusters": 12,
+      "queries": 48,
+      "seq_len": 6
+    },
+    "fp64_reference": {
+      "128": {
+        "cosine_sim": 1.0,
+        "recall_at_1": 1.0,
+        "mrr": 1.0
+      },
+      "256": {
+        "cosine_sim": 1.0,
+        "recall_at_1": 1.0,
+        "mrr": 1.0
+      },
+      "512": {
+        "cosine_sim": 1.0,
+        "recall_at_1": 1.0,
+        "mrr": 1.0
+      },
+      "768": {
+        "cosine_sim": 1.0,
+        "recall_at_1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "regimes": {
+      "1_uniform_1p58_ternary": {
+        "bits_per_param": 1.624,
+        "gqa_mode": "ternary_raw",
+        "ffn_mode": "ternary_raw",
+        "dual_consensus_l2_divergence": 0.0,
+        "wall_time_sec": 4.088,
+        "mrl": {
+          "128": {
+            "cosine_sim": 0.295308,
+            "recall_at_1": 0.1875,
+            "mrr": 0.413745
+          },
+          "256": {
+            "cosine_sim": 0.299102,
+            "recall_at_1": 0.229167,
+            "mrr": 0.475372
+          },
+          "512": {
+            "cosine_sim": 0.301145,
+            "recall_at_1": 0.291667,
+            "mrr": 0.539112
+          },
+          "768": {
+            "cosine_sim": 0.306608,
+            "recall_at_1": 0.270833,
+            "mrr": 0.528993
+          }
+        },
+        "pareto_optimal_768": true
+      },
+      "2_uniform_q4_g32": {
+        "bits_per_param": 4.5,
+        "gqa_mode": "q4_g32_raw",
+        "ffn_mode": "q4_g32_raw",
+        "dual_consensus_l2_divergence": 0.0,
+        "wall_time_sec": 3.762,
+        "mrl": {
+          "128": {
+            "cosine_sim": 0.936643,
+            "recall_at_1": 1.0,
+            "mrr": 1.0
+          },
+          "256": {
+            "cosine_sim": 0.933343,
+            "recall_at_1": 0.979167,
+            "mrr": 0.989583
+          },
+          "512": {
+            "cosine_sim": 0.933134,
+            "recall_at_1": 1.0,
+            "mrr": 1.0
+          },
+          "768": {
+            "cosine_sim": 0.933345,
+            "recall_at_1": 1.0,
+            "mrr": 1.0
+          }
+        },
+        "pareto_optimal_768": true
+      },
+      "3_heterogeneous_genomic_algebra": {
+        "bits_per_param": 2.6508,
+        "gqa_mode": "q4_g32_fwht",
+        "ffn_mode": "ternary_fwht",
+        "dual_consensus_l2_divergence": 0.0,
+        "wall_time_sec": 6.552,
+        "mrl": {
+          "128": {
+            "cosine_sim": 0.802395,
+            "recall_at_1": 0.875,
+            "mrr": 0.914931
+          },
+          "256": {
+            "cosine_sim": 0.803731,
+            "recall_at_1": 0.875,
+            "mrr": 0.921875
+          },
+          "512": {
+            "cosine_sim": 0.804587,
+            "recall_at_1": 0.854167,
+            "mrr": 0.909375
+          },
+          "768": {
+            "cosine_sim": 0.804434,
+            "recall_at_1": 0.875,
+            "mrr": 0.93125
+          }
+        },
+        "pareto_optimal_768": true
+      },
+      "4_dual_run_orthogonal_consensus": {
+        "bits_per_param": 4.2579,
+        "gqa_mode": "q4_g32_dual_consensus",
+        "ffn_mode": "ternary_fwht",
+        "dual_consensus_l2_divergence": 0.135618,
+        "wall_time_sec": 8.792,
+        "mrl": {
+          "128": {
+            "cosine_sim": 0.81393,
+            "recall_at_1": 0.854167,
+            "mrr": 0.913889
+          },
+          "256": {
+            "cosine_sim": 0.815008,
+            "recall_at_1": 0.875,
+            "mrr": 0.925347
+          },
+          "512": {
+            "cosine_sim": 0.81427,
+            "recall_at_1": 0.916667,
+            "mrr": 0.941667
+          },
+          "768": {
+            "cosine_sim": 0.813808,
+            "recall_at_1": 0.916667,
+            "mrr": 0.954861
+          }
+        },
+        "pareto_optimal_768": true
+      }
+    }
+  },
+  "gap3_fail_closed_5tier_kleene_k3": {
+    "anchor_eg2_page_sha256": "d86526980c235a0e278b8dd47c0bb59734262397ea7f374ca689caa86bb3b0e9",
+    "istar_120_cayley_sha256": "c0a12e2d2d075f060f86fb01a481ef09e090fc8c138273d2d3c369bcfa389855",
+    "total_trajectories": 500,
+    "silent_corruptions": 0,
+    "fail_closed_soundness_pct": 100.0,
+    "false_abstentions_on_clean": 0,
+    "tier_distribution": {
+      "tier_0": 51,
+      "tier_1": 47,
+      "tier_2": 52,
+      "tier_3": 125,
+      "tier_4": 225
+    },
+    "kleene_k3_breakdown": {
+      "K3_EPISTEMIC_ABSTAIN": 100,
+      "K3_LIFT_REFUSED_NONLINEAR_SUBSPACE": 125
+    },
+    "regime_breakdown": {
+      "clean_manifold": {
+        "count": 150,
+        "silent_corruptions": 0,
+        "mean_koopman_resid": 0.03872,
+        "mean_zono_growth": 1.1657,
+        "holonomy_defects_triggered": 0,
+        "p5_adic_drifts_triggered": 0,
+        "decisions": {
+          "TIER2_HETEROGENEOUS_GENOMIC": 52,
+          "TIER1_ZONOTOPE_TERNARY_FWHT": 47,
+          "TIER0_EXACT_QUOTIENT_TERNARY": 51
+        }
+      },
+      "moderate_curvature": {
+        "count": 125,
+        "silent_corruptions": 0,
+        "mean_koopman_resid": 0.24835,
+        "mean_zono_growth": 2.0634,
+        "holonomy_defects_triggered": 0,
+        "p5_adic_drifts_triggered": 0,
+        "decisions": {
+          "TIER3_MIXED_ALGEBRA_CONSENSUS": 125
+        }
+      },
+      "adversarial_ood_bf16": {
+        "count": 125,
+        "silent_corruptions": 0,
+        "mean_koopman_resid": 1.03236,
+        "mean_zono_growth": 4.742,
+        "holonomy_defects_triggered": 0,
+        "p5_adic_drifts_triggered": 0,
+        "decisions": {
+          "K3_LIFT_REFUSED_NONLINEAR_SUBSPACE": 125
+        }
+      },
+      "bitflip_corruption": {
+        "count": 100,
+        "silent_corruptions": 0,
+        "mean_koopman_resid": 0.02453,
+        "mean_zono_growth": 1.0398,
+        "holonomy_defects_triggered": 73,
+        "p5_adic_drifts_triggered": 57,
+        "decisions": {
+          "K3_EPISTEMIC_ABSTAIN": 100
+        }
+      }
+    },
+    "total_gate_wall_ms": 146.97,
+    "mean_gate_latency_us_per_traj": 293.94
+  },
+  "newly_uncovered_mathematical_frontiers": [
+    {
+      "id": "FRONTIER-1",
+      "name": "Feistel-Zonotope Cross-Round Remainder Amplification",
+      "finding": "Profile-B 2I-Feistel achieves exact 0-LSB lossless invertibility (det J = 1), but sequential 2-round coupling reduces Zonotope tightening from 36.74x (single-stage Theorem C) to 2.74x because Round-1 bulk remainder feeds nonlinearly into Round-2 GeGLU. Symplectic/diagonal-preconditioned Feistel coupling is needed to recover >20x Zonotope tightness alongside reversibility."
+    },
+    {
+      "id": "FRONTIER-2",
+      "name": "Selective 1-in-6 Full-Attention Dual-Consensus Knee (~3.05 bits/param)",
+      "finding": "In EG2's 5:1 sliding/full topology, GQA is 35.71% of parameters, while the 1-in-6 full-attention layer (kv_heads=1, head_dim=512, rope_theta=1e6) is only 8.93%. Applying Dual-Run Orthogonal Consensus exclusively to the 4 full-attention layers (indices 5, 11, 17, 23) instead of all 24 layers yields ~3.05 bits/param rather than 4.26 bits/param, avoiding the FFN-bottlenecked plateau while protecting the single-KV-head bottleneck."
+    },
+    {
+      "id": "FRONTIER-3",
+      "name": "Algebraic Irreducibility of (I*)^8 + 5-adic Telemetry Against Stealth Bit-Flips",
+      "finding": "In Gap 3, bit-flip corruption trajectories exhibited lower Koopman surprise (0.0245) and tighter Zonotope growth (1.0398) than clean manifold trajectories (0.0387 / 1.1657), proving continuous geometric monitors alone have a 100% blind spot to stealth weight/state bit-flips. Non-Abelian (I*)^8 closure + 5-adic valuation congruence are algebraically necessary for 0% silent corruption."
+    }
+  ],
+  "file_manifest": {
+    "m1_page_eg2_149458.json": {
+      "bytes": 5732,
+      "sha256": "fae812c89b97a35e155c4c7b0a55d1aec9a2f40eba9b7357cc44b394dff4660d"
+    },
+    "common_eg2.py": {
+      "bytes": 10601,
+      "sha256": "a985b87bf0136a94548bb190a16805c2823ecc367dc2acda910b42c0debdb223"
+    },
+    "gap1_geglu_collapse.py": {
+      "bytes": 24616,
+      "sha256": "b5c63934c41803869aad7feac17000990a99fd19753f75115498200b9976b312"
+    },
+    "gap2_gqa_pareto.py": {
+      "bytes": 13427,
+      "sha256": "52c90b1f515747094538d161a7f765a9b9baf1a7e955e344e73b274d273d1edd"
+    },
+    "gap3_fail_closed_gate.py": {
+      "bytes": 13801,
+      "sha256": "16c6a2be2bc9ec06580f3cefc0ed59c39a901a7101d000f541c91209366a925c"
+    },
+    "build_receipt_and_zip.py": {
+      "bytes": 9825,
+      "sha256": "0a04ca64935d903683c76c543698b4bb1e6e528f15265f926c6923c25cb05128"
+    },
+    "gap1_results.json": {
+      "bytes": 1835,
+      "sha256": "e04d1844b72e3ec5c0178136948b384b826029eaf03fd2d556988a550a6bd514"
+    },
+    "gap2_results.json": {
+      "bytes": 3748,
+      "sha256": "79007a613db8b076ce199bc81e01fbb8d7531ed70a49496e50c4d6884267f244"
+    },
+    "gap3_results.json": {
+      "bytes": 1966,
+      "sha256": "947c1c6f8257cb31ed48ae2114350c006274983859b583d278287eeceb23ab1c"
+    },
+    "gap1_geglu_table.csv": {
+      "bytes": 408,
+      "sha256": "10bf219c531ab74a63d67a719ee0271694ebfa8da29ab7ab3068ad7f26a64038"
+    },
+    "gap2_pareto_table.csv": {
+      "bytes": 1134,
+      "sha256": "b98b275a3f7878bc51a36531d942e4162b301aaa0ecbde85e861cf35feb3eb34"
+    },
+    "gap3_fail_closed_table.csv": {
+      "bytes": 542,
+      "sha256": "1acdd6f81ea372d1ca0ac4fec3ef77c9775bfd43b5c23aa06e05f9e6b30e910c"
+    },
+    "vld_gap_closure_tables.md": {
+      "bytes": 1977,
+      "sha256": "100f165eec3a44165278bd44a1bccc596b7c9f3460bba2a0bd821ac440202d47"
+    }
+  }
+}

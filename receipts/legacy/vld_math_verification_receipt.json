@@ -1,0 +1,134 @@
+{
+  "contains_float": false,
+  "payload": {
+    "all_pillars_passed": true,
+    "contains_float": false,
+    "date": "2026-12-12",
+    "pillars": {
+      "pillar_a_fwht_ternary_pg5_prism": {
+        "fwht256_add_sub_ops": 2048,
+        "fwht256_max_involutory_err": 0,
+        "fwht256_max_parseval_err": 0,
+        "fwht256_multipliers": 0,
+        "fwht256_trials": 200,
+        "passed": true,
+        "pg5_bitshift_55d_max_err_by_channel": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pg5_bitshift_55d_trials": 1000,
+        "pg5_fwht64_forward_max_err": 0,
+        "pg5_homodyne_x2_products_tested": 14000,
+        "pg5_homodyne_x2_shift6_max_err": 0,
+        "pg5_incidence_gram_err": 0,
+        "pg5_odd_nonlinearity_offdiag_leakage": 0,
+        "pg5_relu_strict_upper_triangular_leakage": 0,
+        "ternary_b158_max_err": 0,
+        "ternary_b158_trials": 500,
+        "tropical_distributivity_violations": 0
+      },
+      "pillar_b_koopman_hankel_depth_skip": {
+        "active_layers_k": 6,
+        "d_model": 512,
+        "koopman_rank_r": 16,
+        "max_empirical_over_bound_ppm": 93042,
+        "nonlinear_refusal_trials": 50,
+        "nonlinear_refusals_caught": 50,
+        "passed": true,
+        "routine_trials": 50,
+        "skipped_layers": 18,
+        "spectral_bound_violations": 0,
+        "total_layers": 24
+      },
+      "pillar_c_theorem_d_plus_mrl_invariance": {
+        "exact_rational_symbolic_violations": 0,
+        "gamma_final_scale_inf_ppm": 16750000,
+        "max_abs_err_1e15_units_by_m": {
+          "128": 0,
+          "256": 0,
+          "512": 0,
+          "768": 0
+        },
+        "max_abs_err_ppb_by_m": {
+          "128": 0,
+          "256": 0,
+          "512": 0,
+          "768": 0
+        },
+        "mrl_dims_tested": [
+          128,
+          256,
+          512,
+          768
+        ],
+        "passed": true,
+        "trials_fp64": 500
+      },
+      "pillar_d_theorem_c_geglu_zonochain": {
+        "certified_C_HALF_PP_ppm": 398943,
+        "certified_C_P_ppm": 1128994,
+        "fuzz_trials": 200000,
+        "max_emp_over_bound_ppm": 999998,
+        "passed": true,
+        "sup_abs_gelu_double_prime_ppm": 797885,
+        "sup_abs_gelu_prime_ppm": 1128993,
+        "violations": 0
+      },
+      "pillar_e_softmax_monoid_istar8_vl5q": {
+        "istar8_forward_state": [
+          53,
+          79,
+          1,
+          87,
+          95,
+          9,
+          60,
+          1
+        ],
+        "istar8_lifo_rollback_exact_zero": true,
+        "istar8_order_sensitive": true,
+        "istar8_reversed_state": [
+          3,
+          62,
+          4,
+          63,
+          27,
+          60,
+          7,
+          52
+        ],
+        "istar_order": 120,
+        "passed": true,
+        "softmax_monoid_assoc_err_ppb": 0,
+        "softmax_monoid_comm_err_ppb": 0,
+        "softmax_monoid_exact_rational_assoc_err": 0,
+        "softmax_monoid_oracle_err_ppb": 0,
+        "softmax_monoid_trials": 200,
+        "vl5q_hops": 32,
+        "vl5q_norm_equals_5_pow_K": true,
+        "vl5q_tamper_caught": 200,
+        "vl5q_tamper_trials": 200
+      },
+      "pillar_f_vdna_feistel_crn_ground_view": {
+        "contravariant_ground_view_errors": 0,
+        "contravariant_ground_view_trials": 200,
+        "passed": true,
+        "profile_b_2i_feistel_bit_mismatches": 0,
+        "profile_b_2i_feistel_rounds": 8,
+        "profile_b_2i_feistel_trials": 10000,
+        "profile_c_crn_confluence_divergences": 0,
+        "profile_c_crn_schedules_tested": 200,
+        "vdna_base4_bijection_errors": 0,
+        "vdna_revcomp_involution_errors": 0
+      }
+    },
+    "program": "VLD Genomic-Algebra R&D Program",
+    "schema": "vld.math-verification-receipt.v1",
+    "seed": 20261212,
+    "target_model": "google/embeddinggemma-2"
+  },
+  "receipt_urn": "urn:savce:receipt:sha256:7e789d32ecb50a2ba0108da20377bec56ef964335169a80d19f2b6dde6ed7fd9",
+  "sha256": "7e789d32ecb50a2ba0108da20377bec56ef964335169a80d19f2b6dde6ed7fd9"
+}
