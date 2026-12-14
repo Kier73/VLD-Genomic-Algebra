@@ -1,0 +1,455 @@
+{
+  "schema_version": "vld_vision_structural_order_log_v1",
+  "generated_date": "2026-12-13",
+  "track": "Wave 5 Track B-1",
+  "contains_float": false,
+  "numeric_scaling_conventions": {
+    "ppm": 1000000,
+    "ppb": 1000000000,
+    "milli": 1000,
+    "basis_points": 10000,
+    "note": "Strict SAVCE Zero-Float Purity: all continuous quantities are encoded as exact integers with explicit denominator scale."
+  },
+  "target_drive_folder": {
+    "name": "VLD Genomic-Algebra",
+    "id": "13rqG1xMKDsENbK3AQGNPFM6w38iUJns1"
+  },
+  "baseline_gemma4_vision_gtn": {
+    "tower_type": "vision_2d_rope",
+    "layers": 16,
+    "hidden_size": 768,
+    "intermediate_size": 3072,
+    "attention_heads": 12,
+    "head_dim": 64,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "soft_tokens_per_image": 280,
+    "token_grid_dims": [
+      14,
+      20
+    ],
+    "rope_type": "axial_2d",
+    "rope_theta": 100,
+    "activation": "gelu_pytorch_tanh",
+    "total_vision_params": 159892224,
+    "bf16_size_kb": 319780,
+    "gtn_size_kb": 51780,
+    "compression_milli_x": 6176,
+    "bits_per_param_ten_thousandth": 25907,
+    "c11_16l_latency_us": 8306,
+    "python_q16_16l_latency_us": 720433,
+    "c11_speedup_x": 86,
+    "c11_audited_instructions": 5472,
+    "c11_fp_compute_count": 0,
+    "parity_checks_passed": 14,
+    "parity_checks_total": 14,
+    "accuracy_metrics": {
+      "vision_2d_axial_rope_ppm": 1000000,
+      "vision_16l_full_768d_ppm": 999999,
+      "layer_16_cosine_vs_fp64_ppb": 999999985,
+      "layer_16_norm_drift_ties_even_hundredth_ppm": 9562,
+      "layer_16_norm_drift_naive_trunc_hundredth_ppm": 22463,
+      "layer_16_ortho_err_hundredth_ppm": 10212,
+      "max_2d_relative_shift_invariance_err_hundredth_ppm": 1526,
+      "gtn_fwht_q4g32_codec_ppm": 995219,
+      "gtn_fwht_ternary5_codec_ppm": 889311,
+      "heterogeneous_16l_e2e_cosine_ppm": 948265,
+      "mrl_cross_modal_vision_cosine_ppm": 988713,
+      "spatial_pool_3x3_snr_milli_db": 86162,
+      "fwht256_attn_kurtosis_reduction_bp": 9957,
+      "fwht256_ffn_kurtosis_reduction_bp": 9961,
+      "geglu_zonotope_violations": 0,
+      "geglu_zonotope_trials": 2000,
+      "geglu_zonotope_tightening_milli_x": 3750,
+      "geglu_zonotope_c_p_q16": 73990,
+      "geglu_zonotope_c_half_pp_q16": 26145
+    },
+    "loci_codec_allocation": [
+      {
+        "component": "patch_embed_and_2d_pos",
+        "codec": "FWHT_Q4G32",
+        "params": 8454144
+      },
+      {
+        "component": "attention_16l",
+        "codec": "FWHT_Q4G32",
+        "params": 37748736
+      },
+      {
+        "component": "geglu_ffn_16l",
+        "codec": "FWHT_TERNARY5",
+        "params": 113246208
+      },
+      {
+        "component": "vision_to_lm_projector",
+        "codec": "FWHT_Q4G32",
+        "params": 393216
+      },
+      {
+        "component": "rmsnorms",
+        "codec": "ABSORBED_DPLUS",
+        "params": 49920
+      }
+    ],
+    "polyploid_and_delta_capabilities": {
+      "polyploid_specialists_k": 8,
+      "polyploid_locus_bytes": 131149,
+      "polyploid_byte_growth_ppm": 0,
+      "polyploid_snr_centi_db": 1823,
+      "gtnd_delta_strand_bytes": 16528,
+      "gtnd_size_reduction_centi_x": 6345
+    }
+  },
+  "vision_and_bytestream_families": [
+    {
+      "family_id": "FAM-A",
+      "name": "Zero-Float Gemma4 Vision in VLD Genomic-Algebra (.gtn v1.0 & vDNA-Lang v2.0)",
+      "topology": "2D Cartesian pixel grid -> 16x16 patchify -> 14x20 (280) soft tokens via 3x3 spatial pooling",
+      "symmetry_and_order": "Abelian 2D Axial RoPE (SO(2) x SO(2), theta=100), bidirectional attention, MRL nested prefix hierarchy (128..768), (I*)^8 tamper seal",
+      "quantization_and_invariants": "Zero-float Q16 LUT + FWHT-256 whitening + Q4G32/TERNARY5/EXACT_Q16 + Theorem C GeGLU Zonotope + Theorem D+ RMSNorm + Kleene K3 refusal",
+      "temporal_video_order": "Static image tower today; temporal extension via KOOPMAN_FOLD (0x34) and PLE_STREAM_STEP (0x56) hooks",
+      "primary_files": [
+        {
+          "title": "vld_frontier3_trimodal_kernels_receipt.json",
+          "url": "https://drive.google.com/file/d/1XHA10SR378AYRzruaxcyrYIpUL0BvpfS/view?usp=drivesdk",
+          "read_in_full": true
+        },
+        {
+          "title": "vld_multimodal_genomic_receipt.json",
+          "url": "https://drive.google.com/file/d/1h2QDoD7_deC8KeoQHrOxq17NMGTlEE49/view?usp=drivesdk",
+          "read_in_full": true
+        },
+        {
+          "title": "03_vDNA_Lang_v2_Architectural_Specification",
+          "url": "https://docs.google.com/document/d/1r7H9lG7VnkXxpI57KQD2FdFenm0lGtg50bOSPVLwaAk/edit?usp=drivesdk&ouid=111767711538127896224",
+          "read_in_full": true
+        },
+        {
+          "title": "00_VLD_Genomic_Algebra_Master_RD_Report",
+          "url": "https://docs.google.com/document/d/1sJTY_PETVA5U5fXfjurbgeqOW4x5q0-A4UnAeHUK4CY/edit?usp=drivesdk&ouid=111767711538127896224",
+          "read_in_full": false
+        },
+        {
+          "title": "01_Mathematical_Foundations_AI_to_VLD_Genomic_Algebra",
+          "url": "https://docs.google.com/document/d/12O_iH0uWJ2zQfADyffxm__jXy-wjnzDTPZ_Zm3gTnoc/edit?usp=drivesdk&ouid=111767711538127896224",
+          "read_in_full": false
+        },
+        {
+          "title": "02_Genomic_Tensor_Format_Spec_and_EG2_Safetensors_Anatomy",
+          "url": "https://docs.google.com/document/d/1EarRWhRGcJApx5P7a0MYUdxfxNtV76VHvyeSMyo7XNg/edit?usp=drivesdk&ouid=111767711538127896224",
+          "read_in_full": false
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-B",
+      "name": "SAVCE x PIX Active Vision, Structural Radiance (PXRD v1) & Action-Conditioned Visual Language (PIX-001 to PIX-014)",
+      "topology": "3 non-collapsible VL-64 Grounds (G1 Opaque Bytes, G2 Decoded Raster canvas vs compositor, G3 Accessibility/Affordance); PXRD v1 reversible multiplexed stream (source.raw + observer.* + stream.control); AdaptiveTokenizer coalesced vs isolated regions",
+      "symmetry_and_order": "Action-conditioned Moore/Hopcroft transition-congruence quotient; RevisionPin (uri, r, etag, h_B, gamma, iota); exact member-unit ordering; refuses unobservable distinctions",
+      "quantization_and_invariants": "SHA-256 GroundMorphism witness chains; C11 pixel_observer_lane_v1.h integer-ppm confidence; fail-closed conflict-preserving admission (HYPOTHESIS != VERIFIED); HTTP 412 torn-revision abort",
+      "temporal_video_order": "Bounded FIFO rolling sensory cache + long-term StructuralMemory (no raw pixels); exact video-rate token ceilings (1080p30: 62208000 tok/s, 4K60: 497664000 tok/s, 8K60: 1990656000 tok/s); PXRD silicon-proven 1035 MB/s with SHA-NI",
+      "key_integer_metrics": {
+        "pxrd_silicon_throughput_mb_s": 1035,
+        "pxrd_python_throughput_centi_mb_s": 3932,
+        "pxrd_wire_expansion_centi_x": 116,
+        "pxrd_time_to_first_projection_us": 349,
+        "pxrd_crash_tail_recoveries_passed": 256,
+        "pxrd_crash_tail_recoveries_total": 256,
+        "pix010_current_view_reduction_bp": 8750,
+        "pix010_presence_inspection_reduction_bp": 4375,
+        "pix010_trajectory_tracking_reduction_bp": 7517,
+        "pix001_tile_2x2_token_reduction_x": 12,
+        "g2_canvas_vs_comp_max_diff_pixels": 1536,
+        "g2_canvas_vs_comp_max_channel_diff": 142
+      },
+      "primary_files": [
+        {
+          "title": "PIXEL_STREAMING_ACTIVE_VISION_V0_01.md",
+          "url": "https://drive.google.com/file/d/1D8ilogp8rIHBCKgHzrhGN_rED-Qx78S0/view?usp=drivesdk",
+          "read_in_full": true
+        },
+        {
+          "title": "PIXEL_STRUCTURAL_RADIANCE_V0_01.md",
+          "url": "https://drive.google.com/file/d/1xU9DFQJJoV8tOYi9zJHsXyKTlvj5mC2Q/view?usp=drivesdk",
+          "read_in_full": true
+        },
+        {
+          "title": "PIXEL_ADAPTIVE_OBSERVATION_V0_01.md",
+          "url": "https://drive.google.com/file/d/1BUrPMnT-gKpfi0zBs2rhPRvrX0PVjpAy/view?usp=drivesdk",
+          "read_in_full": true
+        },
+        {
+          "title": "PIXEL_PREDICTIVE_ADAPTIVE_VISUAL_LANGUAGE_V0_01.md",
+          "url": "https://drive.google.com/file/d/1WtmaQk6QCl9GoUjGz1X3wA0_pdk03GzY/view?usp=drivesdk",
+          "read_in_full": true
+        },
+        {
+          "title": "00_SAVCE_PIX_Pure_Mathematics_Formalization_v1.0.md",
+          "url": "https://docs.google.com/document/d/1rsibanWvltIRKATawJSk4IWTrpsP4DGnRjiCjBF1Qi4/edit?usp=drivesdk&ouid=111767711538127896224",
+          "read_in_full": false
+        },
+        {
+          "title": "00_PIX_001_to_013_SAVCE_Master_Index_and_Navigation_Map",
+          "url": "https://docs.google.com/document/d/1KAplZdsmpB6AIOO0dwZOgKrwK2MbELgRvmA4bSvNIfs/edit?usp=drivesdk&ouid=111767711538127896224",
+          "read_in_full": false
+        },
+        {
+          "title": "PIXEL_EMPIRICAL_INQUIRY_ECONOMICS_V0_01.md",
+          "url": "https://drive.google.com/file/d/1m5FyMr_iFF4ZwDCsNNONHtcXqDZqW-CC/view?usp=drivesdk",
+          "read_in_full": false
+        },
+        {
+          "title": "03_SAVCE_Integration_Synthesis_and_Open_External_Navigation_Seam",
+          "url": "https://docs.google.com/document/d/1FuPsiUinCl1proiEkg2m754biew9zK-oPFH5vOFEcF8/edit?usp=drivesdk&ouid=111767711538127896224",
+          "read_in_full": false
+        },
+        {
+          "title": "00_SAVCE_PIX_System_Wide_Audit_and_Consolidation_Plan_v1.0.md",
+          "url": "https://docs.google.com/document/d/19WlVL6dmk7ik3Uff3HNgPTlJWoxIZ3kTzL9vGCa1DhA/edit?usp=drivesdk&ouid=111767711538127896224",
+          "read_in_full": false
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-C",
+      "name": "Structural Vision (Data Vision Over General Information & Active Narrowing)",
+      "topology": "Modality-neutral ObservationUnit graph (HTML, multi-scale grayscale image patches, CSV/TSV, JSON, text, raw BytesAdapter windows) with typed Relationships and deterministic feature-hashing latent field",
+      "symmetry_and_order": "Relational neighborhood prediction + residual/surprise active attention; finite future-observation quotient; GF(2) parity stabilizer f(x)=f(x xor d); CellularSheaf H^1 cycle localization",
+      "quantization_and_invariants": "Exact-Rational Hankel Realizer (zero residual on periodic streams); finite-field polynomial trace identification + weighted linear-matroid greedy PolynomialInsightEngine; 5-way failure taxonomy; Hamming-ball flip-algebra exclusion + LLL/Chvatal-Gomory lattice cuts; 4 KiB CAS StructuralMemory",
+      "temporal_video_order": "OnlineObserver O(d) incremental predict-before-update with fast/slow traces; causal model-state memory (VL-I Qwen 128x128 gated-delta snapshots)",
+      "primary_files": [
+        {
+          "title": "Structural-Vision-main/README.md",
+          "url": "https://drive.google.com/file/d/1KCq7KLvDOeQV62k_nnwadHOXWQ0l0683/view?usp=drivesdk",
+          "read_in_full": true
+        },
+        {
+          "title": "Structural_Vision_Active_Narrowing/README.md",
+          "url": "https://drive.google.com/file/d/1dDKELN781meLznXqYjQemofadK7bqHu-/view?usp=drivesdk",
+          "read_in_full": true
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-D",
+      "name": "Universal Byte Ground, Generic Byte Fabric & Compressive/Active Byte Grounds (VL-64)",
+      "topology": "Universal raw byte streams abstracted into Ground objects with shallow format header lenses (PNG/GIF/JPEG/PDF/ZIP/ELF/WASM/MZ/Safetensors JSON) and host plugins (screen:, sensor:, packet:)",
+      "symmetry_and_order": "Affine orbit transition laws (orbit_ground.py, trillion-step jump via cached powers), non-affine preperiod/cycle (discrete_ground.py), Myhill-Nerode observable quotient (quotient_ground.py), disjoint byte-field discovery (multifield_ground.py)",
+      "quantization_and_invariants": "Dual fingerprints: ground_digest (source-independent structural identity) vs observation_digest (per-capture transport evidence); weight_payload_interpreted=false boundary; 42.075x lossless orbit compression (81920 B -> 1947 B)",
+      "temporal_video_order": "Symbolic step-exponentiation along orbit/automaton laws without linear frame enumeration",
+      "key_integer_metrics": {
+        "orbit_ground_raw_bytes": 81920,
+        "orbit_ground_compressed_bytes": 1947,
+        "orbit_ground_compression_milli_x": 42075
+      },
+      "primary_files": [
+        {
+          "title": "UNIVERSAL_BYTE_GROUND_AND_EXECUTION.md",
+          "url": "https://drive.google.com/file/d/1786zgLKHds8v2XPfDT_Shuz7UB_P8sms/view?usp=drivesdk",
+          "read_in_full": true
+        },
+        {
+          "title": "byte_fabric/README.md",
+          "url": "https://drive.google.com/file/d/1hSkNzQSTaBx_-XvQau7lXm2su_qEu2Bd/view?usp=drivesdk",
+          "read_in_full": true
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-E",
+      "name": "External Weight-Stream Vision (VL-64-external ResNet-18)",
+      "topology": "224x224 row-major RGB8 crop (150528 B) evaluated directly against remote HTTP / local safetensors weight byte pages via flattened [O, C, H, W] kernel row range reads",
+      "symmetry_and_order": "Standard 2D CNN spatial translation equivariance executed directly over paged external byte streams with zero full-model local materialization",
+      "quantization_and_invariants": "21926-byte VL64-external.pyz seed; 46796448 bytes read across 109 range reads (max 4193280 B); binary64 parity to 107e-16 upright / 116e-16 rotated; byte-identical HTTP vs local",
+      "temporal_video_order": "Stateless per-frame external-weight evaluation",
+      "key_integer_metrics": {
+        "seed_pyz_bytes": 21926,
+        "crop_rgb8_bytes": 150528,
+        "total_weight_bytes_read": 46796448,
+        "range_read_count": 109,
+        "max_single_read_bytes": 4193280
+      },
+      "primary_files": [
+        {
+          "title": "EXTERNAL_VISION.md",
+          "url": "https://drive.google.com/file/d/1FusuIK-e9eRQ6ylXet9Q5-G-VO3a-pUt/view?usp=drivesdk",
+          "read_in_full": true
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-F",
+      "name": "Virtual Layer 1.0 Multimodal Intake & Cryptographic Address-Space Sensing (RNS/CRT/NTT/Feistel)",
+      "topology": "Unified 9-kind structured signal manifold (text, bytes, audio, image, video (frames,H,W,C?), operation_trace, logic_table, computer_use, tensor) -> fixed 73-D VirtualSeed; plus 9-coprime RNS cryptographic address space",
+      "symmetry_and_order": "Time-as-coordinate XOR addressing addr(f,x,t)=sigma(f) xor x xor t; AR(p) temporal dynamics + topology hash sigma=H64(k||d||topology||phi); 4-round reversible Feistel generative memory",
+      "quantization_and_invariants": "Exact NTT convolution mod p=998244353; 9 coprime RNS channels (m_5=1073741843 photonic luminance) + O(k) CRT reconstruction; 65 KB image -> 52 B geometric seed (1260x); d_RNS locality ratio 235x; deterministic repeat across 9 kinds",
+      "temporal_video_order": "Native video tensor (frames,H,W,C?) and computer_use event streams; time directly encoded as address coordinate",
+      "key_integer_metrics": {
+        "vl1_source_kinds": 9,
+        "vl1_seed_vector_dim": 73,
+        "rns_coprime_channels": 9,
+        "rns_photonic_modulus_m5": 1073741843,
+        "ntt_prime_modulus": 998244353,
+        "feistel_rounds": 4,
+        "feistel_seed_bytes": 52,
+        "feistel_compression_x": 1260,
+        "rns_locality_ratio_x": 235
+      },
+      "primary_files": [
+        {
+          "title": "VL1_Multimodal_Foundation.md",
+          "url": "https://drive.google.com/file/d/1bBkkeVkH-xv4BObGS17eMX3xjXfhgj_D/view?usp=drivesdk",
+          "read_in_full": true
+        },
+        {
+          "title": "02_Cross_Codebase_Virtual_Layer_Architecture_and_Connections",
+          "url": "https://docs.google.com/document/d/1YhJ3cc8xV4RqBNtUZAXHNxIm-AynBzJpp1DKNkS-Q_E/edit?usp=drivesdk&ouid=111767711538127896224",
+          "read_in_full": false
+        }
+      ]
+    },
+    {
+      "family_id": "FAM-G",
+      "name": "Communication-Stream Substrate, Transit Byte Objects & Symplectic Moving-Frame Dynamics (TCN-006)",
+      "topology": "Power-of-two fixed-page CAS byte objects (1..65536 B, default 4 KiB); 4 KiB canonical JSON intent header separated from bulk payload; finite-field phase-space lattice mod odd prime p <= 1021",
+      "symmetry_and_order": "Non-Abelian Heisenberg-Weyl / Clifford metaplectic conjugation U_M W(v) U_M^-1 = W(Mv) mod p; symplectic form symp(v,w) mod p gating commuting vs noncommuting phase blocks; symbolic coordinates for 10^12-digit state families",
+      "quantization_and_invariants": "Zero-padding page verification; content_digest vs manifest_digest separation; 6-D path cost C(P)=(L,B,W,V,Q,R); O(log n) exponentiation (n=10^100+2 Fourier steps in 439 operator products); fail-closed refusal when symp(v,w) != 0 (mod p)",
+      "temporal_video_order": "Logarithmic-depth moving-frame transport across astronomical step counts without frame-by-frame rollout",
+      "key_integer_metrics": {
+        "transit_default_page_bytes": 4096,
+        "transit_max_page_bytes": 65536,
+        "comm_intent_header_bytes": 4096,
+        "comm_path_cost_dims": 6,
+        "moving_frame_max_prime_p": 1021,
+        "moving_frame_operator_products_for_10e100_plus_2": 439
+      },
+      "primary_files": [
+        {
+          "title": "COMMUNICATION_STREAM_COMPUTATION.md",
+          "url": "https://drive.google.com/file/d/1PKFY1sHDgpVyfy6l2WbVlmsQ9Mm4_Pb-/view?usp=drivesdk",
+          "read_in_full": true
+        },
+        {
+          "title": "TRANSIT_BYTE_OBJECTS.md",
+          "url": "https://drive.google.com/file/d/1cIwBi3tYVbeiAkVji8YRFnqWWKJ-dYQb/view?usp=drivesdk",
+          "read_in_full": true
+        },
+        {
+          "title": "MOVING_FRAME.md",
+          "url": "https://drive.google.com/file/d/1ApJfsNVDEttkGCuxLQ7QiKagLllz-Pz9/view?usp=drivesdk",
+          "read_in_full": true
+        }
+      ]
+    }
+  ],
+  "structural_order_mappings": [
+    {
+      "axis": "Representation_and_Topology",
+      "gemma4_vision_current": "Fixed 2D Cartesian pixel grid -> 16x16 patchify -> 14x20 (280) soft tokens after 3x3 spatial pooling",
+      "drive_counterparts": "3-Ground VL-64 stratification (G1 bytes, G2 canvas/comp raster, G3 affordance); PXRD v1 multiplexed byte stream; Structural-Vision modality-neutral ObservationUnit graph; 4 KiB CAS Transit Byte Objects; VL1 9-kind temporal signal + 9-channel RNS address space",
+      "structural_synthesis": "Cartesian 2D pixel grids are a special G2 fiber over a G1 byte Ground. Unifying them requires lifting patchify into a Ground-aware intake that preserves G1 byte offsets, RevisionPins, and modality-neutral Position coordinates."
+    },
+    {
+      "axis": "Symmetry_and_Positional_Order",
+      "gemma4_vision_current": "Abelian 2D Axial RoPE (SO(2) x SO(2), theta=100) + bidirectional attention + MRL nested prefix order + (I*)^8 tamper seal",
+      "drive_counterparts": "PIX-003/010 Moore/Hopcroft action-conditioned transition-congruence quotient; TCN-006 non-Abelian Heisenberg-Weyl / Clifford metaplectic conjugation (SL_2 / symplectic form mod p); Structural-Vision GF(2) parity stabilizer & CellularSheaf H^1 cycles; VL1 XOR time-as-coordinate",
+      "structural_synthesis": "Abelian Axial RoPE preserves 2D relative shift invariance (15.26 ppm) within a static frame, whereas non-Abelian symplectic/metaplectic conjugation and Moore/Hopcroft quotients govern causal, action-conditioned, and cross-frame equivalence."
+    },
+    {
+      "axis": "Quantization_Information_and_Invariants",
+      "gemma4_vision_current": "Zero-float Q16 LUT + FWHT-256 kurtosis whitening (-99.6%) + Q4G32/TERNARY5/EXACT_Q16 + Theorem C GeGLU Zonotope + Theorem D+ RMSNorm + Kleene K3 refusal",
+      "drive_counterparts": "SHA-256 GroundMorphism & PXRD frame digests; Exact-Rational Hankel Realizer; NTT exact convolution mod 998244353 + 9-coprime RNS/CRT; C11 integer-ppm observer ABI; conflict-preserving fail-closed admission (HYPOTHESIS != VERIFIED)",
+      "structural_synthesis": "Both ecosystems converge on strict integer/exact-arithmetic purity and fail-closed epistemic refusal. Bridging them connects neural approximation bounds (Zonotope/MRL) directly to exact algebraic & cryptographic stream witnesses (SHA-256/Hankel/Sheaf H^1)."
+    },
+    {
+      "axis": "Temporal_Video_and_Causal_Order",
+      "gemma4_vision_current": "Static per-image 16L encoder; vDNA-Lang v2.0 defines KOOPMAN_FOLD (0x34) and PLE_STREAM_STEP (0x56) hooks",
+      "drive_counterparts": "PIX-007 bounded FIFO sensory cache vs StructuralMemory (with 4K60/8K60 single-writer ceiling); PIX-008 PXRD crash-safe multiplexed framing; VL-64 orbit_ground cached-power jumps; TCN-006 O(log n) moving-frame transport; VL-I 128x128 gated-delta snapshots",
+      "structural_synthesis": "Video-over-byte-streams cannot process every 4K60/8K60 pixel uniformly; it requires range-first PXRD slicing + AdaptiveTokenizer coalescing + O(log n) Koopman/moving-frame/orbit jumps over StructuralMemory."
+    }
+  ],
+  "bidirectional_translation_blueprints": {
+    "drive_to_vdna_lang_v2_and_vld": [
+      {
+        "hook_id": "VLD-IMP-01",
+        "target": "vDNA-Lang v2.x Tower Declarations",
+        "proposal": "Add tower : byte_stream_vision, tower : pxrd_active_vision, and tower : moving_frame_video alongside existing text | vision_2d_rope | audio_conformer.",
+        "source_family": "FAM-B, FAM-C, FAM-D, FAM-G",
+        "compile_law_alignment": "SAVCE-E001 (Zero-Float), SAVCE-E005 (Kleene K3 refusal)"
+      },
+      {
+        "hook_id": "VLD-IMP-02",
+        "target": "vDNA-Lang Bank 1/2/5 Candidate Opcodes",
+        "proposal": "GROUND_PIN (bind RevisionPin + G1/G2/G3 tag), PXRD_FRAME_SLICE (zero-copy HTTP 206 / 4 KiB CAS range slice with SHA-256 check), ADAPTIVE_COALESCE (PIX-009 quiet-region merge preserving member-unit digest order), CONGRUENCE_QUOTIENT (PIX-010 Moore/Hopcroft intention class reduction), HANKEL_EXACT_LAW (exact-rational periodic stream realizer), WEYL_CONJUGATE (TCN-006 symplectic moving-frame jump with symp(v,w) != 0 K3 refusal), RNS_CRT_PROJECT (9-coprime RNS + NTT mod 998244353 exact spectral conv).",
+        "source_family": "FAM-B, FAM-C, FAM-F, FAM-G",
+        "compile_law_alignment": "Maps directly onto SHEAF_H1_GATE (0x30), KOOPMAN_FOLD (0x34), SEAL_ISTAR8 (0x84), MATCH_K3 (0xC6)"
+      },
+      {
+        "hook_id": "VLD-IMP-03",
+        "target": ".gtn Container & Range-First Paging",
+        "proposal": "Adopt Transit Byte Object 4 KiB power-of-two CAS pages and VL-64-external HTTP range-read layout for .gtn loci so vision ribosomes stream weights and PXRD sensory frames without full-file materialization.",
+        "source_family": "FAM-B, FAM-E, FAM-G",
+        "compile_law_alignment": "SAVCE-E004 (64B/4KiB byte-budget discipline)"
+      },
+      {
+        "hook_id": "VLD-IMP-04",
+        "target": "Conflict-Preserving Genomic Admission",
+        "proposal": "Wire PIX-009/Structural-Vision 5-way failure taxonomy and CellularSheaf H^1 minimal-cycle witness into vDNA-Lang MATCH_K3 (0xC6) UNKNOWN_REFUSE branches so hypothesis tokens never silently promote to verified genomic state.",
+        "source_family": "FAM-B, FAM-C",
+        "compile_law_alignment": "SAVCE-E005 (Exhaustive K3)"
+      }
+    ],
+    "vld_gemma4_vision_to_drive_interpreters": [
+      {
+        "hook_id": "DRV-EXP-01",
+        "target": "PIX-009 pixel_observer_lane_v1.h & PXRD Observer Channels",
+        "proposal": "Embed the 8,306 us zero-float C11 gemma4_vision ribosome as a deterministic, zero-FP-instruction observer.* lane inside PXRD v1, emitting integer-ppm MRL prefix embeddings (128-D fast triage -> 768-D deep verify) directly compatible with the C11 ABI.",
+        "source_family": "FAM-A -> FAM-B",
+        "expected_impact": "86x speedup over Python Q16 with 0 FP compute instructions and bit-exact replay parity."
+      },
+      {
+        "hook_id": "DRV-EXP-02",
+        "target": "Structural-Vision BytesAdapter & Modality-Neutral Latent Field",
+        "proposal": "Replace heuristic feature hashing for 2D/grid/byte-window patches with FWHT-256 whitened projections (-99.6% kurtosis) + 2D Axial RoPE (15.26 ppm shift invariance) + EXACT_Q16 convs, bounded by Theorem C GeGLU Zonotopes.",
+        "source_family": "FAM-A -> FAM-C",
+        "expected_impact": "Deterministic, outlier-free integer latent geometry with mathematically provable containment bounds."
+      },
+      {
+        "hook_id": "DRV-EXP-03",
+        "target": "VL-64-external & Byte Fabric Interpreters",
+        "proposal": "Replace 46.8 MB binary64 ResNet-18 remote HTTP weight streams with .gtn FWHT_Q4G32/TERNARY5 loci (6.176x smaller, 2.59 bpp) and 16,528-byte .gtnd delta strands + K=8 polyploid superposition (0% byte growth) for multi-domain byte-stream visual specialization.",
+        "source_family": "FAM-A -> FAM-D, FAM-E",
+        "expected_impact": "6x bandwidth reduction on HTTP 206 range reads and zero-forgetting multi-task specialization in fixed byte budget."
+      },
+      {
+        "hook_id": "DRV-EXP-04",
+        "target": "VL1 Multimodal Foundation 73-D Intake",
+        "proposal": "Augment VL1's 73-D AR(p)+topology VirtualSeed with MRL truncated prefix slices (64-D/128-D) from gemma4_vision and Direct-Scale RMSNorm (Theorem D+) so high-dimensional image/video frames align with text/audio/byte streams in a single zero-float manifold.",
+        "source_family": "FAM-A -> FAM-F",
+        "expected_impact": "Cross-modal cosine alignment (988,713 ppm verified) without sacrificing deterministic integer replay."
+      }
+    ]
+  },
+  "open_epistemic_seams": [
+    {
+      "seam_id": "SEAM-01",
+      "area": "PIX-010 Front-End Full-Cell Inspection",
+      "description": "PIX-010 reduces downstream observer dispatches by 43.75%-87.50%, but the front-end AdaptiveTokenizer still inspects all source cells before skipping; needs range-first HTTP 206 / 4 KiB CAS page skipping."
+    },
+    {
+      "seam_id": "SEAM-02",
+      "area": "PIX-007 4K60 / 8K60 Single-Writer Sensory FIFO Ceiling",
+      "description": "4K60 (497.664M tok/s, 8.23 us FIFO) and 8K60 (1.991B tok/s, 2.06 us FIFO) exceed single-writer shared-memory budgets; requires PXRD range slicing + 2x2 lossless tiling + coalescing before neural attention."
+    },
+    {
+      "seam_id": "SEAM-03",
+      "area": "gemma4_vision Ternary5 Zero-Shot vs Q4/Q8 Accuracy Trade-off",
+      "description": "FWHT_TERNARY5 compresses 113.2M FFN params aggressively (889,311 ppm codec fidelity, 948,265 ppm e2e cosine) vs FWHT_Q4G32 (995,219 ppm); high-precision byte-stream forensic tasks should selectively promote critical FFN loci to FWHT_Q4G32 or FWHT_Q8G32."
+    },
+    {
+      "seam_id": "SEAM-04",
+      "area": "Static Image Tower to Temporal Video Unification",
+      "description": "gemma4_vision currently encodes single frames (280 soft tokens); connecting it to video-rate PXRD streams requires implementing KOOPMAN_FOLD (0x34) / WEYL_CONJUGATE temporal operators with symp(v,w) != 0 K3 refusal."
+    }
+  ]
+}

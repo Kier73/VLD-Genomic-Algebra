@@ -1,0 +1,40 @@
+# VLD Genomic-Algebra v1.1.0 Unified Tri-Modal + Goldilocks v2 + Koopman 5:1 + GTND Program
+strand eg2_v11_unified
+budget max_rho_q16=98304 max_atp=32
+
+# Three Modal Towers (Text 24L + Vision 16L 2D Axial RoPE + Audio 12L Conformer)
+tower text_eg2 layers=24 dim=768
+tower vision_rope2d layers=16 dim=768
+tower audio_conformer layers=12 dim=768
+
+# Goldilocks v2 Text Backbone Loci
+locus embed_tokens tower=text_eg2 codec=FWHT_Q4G32 rows=262144 cols=512 repeat=1
+locus final_norm_absorbed tower=text_eg2 codec=ABSORBED_DPLUS rows=1 cols=512 repeat=1
+locus embedding_projection tower=text_eg2 codec=FWHT_Q8G32 rows=768 cols=512 repeat=1
+locus ple_global_proj tower=text_eg2 codec=FWHT_Q8G32 rows=6144 cols=1024 repeat=1
+locus attn_full_anchors tower=text_eg2 codec=FWHT_Q8G32 rows=1024 cols=768 repeat=16
+locus attn_sliding_qkv tower=text_eg2 codec=FWHT_Q8G32 rows=512 cols=768 repeat=80
+locus ffn_early_late tower=text_eg2 codec=FWHT_Q8G32 rows=1024 cols=768 repeat=24
+locus ffn_middle_geglu tower=text_eg2 codec=FWHT_Q4G32 rows=1024 cols=768 repeat=48
+locus norms_exact_q16 tower=text_eg2 codec=EXACT_Q16 rows=1 cols=768 repeat=64
+
+# Tri-Modal Vision 16L + Audio 12L Loci
+locus vis_attn_proj tower=vision_rope2d codec=FWHT_Q8G32 rows=768 cols=768 repeat=16
+locus vis_ffn_proj tower=vision_rope2d codec=FWHT_Q4G32 rows=1536 cols=768 repeat=16
+locus aud_attn_proj tower=audio_conformer codec=FWHT_Q8G32 rows=768 cols=768 repeat=12
+locus aud_ffw_proj tower=audio_conformer codec=FWHT_Q4G32 rows=1536 cols=768 repeat=12
+
+# Sealed Polyploid .gtnd Adapter (8 orthogonal domains, Sheaf H^1 == 0)
+adapter polyploid_8domain_r16 domains=8 rank=16 sheaf_h1_ppm=0
+
+# 5:1 Koopman Spectral Skip with Zonotope Fallback Guard
+koopman eg2_sliding_5to1 ratio=5 blocks=4 zonotope_guard_q16=49152
+
+# Execution Pipeline (Metabolic ATP budget)
+op verify_master_seal atp=1
+op run_text_goldilocks_avx2 atp=3
+op run_koopman_5to1_guard atp=2
+op graft_polyploid_gtnd atp=1
+op run_vision_16l_axial_rope atp=2
+op run_audio_12l_conformer atp=2
+op fuse_trimodal_mrl_768 atp=1

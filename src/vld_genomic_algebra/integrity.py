@@ -52,6 +52,10 @@ CODEC_LIFT_TIER: Dict[int, int] = {
     CODEC_CONTRAVARIANT_REF: 0,
 }
 
+# Distinct wire/schema tag for this seal (I_star uses "istar8_2i_u64": 8-byte packed 7-bit 2I lanes).
+# This repo's (I*)^8 is 8 lanes of 2x2 uint32 matrices in SL_2(Z/2^32Z), 128 B, no sticky TRAP ideal.
+SEAL_LANE_SCHEMA = "sl2_z32_lane8"
+
 # 8 prime lane strides for (I*)^8 holonomy over SL_2(Z / 2^32 Z)
 ISTAR8_PRIMES = (5, 11, 19, 29, 31, 41, 59, 61)
 _ISTAR8_PRIMES_U32 = np.array(ISTAR8_PRIMES, dtype=np.uint32)

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vld-genomic-algebra"
-version = "1.0.0"
+version = "1.1.0"
 description = "Zero-float Genomic-Algebra compiler (Safetensors -> GenomicTensor v1.0 .gtn) and bit-exact integer EmbeddingGemma-2 ribosome under Virtual Layer Dynamics (VLD)."
 readme = "README.md"
 requires-python = ">=3.11"

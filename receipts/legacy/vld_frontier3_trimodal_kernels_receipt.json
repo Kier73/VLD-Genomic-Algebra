@@ -1,0 +1,125 @@
+{
+  "schema_version": "vld_frontier3_trimodal_v1",
+  "date": "2026-12-13",
+  "contains_float": false,
+  "target_model": "google/embeddinggemma-2",
+  "gtn_reference_container": "eg2_full_hybrid_v1.gtn",
+  "gtn_tensor_inventory": {
+    "total_tensors": 1376,
+    "total_params": 744371992,
+    "EXACT_Q16_tensors": 906,
+    "FWHT_Q4G32_tensors": 235,
+    "FWHT_TERNARY5_tensors": 218,
+    "DUAL_CONSENSUS_Q4_tensors": 16,
+    "ABSORBED_DPLUS_tensors": 1
+  },
+  "zero_float_purity_audit": {
+    "python_ast_audits": [
+      {
+        "file": "vld_q16_lut.py",
+        "float_literals": 0,
+        "true_divisions": 0,
+        "float_imports": 0,
+        "float_calls": 0,
+        "clean": true
+      },
+      {
+        "file": "vld_gtn_locus.py",
+        "float_literals": 0,
+        "true_divisions": 0,
+        "float_imports": 0,
+        "float_calls": 0,
+        "clean": true
+      },
+      {
+        "file": "vld_vision_ribosome.py",
+        "float_literals": 0,
+        "true_divisions": 0,
+        "float_imports": 0,
+        "float_calls": 0,
+        "clean": true
+      },
+      {
+        "file": "vld_audio_ribosome.py",
+        "float_literals": 0,
+        "true_divisions": 0,
+        "float_imports": 0,
+        "float_calls": 0,
+        "clean": true
+      }
+    ],
+    "python_total_float_literals": 0,
+    "python_total_true_divisions": 0,
+    "python_total_float_imports": 0,
+    "c11_disasm_audit": {
+      "binary": "bench_trimodal_c11",
+      "total_instructions_audited": 5472,
+      "fp_compute_count": 0,
+      "clean": true
+    }
+  },
+  "bit_exact_parity": {
+    "checks_passed": 14,
+    "checks_total": 14,
+    "all_matched": true,
+    "vision_16l_raw768_sha256": "1333b6557e4ba1ab5cd530f6be4fb8144d1b2304c6e5e5b7a65e5ed25e1d8f07",
+    "audio_12l_raw768_sha256": "b30721a6924e1aae46fc7e75d8438c274ac0b1316b48040b84266488063ebfad",
+    "vision_mrl_sha256": {
+      "128": "0be4ebeea4cd3d99d72804220c3c28edfbccaaed9d40c2295620cc47b4c11978",
+      "256": "667d335fd5d0dd09d0f7fa70886b3d40ae278e995176da4cb5f6c81de9b941cf",
+      "512": "9cf532243241ab83c0c13b569319f0dfd343a71807cee26354b4fc9e6bac1117",
+      "768": "8e79d6e5975f22555ad6d2150b469d205cbb7222545ece9fba08b58c5589df69"
+    },
+    "audio_mrl_sha256": {
+      "128": "c83087f7d34fea1d0c1f466fdcd6d4508f60edad760331462c8b6d4dbdcee6bd",
+      "256": "896c391da4e7fcad4a8e176a7b9c13eebedef9b190d40fe2b0414f5df6400da7",
+      "512": "1d9b8d98f122becae33e71284f349d623b2de9961d72a571b402fd981402c6a0",
+      "768": "3048e488bd8904b56776829c93a1402f6575f9ae7cce231ce2483c7b733d457e"
+    },
+    "trimodal_joint_mrl_sha256": {
+      "128": "5078e5cfd4a758d2b0f69c82b1b934ae6760d4c599eb01c6e5549d09ba2d8c96",
+      "256": "435550946be3e347ee416a8646c9aabc3b26abac9d4bad6bd710920113869c74",
+      "512": "b2aa393e3918245d145bde2c53d5df851267686db52d98b1d73011472b6abb22",
+      "768": "fe5a236af831182c8a93fa1fbcfba4d3154b215d6829b5e6ba5b216f643ffe54"
+    }
+  },
+  "numerical_accuracy_vs_fp64_ppm": {
+    "vision_2d_axial_rope_ppm": 1000000,
+    "audio_silu_lut_ppm": 1000000,
+    "audio_logit_softcap_lut_ppm": 1000000,
+    "vision_16l_full_768d_ppm": 999999,
+    "audio_12l_full_768d_ppm": 1000000,
+    "trimodal_joint_mrl_ppm": {
+      "128": 1000000,
+      "256": 999999,
+      "512": 999999,
+      "768": 999999
+    },
+    "gtn_fwht_q4g32_codec_ppm": 995219,
+    "gtn_fwht_ternary5_codec_ppm": 889311
+  },
+  "latency_benchmarks_us": {
+    "vision_16l_c11_us": 8306,
+    "audio_12l_c11_us": 4255,
+    "vision_16l_python_q16_us": 720433,
+    "audio_12l_python_q16_us": 386912,
+    "c11_speedup_vision_x": 86,
+    "c11_speedup_audio_x": 90
+  },
+  "gtn_v1_seal_and_tamper_verification": {
+    "container_file": "trimodal_test_seal_v1.gtn",
+    "container_bytes": 7738,
+    "loci_tested": 7,
+    "codecs_verified": [
+      "EXACT_Q16",
+      "FWHT_Q4G32",
+      "FWHT_TERNARY5",
+      "DUAL_CONSENSUS_Q4",
+      "ABSORBED_DPLUS"
+    ],
+    "valid_seal_sha256": "25ed1f6d5a8b48f19f440420aab3457673c42f6a8646762a9a6749ec9d0738aa",
+    "exact_q16_bit_exact_roundtrip": true,
+    "single_bit_tamper_rejected": true,
+    "tamper_status_code": "SEAL_TAMPER_DETECTED"
+  }
+}

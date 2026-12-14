@@ -1,0 +1,244 @@
+{
+  "ast_zero_float_audit": {
+    "test_vdna_v2_py": {
+      "contains_float": false,
+      "file": "test_vdna_v2.py",
+      "violation_count": 0,
+      "violations": []
+    },
+    "vdna_lang_v2_py": {
+      "contains_float": false,
+      "file": "vdna_lang_v2.py",
+      "violation_count": 0,
+      "violations": []
+    }
+  },
+  "c11_binary_audit": {
+    "binary_sha256": "fe94ae623408b784d8ef33520ccbc95b315f1fa0d89ca23d15b900f33d791e8b",
+    "c_source_sha256": "8e47de1562a0163ca406aa62ca2c61bf1981a8856c03be86f09da538119e432e",
+    "compiler_flags": "gcc -O2 -std=c11 -Wall -Wextra -mno-sse -mno-sse2 -mno-avx -mno-80387",
+    "fp_compute_count": 0,
+    "stdout": "VDNA_V2_C11_OK strand=eg2_trimodal_goldilocks acc=0x3DA56125 h0=17938 rho=72220",
+    "zero_float_verified": true
+  },
+  "contains_float": false,
+  "date": "2026-12-13",
+  "eg2_trimodal_goldilocks_compilation": {
+    "acgt_bases": 980,
+    "acgt_prefix_64": "CTCGCACACATGCAACAAAGAAAAAAACAAATGTCCAAAAAAAAAAAACAAAAAAAAAAAAAAA",
+    "full_bytes": 245,
+    "full_sha256": "81fea3bc5f34d50a995d0416f883142baf06ff1f95ec1892a948c35a627488d9",
+    "header_bytes": 64,
+    "istar8_seal_hex": [
+      "0xb7c14923",
+      "0xb3351224",
+      "0x8dd9c4f6",
+      "0xb9f1371b",
+      "0x68e29fed",
+      "0xed0844aa",
+      "0x806e3a82",
+      "0x3310d37f"
+    ],
+    "payload_bytes": 181,
+    "payload_sha256": "214e2a32d75d8433a89d67b72b13cd2085cb9fb5375e889a1fa17734b41f01c4",
+    "spec_version": 2,
+    "static_analysis": {
+      "accumulated_rho_q16": 72220,
+      "compression_milli_x": 3117,
+      "effective_milli_bpp": 5132,
+      "loci_summary": [
+        {
+          "codec": "FWHT_Q4G32",
+          "codec_id": 2,
+          "gtn_bytes": 83886080,
+          "name": "embed_tokens",
+          "params": 134217728,
+          "rho_contrib_q16": 520
+        },
+        {
+          "codec": "CONTRAVARIANT_REF",
+          "codec_id": 7,
+          "gtn_bytes": 0,
+          "name": "special_pad_aliases",
+          "params": 2048,
+          "rho_contrib_q16": 0
+        },
+        {
+          "codec": "ABSORBED_DPLUS",
+          "codec_id": 1,
+          "gtn_bytes": 0,
+          "name": "final_norm_absorbed",
+          "params": 512,
+          "rho_contrib_q16": 0
+        },
+        {
+          "codec": "FWHT_Q8G32",
+          "codec_id": 6,
+          "gtn_bytes": 442368,
+          "name": "embedding_projection",
+          "params": 393216,
+          "rho_contrib_q16": 48
+        },
+        {
+          "codec": "FWHT_Q4G32",
+          "codec_id": 2,
+          "gtn_bytes": 15728640,
+          "name": "attn_qkv_sliding",
+          "params": 25165824,
+          "rho_contrib_q16": 12480
+        },
+        {
+          "codec": "DUAL_CONSENSUS_Q4",
+          "codec_id": 4,
+          "gtn_bytes": 15728640,
+          "name": "attn_full_global",
+          "params": 12582912,
+          "rho_contrib_q16": 5040
+        },
+        {
+          "codec": "FWHT_Q4G32",
+          "codec_id": 2,
+          "gtn_bytes": 47185920,
+          "name": "ffn_geglu_proj",
+          "params": 75497472,
+          "rho_contrib_q16": 12480
+        },
+        {
+          "codec": "EXACT_Q16",
+          "codec_id": 5,
+          "gtn_bytes": 196736,
+          "name": "norms_and_layer_scalar",
+          "params": 49176,
+          "rho_contrib_q16": 24
+        },
+        {
+          "codec": "FWHT_Q4G32",
+          "codec_id": 2,
+          "gtn_bytes": 23592960,
+          "name": "vis_attn_proj",
+          "params": 37748736,
+          "rho_contrib_q16": 8320
+        },
+        {
+          "codec": "FWHT_Q4G32",
+          "codec_id": 2,
+          "gtn_bytes": 47185920,
+          "name": "vis_ffn_proj",
+          "params": 75497472,
+          "rho_contrib_q16": 8320
+        },
+        {
+          "codec": "EXACT_Q16",
+          "codec_id": 5,
+          "gtn_bytes": 98304,
+          "name": "vis_norms",
+          "params": 24576,
+          "rho_contrib_q16": 16
+        },
+        {
+          "codec": "FWHT_Q4G32",
+          "codec_id": 2,
+          "gtn_bytes": 31457280,
+          "name": "aud_attn_proj",
+          "params": 50331648,
+          "rho_contrib_q16": 6240
+        },
+        {
+          "codec": "FWHT_Q4G32",
+          "codec_id": 2,
+          "gtn_bytes": 62914560,
+          "name": "aud_ffw_proj",
+          "params": 100663296,
+          "rho_contrib_q16": 6240
+        },
+        {
+          "codec": "EXACT_Q16",
+          "codec_id": 5,
+          "gtn_bytes": 245760,
+          "name": "aud_clip_scalars_and_conv",
+          "params": 61440,
+          "rho_contrib_q16": 12
+        }
+      ],
+      "locus_count": 14,
+      "max_rho_q16": 98304,
+      "strand_name": "eg2_trimodal_goldilocks",
+      "total_bf16_bytes": 1024472112,
+      "total_gtn_bytes": 328663168,
+      "total_params": 512236056,
+      "tower_count": 3,
+      "warnings": []
+    },
+    "strand_name": "eg2_trimodal_goldilocks",
+    "val5_guard": 21276125
+  },
+  "schema": "vld.frontier5.vdna-lang-v2-receipt/1.0",
+  "suite_artifacts": {
+    "file_checksums_sha256": {
+      "eg2_trimodal_goldilocks.vdna": "84206d00a6419dbe23b2904bb90a4df89b57fd20c72f779ee97b88c676c939dd",
+      "eg2_trimodal_goldilocks.vdnat": "d7cc080d634d6de07397c99ae154103396ff3a97afaaa8a62f8e12370bd9322e",
+      "eg2_trimodal_goldilocks_emitted.c": "8e47de1562a0163ca406aa62ca2c61bf1981a8856c03be86f09da538119e432e",
+      "test_vdna_v2.py": "eb6d4af2426aa1e33304a1a4a50227e9ee3bacdf3fb76fcbea048dc3180176a7",
+      "vdna_lang_v2.py": "dc1fa05c613fbe5ba5c221bf5949a6b5d768ceee8b4c173bf09ea4c2e463646f",
+      "vdna_v2_spec.md": "eaace144842392484b8545c380307190ee70b90d55b42c6153a329526105f9a3"
+    },
+    "zip_bytes": 31673,
+    "zip_file": "vld_vdna_lang_v2_suite.zip",
+    "zip_sha256": "de8cf2de537ba90d57a62d0a6aa2af2ff19ae8017c58799f869081113e6070f5"
+  },
+  "target_drive_folder_id": "13rqG1xMKDsENbK3AQGNPFM6w38iUJns1",
+  "zero_float_vm_execution": {
+    "atp_consumed": 8,
+    "contains_float": false,
+    "execution_sha256": "ffb2e0155194a3bed8a18c68dec99804ec1ce9de97827877cb2e5c373a29ae24",
+    "final_state_q16_head": [
+      16849,
+      -32815,
+      -71791,
+      35727,
+      -12262,
+      174056,
+      23468,
+      -17886
+    ],
+    "istar8_seal_hex": [
+      "0xb9c10fc4",
+      "0x4a3ba9a1",
+      "0xb5754a72",
+      "0xbe65eac6",
+      "0xf5ebece6",
+      "0x723bbb3c",
+      "0xed3d9f6c",
+      "0x8aa22712"
+    ],
+    "mrl_outputs_q16_head": {
+      "128": [
+        25020,
+        -48729,
+        -106606,
+        53053
+      ],
+      "256": [
+        25020,
+        -48729,
+        -106606,
+        53053
+      ],
+      "512": [
+        15793,
+        -30759,
+        -67292,
+        33488
+      ],
+      "768": [
+        18205,
+        -35457,
+        -77571,
+        38603
+      ]
+    },
+    "status": "OK",
+    "strand_name": "eg2_trimodal_goldilocks",
+    "val5_guard": 107090053
+  }
+}

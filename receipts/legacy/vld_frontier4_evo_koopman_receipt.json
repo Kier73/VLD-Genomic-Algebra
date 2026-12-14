@@ -1,0 +1,261 @@
+{
+  "schema": "VLD_FRONTIER4_EVO_KOOPMAN_RECEIPT_V1",
+  "date": "2026-12-13",
+  "contains_float": false,
+  "savce_zero_float_purity": {
+    "ast_verified": true,
+    "files_audited": [
+      "gtn_delta_adapter.py",
+      "koopman_5to1_skip.py",
+      "run_frontier4_benchmark.py",
+      "savce_fixed_point.py",
+      "test_frontier4_suite.py"
+    ],
+    "ast_violation_count": 0,
+    "unit_tests_passed": 4,
+    "unit_tests_total": 4
+  },
+  "frozen_base_registry": {
+    "eg2_text_q4_all.gtn": {
+      "size_bytes": 185199411,
+      "quant_bits": 4,
+      "layers": 24,
+      "d_model": 768,
+      "proj_out": 512,
+      "master_seal_sha256": "abc3599789d2041696352e2ede84aa7dd3d8f421cff8fe33129195e91ae90093"
+    },
+    "eg2_text_q8_high.gtn": {
+      "size_bytes": 320109281,
+      "quant_bits": 8,
+      "layers": 24,
+      "d_model": 768,
+      "proj_out": 512,
+      "master_seal_sha256": "5c1fd7ea1b4e1fce1ac59699be6043e359df61b425252e95dc5968f73a65421a"
+    },
+    "eg2_full_hybrid_v1.gtn": {
+      "size_bytes": 375652352,
+      "quant_bits": 6,
+      "layers": 24,
+      "d_model": 768,
+      "proj_out": 512,
+      "master_seal_sha256": "b772b31ae4525c9e1683c2dfbb5f18f5405f6a8c75fbb0e8bb9496254b869053"
+    }
+  },
+  "part_a_gtn_delta_v1": {
+    "base_container": "eg2_text_q4_all.gtn",
+    "base_container_size_bytes": 185199411,
+    "base_mutated": false,
+    "single_domain_gtnd": {
+      "filename": "eg2_single_genomics_r8.gtnd",
+      "rank": 8,
+      "size_bytes": 16256,
+      "aligned_64b": true,
+      "sheaf_h1_ppm": 0,
+      "sha256": "c9980cf7dcbd51f06321e11617ccc32a6da0c545a3b3418278a7f5e3fdcc5ead"
+    },
+    "polyploid_8domain_gtnd": {
+      "filename": "eg2_polyploid_8domain_r16.gtnd",
+      "rank": 16,
+      "num_domains": 8,
+      "size_bytes": 26944,
+      "aligned_64b": true,
+      "sheaf_h1_ppm": 0,
+      "sha256": "2a3c1d1865eb821c8635cd899b28fbfd372c3970413d867fa015c8e094789ae5"
+    },
+    "proof_i_zero_forgetting": {
+      "base_unmodified_recall_at_1_ppm": 1000000,
+      "base_with_single_gtnd_recall_at_1_ppm": 1000000,
+      "base_with_polyploid_gtnd_recall_at_1_ppm": 1000000,
+      "forgetting_delta_ppm": 0,
+      "zero_forgetting_verified": true
+    },
+    "proof_ii_domain_gain": {
+      "num_domains": 8,
+      "mean_base_recall_at_1_ppm": 114583,
+      "mean_polyploid_recall_at_1_ppm": 1000000,
+      "mean_gain_ppm": 885417,
+      "per_domain": [
+        {
+          "domain": "genomics_crispr",
+          "base_recall_at_1_ppm": 250000,
+          "es_init_margin_ppm": 557822,
+          "es_final_margin_ppm": 604820,
+          "sheaf_h1_ppm": 0,
+          "polyploid_recall_at_1_ppm": 1000000,
+          "gain_ppm": 750000
+        },
+        {
+          "domain": "koopman_dynamics",
+          "base_recall_at_1_ppm": 83333,
+          "es_init_margin_ppm": 584502,
+          "es_final_margin_ppm": 609776,
+          "sheaf_h1_ppm": 0,
+          "polyploid_recall_at_1_ppm": 1000000,
+          "gain_ppm": 916667
+        },
+        {
+          "domain": "p_adic_crypto",
+          "base_recall_at_1_ppm": 83333,
+          "es_init_margin_ppm": 575051,
+          "es_final_margin_ppm": 617844,
+          "sheaf_h1_ppm": 0,
+          "polyploid_recall_at_1_ppm": 1000000,
+          "gain_ppm": 916667
+        },
+        {
+          "domain": "sheaf_topology",
+          "base_recall_at_1_ppm": 0,
+          "es_init_margin_ppm": 565759,
+          "es_final_margin_ppm": 594205,
+          "sheaf_h1_ppm": 0,
+          "polyploid_recall_at_1_ppm": 1000000,
+          "gain_ppm": 1000000
+        },
+        {
+          "domain": "biomed_proteomics",
+          "base_recall_at_1_ppm": 250000,
+          "es_init_margin_ppm": 555534,
+          "es_final_margin_ppm": 591198,
+          "sheaf_h1_ppm": 0,
+          "polyploid_recall_at_1_ppm": 1000000,
+          "gain_ppm": 750000
+        },
+        {
+          "domain": "quantum_photonics",
+          "base_recall_at_1_ppm": 83333,
+          "es_init_margin_ppm": 552449,
+          "es_final_margin_ppm": 589559,
+          "sheaf_h1_ppm": 0,
+          "polyploid_recall_at_1_ppm": 1000000,
+          "gain_ppm": 916667
+        },
+        {
+          "domain": "materials_lattice",
+          "base_recall_at_1_ppm": 83333,
+          "es_init_margin_ppm": 576484,
+          "es_final_margin_ppm": 613077,
+          "sheaf_h1_ppm": 0,
+          "polyploid_recall_at_1_ppm": 1000000,
+          "gain_ppm": 916667
+        },
+        {
+          "domain": "formal_verif",
+          "base_recall_at_1_ppm": 83333,
+          "es_init_margin_ppm": 570538,
+          "es_final_margin_ppm": 608770,
+          "sheaf_h1_ppm": 0,
+          "polyploid_recall_at_1_ppm": 1000000,
+          "gain_ppm": 916667
+        }
+      ]
+    },
+    "proof_iii_sheaf_h1_refusal": {
+      "adversarial_trials": 24,
+      "adversarial_refused": 24,
+      "refusal_rate_ppm": 1000000
+    },
+    "proof_iv_tamper_and_binding": {
+      "one_bit_tamper_trials": 64,
+      "one_bit_tamper_caught": 64,
+      "tamper_catch_rate_ppm": 1000000,
+      "base_binding_mismatch_trials": 2,
+      "base_binding_mismatch_refused": 2,
+      "binding_refusal_rate_ppm": 1000000
+    }
+  },
+  "part_b_koopman_5to1_skip": {
+    "architecture": {
+      "total_layers": 24,
+      "sliding_macro_blocks": 4,
+      "sliding_layers_per_block": 5,
+      "exact_full_attn_anchors": [
+        5,
+        11,
+        17,
+        23
+      ],
+      "effective_blocks_after_skip": 8,
+      "direct_scale_rmsnorm_modeled": true,
+      "ple_residual_injection_folded": true
+    },
+    "savings_271m": {
+      "total_text_params": 271000000,
+      "params_per_layer": 6687744,
+      "sliding_20l_params": 133754880,
+      "anchor_4l_params": 26750976,
+      "vocab_and_ple_table_params": 110100928,
+      "embedding_proj_params": 393216,
+      "koopman_4block_params": 3345408,
+      "params_saved": 130409472,
+      "sliding_param_savings_ppm": 974988,
+      "total_model_param_savings_ppm": 481215,
+      "q4_base_bytes": 185199411,
+      "q4_bytes_saved": 73355328,
+      "q4_compressed_bytes": 111844083,
+      "q4_byte_savings_ppm": 396088,
+      "q8_base_bytes": 320109281,
+      "q8_bytes_saved": 138560064,
+      "q8_compressed_bytes": 181549217,
+      "q8_byte_savings_ppm": 432852,
+      "theoretical_depth_before_layers": 24,
+      "theoretical_depth_after_blocks": 8,
+      "theoretical_speedup_milli": 3000
+    },
+    "nominal_regime": {
+      "num_pairs": 20,
+      "exact_24l_time_us": 1526274,
+      "koopman_8block_time_us": 382077,
+      "empirical_speedup_milli": 3994,
+      "theoretical_speedup_milli": 3000,
+      "mean_cosine_fidelity_ppm": 999567,
+      "min_cosine_fidelity_ppm": 999452,
+      "zonotope_false_fallback_count": 0,
+      "zonotope_false_fallback_rate_ppm": 0,
+      "mrl_exact_24l": {
+        "mrl_128_recall_at_1_ppm": 1000000,
+        "mrl_256_recall_at_1_ppm": 1000000,
+        "mrl_512_recall_at_1_ppm": 1000000,
+        "mrl_768_recall_at_1_ppm": 1000000
+      },
+      "mrl_koopman_8block": {
+        "mrl_128_recall_at_1_ppm": 1000000,
+        "mrl_256_recall_at_1_ppm": 1000000,
+        "mrl_512_recall_at_1_ppm": 1000000,
+        "mrl_768_recall_at_1_ppm": 1000000
+      }
+    },
+    "epistemic_boundary_stress_regime": {
+      "num_pairs": 12,
+      "koopman_only_no_fallback": {
+        "mean_cosine_fidelity_ppm": 887037,
+        "min_cosine_fidelity_ppm": 879914,
+        "fidelity_drop_vs_nominal_ppm": 112530,
+        "mrl_recall_at_1": {
+          "mrl_128_recall_at_1_ppm": 1000000,
+          "mrl_256_recall_at_1_ppm": 1000000,
+          "mrl_512_recall_at_1_ppm": 1000000,
+          "mrl_768_recall_at_1_ppm": 1000000
+        }
+      },
+      "koopman_with_zonotope_fallback": {
+        "fallback_blocks_triggered": 96,
+        "total_block_evals": 96,
+        "fallback_trigger_rate_ppm": 1000000,
+        "mean_cosine_fidelity_ppm": 1000000,
+        "min_cosine_fidelity_ppm": 1000000,
+        "mrl_recall_at_1": {
+          "mrl_128_recall_at_1_ppm": 1000000,
+          "mrl_256_recall_at_1_ppm": 1000000,
+          "mrl_512_recall_at_1_ppm": 1000000,
+          "mrl_768_recall_at_1_ppm": 1000000
+        },
+        "mrl_exact_24l_reference": {
+          "mrl_128_recall_at_1_ppm": 1000000,
+          "mrl_256_recall_at_1_ppm": 1000000,
+          "mrl_512_recall_at_1_ppm": 1000000,
+          "mrl_768_recall_at_1_ppm": 1000000
+        }
+      }
+    }
+  }
+}

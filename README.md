@@ -167,3 +167,13 @@ VLD-Genomic-Algebra/
 ## 5. License
 
 MIT License — Copyright (c) 2026 Kier73. See [LICENSE](LICENSE).
+
+---
+
+## 6. v1.1.0 Integration (Drive-certified Wave 4/5)
+
+Merged from the Drive `VLD Genomic-Algebra` folder (`vld_genomic_algebra_v1.1_upgrade_suite`): `gtn_container`, `vld_goldilocks_profiles` (`goldilocks_v2`, `auto_pareto`), 16L `vld_vision_ribosome` (2D axial RoPE), 12L `vld_audio_ribosome` + tri-modal 768-D fusion, sealed `.gtnd` polyploid adapters with Sheaf H^1 refusal (`gtn_delta_adapter`), 5:1 `koopman_5to1_skip`, `vdna_lang_v2` (SAVCE-E001..E005 checker, zero-float VM, C11/ACGT emitter), native `gtn_codecs_v2_avx2.h` / `gtn_mt_pool.h` / `gtn_trimodal_kernels.h` / `bench_v11_unified.c`, and `vdna/eg2_v11_unified.vdna(t)`. See [docs/UPGRADE_GUIDE_v1.1.md](docs/UPGRADE_GUIDE_v1.1.md). Frontier 3/4 and Goldilocks suites are preserved losslessly under `archives/`, receipts under `receipts/legacy/`.
+
+**Seal tag.** The `(I*)^8` integrity seal here is `SEAL_LANE_SCHEMA = "sl2_z32_lane8"` (8 lanes of 2x2 `uint32` matrices over `SL_2(Z/2^32Z)`, 128 B, no sticky trap). It is distinct from I_star's `istar8_2i_u64` (8 B packed 7-bit `2I` lanes). Cross-repo capsules must carry the tag.
+
+Verification: `pytest` 7/7; `python tests/run_v11_e2e_integration.py` (needs gcc/objdump; run under Linux/WSL) 56/56; Python and Node receipt auditors PASS.

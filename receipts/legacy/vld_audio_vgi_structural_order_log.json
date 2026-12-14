@@ -1,0 +1,439 @@
+{
+  "schema": "vld.wave5.audio_vgi_structural_order_log.v1",
+  "track": "Wave 5 Track B-2",
+  "date": "2026-12-13",
+  "author_role": "Audio & VGI Structural Order Researcher",
+  "target_drive_folder_id": "13rqG1xMKDsENbK3AQGNPFM6w38iUJns1",
+  "target_drive_folder_url": "https://drive.google.com/drive/folders/13rqG1xMKDsENbK3AQGNPFM6w38iUJns1",
+  "contains_float": false,
+  "savce_zero_float_policy": "All quantitative values encoded as exact integers, integer parts-per-million (*_ppm), integer milli-units (*_milli), Q16.16 fixed-point integers (*_q16), or exact rational strings (num/den).",
+  "gemma4_audio_baseline": {
+    "model_type": "gemma4_audio",
+    "parent_model": "google/embeddinggemma-2",
+    "total_audio_params": 319771156,
+    "bf16_bytes": 639542312,
+    "inline_gtn_bytes": 114306688,
+    "inline_compression_milli_x": 5595,
+    "inline_effective_bpp_milli": 2860,
+    "architecture": {
+      "num_hidden_layers": 12,
+      "hidden_size": 1024,
+      "num_attention_heads": 8,
+      "head_dim": 128,
+      "conv_kernel_size": 5,
+      "conv_causal": true,
+      "hidden_act": "silu",
+      "attention_logit_cap_int": 50,
+      "attention_logit_cap_q16": 3276800,
+      "use_clipped_linears": true,
+      "residual_weight_ratio": "1/2",
+      "residual_weight_bitshift": ">> 1",
+      "output_proj_dims": 1536,
+      "mrl_dims": [
+        128,
+        256,
+        512,
+        768
+      ],
+      "subsampling_conv_channels": [
+        128,
+        32
+      ]
+    },
+    "verified_zero_float_metrics": {
+      "depthwise_conv1d_k5_snr_db_milli": 94865,
+      "soft_logit_cap_50_snr_db_milli": 111270,
+      "soft_logit_cap_lut_segments": 640,
+      "soft_logit_cap_lut_bytes": 2564,
+      "soft_logit_cap_points_tested": 100001,
+      "soft_logit_cap_violations": 0,
+      "theorem_b_silu_sup_prime_ppm": 1099839,
+      "theorem_b_silu_certified_c_p_ppm": 1099840,
+      "theorem_b_silu_certified_c_half_pp_ppm": 250000,
+      "theorem_b_silu_certified_c_half_pp_q16": 16384,
+      "theorem_b_silu_fuzz_trials": 200000,
+      "theorem_b_silu_fuzz_violations": 0,
+      "theorem_b_silu_mc_trajectories": 2000,
+      "theorem_b_silu_mc_violations": 0,
+      "theorem_b_zonotope_tightening_median_milli_x": 6756820,
+      "audio_silu_lut_vs_fp64_ppm": 1000000,
+      "audio_logit_softcap_lut_vs_fp64_ppm": 1000000,
+      "audio_12l_full_768d_vs_fp64_ppm": 1000000,
+      "audio_12l_c11_us": 4255,
+      "audio_12l_python_q16_us": 386912,
+      "c11_speedup_audio_x": 90,
+      "audio_12l_raw768_sha256": "b30721a6924e1aae46fc7e75d8438c274ac0b1316b48040b84266488063ebfad",
+      "clipped_linear_2p5sigma_raw_q4g32_snr_gain_db_milli": 2442,
+      "clipped_linear_2p5sigma_fwht_q4g32_snr_gain_db_milli": -401,
+      "clipped_linear_2p5sigma_fwht_t5_snr_gain_db_milli": 50
+    }
+  },
+  "cataloged_drive_artifacts": [
+    {
+      "artifact_id": "VLD-01",
+      "title": "vld_multimodal_genomic_receipt.json",
+      "category": "gemma4_audio_baseline",
+      "drive_url": "https://drive.google.com/file/d/1h2QDoD7_deC8KeoQHrOxq17NMGTlEE49/view?usp=drivesdk",
+      "abstraction_level": "L1_executable_fixed_point_audio_tower",
+      "key_concepts": [
+        "12L Conformer",
+        "Depthwise Conv1D k=5",
+        "Soft-Logit Cap 50 LUT",
+        "Theorem B SiLU Zonotope",
+        "Clipped Linears Ablation",
+        "Trimodal MRL Retrieval"
+      ]
+    },
+    {
+      "artifact_id": "VLD-02",
+      "title": "vld_frontier3_trimodal_kernels_receipt.json",
+      "category": "gemma4_audio_baseline",
+      "drive_url": "https://drive.google.com/file/d/1XHA10SR378AYRzruaxcyrYIpUL0BvpfS/view?usp=drivesdk",
+      "abstraction_level": "L1_executable_fixed_point_audio_tower",
+      "key_concepts": [
+        "Zero-Float Python AST Audit",
+        "C11 0-FP Disasm Audit",
+        "14/14 Bit-Exact Parity",
+        "EXACT_Q16 906 Tensors",
+        "90x C11 Audio Speedup"
+      ]
+    },
+    {
+      "artifact_id": "VLD-03",
+      "title": "vld_frontier4_evo_koopman_receipt.json",
+      "category": "vld_evolution_and_koopman",
+      "drive_url": "https://drive.google.com/file/d/1ZrXFgOTeZD4OTDZJ27l4r1bGSRMDr6tX/view?usp=drivesdk",
+      "abstraction_level": "L2_genomic_adaptation_and_temporal_compression",
+      "key_concepts": [
+        ".gtnd Polyploid 8-Domain Adapter",
+        "Zero-Forgetting",
+        "24/24 Sheaf H1 Refusal",
+        "64/64 Tamper Catch",
+        "5:1 Koopman Skip with Zonotope Fallback"
+      ]
+    },
+    {
+      "artifact_id": "VLD-04",
+      "title": "03_vDNA_Lang_v2_Architectural_Specification",
+      "category": "vdna_lang_spec",
+      "drive_url": "https://docs.google.com/document/d/1r7H9lG7VnkXxpI57KQD2FdFenm0lGtg50bOSPVLwaAk/edit?usp=drivesdk&ouid=111767711538127896224",
+      "abstraction_level": "L4_declarative_genomic_dsl",
+      "key_concepts": [
+        "SAVCE-E001..E005",
+        "audio_conformer Tower Declaration",
+        "Direct-Scale RMSNorm",
+        "Exhaustive Kleene K3 match_k3"
+      ]
+    },
+    {
+      "artifact_id": "VLD-05",
+      "title": "00_VLD_Genomic_Algebra_Master_RD_Report",
+      "category": "vld_master_report",
+      "drive_url": "https://docs.google.com/document/d/1sJTY_PETVA5U5fXfjurbgeqOW4x5q0-A4UnAeHUK4CY/edit?usp=drivesdk&ouid=111767711538127896224",
+      "abstraction_level": "L4_declarative_genomic_dsl",
+      "key_concepts": [
+        "Genomic Algebra Synthesis",
+        "Audio 12L Conformer Results",
+        "Holonomy & 5-Adic Sealing"
+      ]
+    },
+    {
+      "artifact_id": "VGI-01",
+      "title": "virtual_ground_interpreter (folder) & README.md",
+      "category": "virtual_ground_interpreter_core",
+      "drive_url": "https://drive.google.com/file/d/1UYJywSkmRi0FCnMx5RNVD-zUE43tPndB/view?usp=drivesdk",
+      "folder_url": "https://drive.google.com/drive/folders/13fjXn2t7Wlzu2qVYqdhvyxjdMg2c0MbO",
+      "abstraction_level": "L2_signal_state_virtual_machine",
+      "key_concepts": [
+        "Z/8Z 8-PSK Signal8 Ground",
+        "Observer Coordinates {1,3,5,7}",
+        "Deferred Semantic Decode",
+        "Atomic Trap on Indeterminate Guards",
+        "Predictive Transition Grounds",
+        "ProofGround & HFR-002"
+      ]
+    },
+    {
+      "artifact_id": "VGI-02",
+      "title": "vgi/values.py & vgi/ground.py & vgi/machine.py",
+      "category": "virtual_ground_interpreter_core",
+      "drive_url": "https://drive.google.com/file/d/1hlJR33u8ZQUYXXR9HY5Cg6RVvv9smDeR/view?usp=drivesdk",
+      "companion_urls": [
+        "https://drive.google.com/file/d/1NPxoOYhbv9aTqw8FI-4Fw-cXxO1l0hjN/view?usp=drivesdk",
+        "https://drive.google.com/file/d/1L3rh5j1hB1cqcYlJqyc7lywgRtWh17uT/view?usp=drivesdk"
+      ],
+      "abstraction_level": "L2_signal_state_virtual_machine",
+      "key_concepts": [
+        "SignalValue(z, u, eps)",
+        "EqualityDecision Phase-Interval Guard",
+        "SIGNAL8_GROUND Contract",
+        "AmbiguousBranchError Atomic Rollback"
+      ]
+    },
+    {
+      "artifact_id": "VGI-03",
+      "title": "vl/signal.py & vl/ground.py",
+      "category": "virtual_layer_unified_runtime",
+      "drive_url": "https://drive.google.com/file/d/1esZvO01DEiPccff1ymw8_lOLFggnyi7U/view?usp=drivesdk",
+      "companion_urls": [
+        "https://drive.google.com/file/d/1kkISzFwQ2OEvhLQuXa2kma57Kn_5yE0e/view?usp=drivesdk"
+      ],
+      "abstraction_level": "L3_typed_backend_and_coordinate_geometry",
+      "key_concepts": [
+        "Tri-Backend Differential Parity (Signal8, ModularRing Z/2^wZ, ExactRational Q)",
+        "4772 Exhaustive Cases",
+        "8-Tuple VirtualGroundSpec",
+        "Indivisible CoordinateFrame(origin, stride, domain_id)",
+        "6D Pareto NavigationCostVector",
+        "StructuralMemory E0 Gate"
+      ]
+    },
+    {
+      "artifact_id": "VGI-04",
+      "title": "VGI_VIRTUAL_LAYER.md & VLD-CP-002-FOUNDATIONAL-STRUCTURE.md",
+      "category": "virtual_ground_interpreter_lineage",
+      "drive_url": "https://drive.google.com/open?id=1CT1HGczbxb4JLB7BJvWwLU5DsyqcJRhf",
+      "companion_urls": [
+        "https://drive.google.com/file/d/1U0ahmv8MPcEVWws7ft2SkOMG9VoulH2f/view?usp=drivesdk"
+      ],
+      "abstraction_level": "L5_foundational_architecture_and_acoustic_lineage",
+      "key_concepts": [
+        "E-CPU System Ground vs VGI Computational Ground",
+        "Next Gate #1 Float Reproducibility Gap",
+        "Builds 11-12 Rochester Room Impulse Response (EDT/C50)",
+        "Builds 13-15 Paired Throat/Acoustic TAPS",
+        "Builds 29-31 Continuous-Signal Segmentation & 8-PSK Computation",
+        "Three Geometries (Capacity, Observation, Realization)"
+      ]
+    },
+    {
+      "artifact_id": "VGI-05",
+      "title": "vgi/orbit.py, vgi/polynomial_lift.py, vgi/invariant_blocks.py, vgi/similarity_blocks.py, vgi/symbolic_reduction.py",
+      "category": "vgi_algebraic_temporal_and_operator_geometry",
+      "drive_url": "https://drive.google.com/file/d/1vr79-SQvULtJahMNuToAyG8UoTC0AqPB/view?usp=drivesdk",
+      "companion_urls": [
+        "https://drive.google.com/file/d/1yn6oDo9lehKr1Apc1xTotioU4z77HXem/view?usp=drivesdk",
+        "https://drive.google.com/file/d/1ZTsGLZCed44_DKwkSIykMNznwk5kePG-/view?usp=drivesdk",
+        "https://drive.google.com/file/d/121RqIcl4da4KpZzsG-zrxgQM0C84f_YH/view?usp=drivesdk",
+        "https://drive.google.com/file/d/1B_MAaKyfKW0KE6yMeoolO3-A-ZZecz_C/view?usp=drivesdk"
+      ],
+      "abstraction_level": "L3_algebraic_orbit_and_subspace_certification",
+      "key_concepts": [
+        "OrbitTimeCoordinate & Closed-Cycle Modulo Skip",
+        "Certified Modular-Affine Fast-Forward (10^12 tick)",
+        "Finite-Field Polynomial Lifts",
+        "Exact Coordinate Invariant Blocks",
+        "Commutant Similarity Basis Discovery",
+        "Symbolic Observer Quotient"
+      ]
+    },
+    {
+      "artifact_id": "VGI-06",
+      "title": "vgi/partial_attention.py, vgi/relational.py, vgi/inquiry.py, vgi/evidence.py, vgi/neural_topology.py",
+      "category": "vgi_epistemic_attention_and_proofground",
+      "drive_url": "https://drive.google.com/file/d/1hYEQnoSnJ6NA9x5fWfCVTeC3Uizbjr5R/view?usp=drivesdk",
+      "companion_urls": [
+        "https://drive.google.com/file/d/1FH5b5gdsx7Wx8kd-qdV4OYIYcpCzP9Du/view?usp=drivesdk",
+        "https://drive.google.com/file/d/1o-DuKUrOA2FVDt65Iw4betdcd8xDkr6H/view?usp=drivesdk",
+        "https://drive.google.com/file/d/12Tl_Mfo_2Ve_T9b9rUkxsE5ogZTVHhAn/view?usp=drivesdk",
+        "https://drive.google.com/file/d/1tT1U9pqkxKPfNkGKBHWipR3LzwTdeR8-/view?usp=drivesdk"
+      ],
+      "abstraction_level": "L4_epistemic_quotients_and_proof_planning",
+      "key_concepts": [
+        "Exact-Fraction Counterfactual Probe Attention",
+        "Minimax Partial-Probe Policy",
+        "Open-World Distinguishing Witnesses",
+        "Quorum Evidence Admission",
+        "HFR-002 Neural Topology ProofGround"
+      ]
+    },
+    {
+      "artifact_id": "VGI-07",
+      "title": "25_Stage39_Multi_Observer_ECPU_VGI_Sheaf_Conflict_Ledger.md",
+      "category": "ecpu_vgi_sheaf_governance",
+      "drive_url": "https://docs.google.com/document/d/16N9vC5AONm_qUQEQW4l5-kO-pUhhiHqPjL_ihcms1Gs/edit?usp=drivesdk&ouid=111767711538127896224",
+      "abstraction_level": "L4_multi_observer_sheaf_coherence",
+      "key_concepts": [
+        "VGI GroundMorphism SHA-256 Witness Chains",
+        "Strict K3 Precondition Separation",
+        "Integer Sheaf H1 Conflict Preservation (majority_vote_forbidden=1)",
+        "6-Way Cross-ISA Bit-Exact Quorum"
+      ]
+    },
+    {
+      "artifact_id": "SIG-01",
+      "title": "signal-interpreter (folder): README_signal_interpreter_v2.md, narrowing.py, byte_interpreter.py, stream_deep.py, stream_spectrum.py",
+      "category": "passive_signal_interpreter",
+      "drive_url": "https://drive.google.com/file/d/16J4swifyys-hzsC0r2IUVRQiYxwVqSOM/view?usp=drivesdk",
+      "folder_url": "https://drive.google.com/drive/folders/19-gf8X5_Ue7SdykTcbJK3tV3hRrmEHWm",
+      "companion_urls": [
+        "https://drive.google.com/file/d/1vlfLNpSU-Cdn8ywvCUBOROwRwADNiGMW/view?usp=drivesdk",
+        "https://drive.google.com/file/d/1-2pXswZv14yhDcwL1mHgG8UOK6-yFvz6/view?usp=drivesdk",
+        "https://drive.google.com/file/d/1pKvdcIHGhKAKCyQQpBX-eiP1wG6nVDzJ/view?usp=drivesdk",
+        "https://drive.google.com/file/d/1dUPYMyZ98yhCBcwUAE8kfCcuF8lvdBuo/view?usp=drivesdk"
+      ],
+      "abstraction_level": "L1_L2_mdl_organ_formation_and_spectral_streams",
+      "key_concepts": [
+        "MDL-Gated Organ Formation (t_form ~ 3.3*K)",
+        "Abstaining Sleeping-Expert Field Organs",
+        "Exact-Rational LLL+Babai Narrowing Field (64-bit LCG -> 3/1000 b/b)",
+        "Epoch Folding & Welch Spectra & Berlekamp-Massey",
+        "Receive-Only Attention as Noise Certificate"
+      ]
+    },
+    {
+      "artifact_id": "SIG-02",
+      "title": "vl_signal_geodesics.py",
+      "category": "signal_manifold_geometry",
+      "drive_url": "https://drive.google.com/file/d/1F8u9m_gJCsUztzrUlSwzQnIu65wjLSBI/view?usp=drivesdk",
+      "abstraction_level": "L2_continuous_spectral_pole_manifold",
+      "key_concepts": [
+        "AR Column-Law Poles on S^1",
+        "Pole SLERP Geodesics",
+        "Frechet Mean = Wiener Filter Centroid",
+        "Anisotropic Hyperbolic Persistence Curvature (Gromov delta ~ 80 milli)"
+      ]
+    },
+    {
+      "artifact_id": "SIG-03",
+      "title": "resonance_equivalence.py & active_resonance.py",
+      "category": "exact_rational_resonance_identification",
+      "drive_url": "https://drive.google.com/file/d/1u1AGVo2vyi0XcF8KGX9L_4V_7oxqLrU9/view?usp=drivesdk",
+      "companion_urls": [
+        "https://drive.google.com/file/d/1zpiAdILfR5nQaN7Inj2tGq2MryWlaf_j/view?usp=drivesdk"
+      ],
+      "abstraction_level": "L2_exact_rational_lti_resonance",
+      "key_concepts": [
+        "RE-001 Exact-Q Hankel Rank",
+        "Delayed-Mode Impostor Counterexample",
+        "Affine Sensor RDM Invariance",
+        "RE-002 Active Minimax Probe Discrimination",
+        "Paired Event-Clock Shape Matching"
+      ]
+    },
+    {
+      "artifact_id": "SIG-04",
+      "title": "conn04_spectral_koopman_gcpu_report.md",
+      "category": "spectral_koopman_relaxation",
+      "drive_url": "https://docs.google.com/document/d/1Mv7dRD3jhSvKsJQ6menCQxAM-6SfBBJ9m72H49I0irc/edit?usp=drivesdk&ouid=111767711538127896224",
+      "abstraction_level": "L3_spectral_koopman_precision_enclosure",
+      "key_concepts": [
+        "Entry 35 Spectral Carleman-Koopman Contraction",
+        "Bridging Exact-Q Discontinuity to BF16/Noisy Streams",
+        "0/84 Bound Violations",
+        "Exact-Rational vl.precision-enclosure.v1 Early-Exit Gate"
+      ]
+    },
+    {
+      "artifact_id": "SIG-05",
+      "title": "VirtualGround.py",
+      "category": "quaternionic_virtual_ground_lineage",
+      "drive_url": "https://drive.google.com/file/d/1jX5gmJ37STYoghWO5keFQ3xWhurhTFpG/view?usp=drivesdk",
+      "abstraction_level": "L3_s3_rotor_conjugation_and_codon_navigation",
+      "key_concepts": [
+        "S^3 Unit Quaternion Invariant",
+        "Conjugate/Lateral & Antipodal Secondary Grounds",
+        "CodonChain O(log t) Navigation"
+      ]
+    }
+  ],
+  "structural_order_bridges": [
+    {
+      "bridge_id": "BRIDGE-01",
+      "name": "Signal-to-Ground & State Representation Isomorphism",
+      "gemma4_audio_side": "Mel-frame EXACT_Q16 subsampling conv2d ([128, 32] channels) + 0-D EXACT_Q16 clip scalars + Direct-Scale RMSNorm + 768-D MRL nested embeddings",
+      "vgi_drive_side": "VGI SignalValue(z, u, eps) on S^1 x (Z/8Z)* x [0, pi], CoordinateFrame(origin, stride, domain_id), Builds 11-15 acoustic RIR/TAPS response coordinates, vl_signal_geodesics AR poles on S^1",
+      "structural_insight": "Both separate high-precision invariant anchors (0-D EXACT_Q16 clip scalars & subsampling frame strides vs. VGI pilot-calibrated unit phasors & indivisible CoordinateFrame) from compressed/covariant internal representations. VGI deferred-decode avoids premature discretization; gemma4_audio keeps continuous acoustic geometry intact in Q16.16 until terminal MRL readout."
+    },
+    {
+      "bridge_id": "BRIDGE-02",
+      "name": "Local vs. Global Temporal Dynamics & Orbit Compression",
+      "gemma4_audio_side": "12L Conformer Macaron split (half-step >> 1 residual FFNs + causal depthwise Conv1D k=5 + 8-head relative/RoPE MHSA + Tanh Soft-Logit Cap 50 LUT) + Frontier 4 5:1 Koopman skip",
+      "vgi_drive_side": "VGI OrbitNavigator closed-cycle modulo skip & ModularAffineMap fast-forward (10^12 ticks), RE-001 exact-Q Hankel rank & delayed-mode horizon, Entry 35 Spectral Carleman-Koopman contraction, signal-interpreter MDL organ formation & LLL narrowing",
+      "structural_insight": "Conformer's local causal Conv1D (k=5) corresponds to finite-horizon Hankel/AR column-law extraction, while global MHSA + Tanh Soft-Capping corresponds to bounded observer-quotient attention across distant temporal coordinates. Entry 35 Spectral Koopman contraction provides the exact bridge from VGI's brittle exact-Q/finite-field orbits to continuous Q16.16 acoustic Conformer layer skipping."
+    },
+    {
+      "bridge_id": "BRIDGE-03",
+      "name": "Algebraic & Zero-Float Invariants (Closing VGI Next Gate #1)",
+      "gemma4_audio_side": "Strict zero-float Q16.16 arithmetic (0 FP instructions in 5472 C11 ops), Theorem B SiLU Zonotope (6756.82x tightening, 0/200000 fuzz & 0/2000 MC violations), 111.27 dB Tanh Soft-Cap LUT, 8-lane (I*)^8 holonomy + 5-adic seals",
+      "vgi_drive_side": "VGI_VIRTUAL_LAYER.md Next Gate #1 (canonical float/phasor cross-platform reproducibility gap in IEEE-754 Signal8Backend), K3 atomic branch trap on [d-eps, d+eps] straddling tau, Stage 39 integer Sheaf H1 conflict preservation (majority_vote_forbidden=1), ModularRing Z/2^wZ Lee-distance backend",
+      "structural_insight": "VGI's Signal8Backend currently relies on IEEE-754 complex floats and math.atan2, leaving Next Gate #1 open. Replacing Signal8Backend's float phasors with gemma4_audio's zero-float EXACT_Q16 LUT/CORDIC unit-circle arithmetic and integer Q16.16 Zonotope/interval enclosures immediately achieves bit-exact cross-ISA parity (matching Stage 39's 6-way x86/AArch64/RISC-V/WASM32 quorum)."
+    },
+    {
+      "bridge_id": "BRIDGE-04",
+      "name": "Observer Covariance, Active Attention & Sheaf Coherence",
+      "gemma4_audio_side": "Multi-head 8h acoustic attention + 4-scale MRL projection (128/256/512/768) + .gtnd polyploid 8-domain adapters with 24/24 Sheaf H1 refusal",
+      "vgi_drive_side": "VGI ObserverContext(actions, channels), partial_attention exact-Fraction counterfactual probe scoring, RE-002 affine sensor RDM invariance & minimax active probes, Stage 39 multi-observer GroundMorphism witnesses",
+      "structural_insight": "VGI's observer-relative quotients and RE-002's affine RDM invariance formalize what acoustic Conformer heads and Direct-Scale RMSNorm do implicitly: factor out sensor gain/offset and observer coordinate gauge. Combining VGI's K3 unresolved-pair tracking with gemma4_audio's MRL hierarchy enables fail-closed acoustic perception that refuses ambiguous audio frames rather than hallucinating."
+    }
+  ],
+  "bidirectional_translation_blueprints": {
+    "vgi_and_drive_audio_to_vdna_lang_v2": [
+      {
+        "hook_id": "VGI2VDNA-01",
+        "target_layer": "vDNA-Lang v2.0 Type System & SAVCE",
+        "proposed_construct": "frame_chart CoordinateFrame(origin_samples, hop_stride, sample_rate_hz, domain_id)",
+        "source_inspiration": "vl/ground.py CoordinateFrame + VGI Builds 11-12 RIR onset-convention bug fix",
+        "mechanism": "Bind Mel-frame subsampling strides ([128, 32] Conv2D, causal k=5 Conv1D) to an indivisible integer CoordinateFrame checked at compile time by a new SAVCE-E006 Stride-Alignment Law, preventing silent frame-onset or hop-stride misalignment."
+      },
+      {
+        "hook_id": "VGI2VDNA-02",
+        "target_layer": "vDNA-Lang v2.0 Control & Guard Semantics",
+        "proposed_construct": "guard_k3_audio_snr / atomic_trap_on_zonotope_straddle",
+        "source_inspiration": "VGI Signal8Backend K3 atomic branch trap + Stage 39 h1 > 0 conflict preservation",
+        "mechanism": "Extend SAVCE-E005 match_k3 to acoustic Conformer outputs and 0-D EXACT_Q16 clip scalars: when a Theorem B SiLU Zonotope radius or MRL margin straddles the decision threshold, trap atomically to K3.UNKNOWN and preserve conflicting head/observer witnesses instead of silent argmax."
+      },
+      {
+        "hook_id": "VGI2VDNA-03",
+        "target_layer": "vDNA-Lang v2.0 Spectral/Temporal Codons",
+        "proposed_construct": "codon_hankel_koopman_skip & codon_ar_pole_slerp",
+        "source_inspiration": "Entry 35 conn04 Spectral Carleman-Koopman contraction + RE-001 Hankel rank + vl_signal_geodesics Pole SLERP",
+        "mechanism": "Introduce certified temporal/depth skip codons for audio_conformer towers using Entry 35 (d, tau)-closed spectral contraction with Q16.16 precision enclosures, plus Q16.16 AR-pole geodesic interpolation for smooth acoustic regime transitions."
+      },
+      {
+        "hook_id": "VGI2VDNA-04",
+        "target_layer": "VLD .gtn / .gtnd Acoustic Adaptation",
+        "proposed_construct": "mdl_organ_gate & sleeping_expert_gtnd_locus",
+        "source_inspiration": "signal-interpreter MDL organ admission (E > 0) + abstaining _FieldOrgan + VGI StructuralMemory E0 gate",
+        "mechanism": "Gate dynamic .gtnd polyploid acoustic adapter admission with an exact-integer MDL bit-savings criterion and abstaining band-limited audio experts so uncalibrated noise never spawns hallucinated acoustic loci."
+      },
+      {
+        "hook_id": "VGI2VDNA-05",
+        "target_layer": "VLD Proof & Verification Pipeline",
+        "proposed_construct": "gtn_audio_proofground_export",
+        "source_inspiration": "vgi/neural_topology.py HFR-002 ProofGround adapter",
+        "mechanism": "Emit HFR-002-compatible typed computation graphs from vDNA-Lang audio_conformer towers into VGI ProofGround so every tensor, stride, clip scalar, and LUT contract receives explicit unverified->kernel-receipt proof obligations."
+      }
+    ],
+    "vld_gemma4_audio_to_vgi": [
+      {
+        "hook_id": "VDNA2VGI-01",
+        "target_layer": "VGI Signal8Backend (vgi/values.py & vl/signal.py)",
+        "proposed_construct": "ExactQ16Signal8Backend (Zero-Float Phasor & Phase-Interval Engine)",
+        "source_inspiration": "gemma4_audio EXACT_Q16 + vld_q16_lut.py + C11 0-FP parity",
+        "mechanism": "Replace IEEE-754 complex floats and math.atan2 in Signal8Backend with Q16.16 unit-circle LUT/CORDIC phasors and integer radian-milli/Q16 phase-error bounds, directly closing VGI_VIRTUAL_LAYER.md Next Gate #1 for cross-ISA bit-exact result receipts."
+      },
+      {
+        "hook_id": "VDNA2VGI-02",
+        "target_layer": "VGI Acoustic & Continuous-Signal Ingress (Builds 11-15, 29-31)",
+        "proposed_construct": "ConformerPerceptualGroundAdapter (12L Zero-Float Audio Front-End)",
+        "source_inspiration": "gemma4_audio 12L Conformer + 0-D EXACT_Q16 clip scalars + 768-D MRL",
+        "mechanism": "Serve as a deterministic, bit-exact continuous-signal front-end for VGI's TAPS throat/acoustic and RIR event-segmentation lineage, mapping raw Mel frames into hierarchical MRL-128/256/512/768 Ground observations with bounded Theorem B Zonotope uncertainty."
+      },
+      {
+        "hook_id": "VDNA2VGI-03",
+        "target_layer": "VGI Partial-Ground Evolution & Active Attention",
+        "proposed_construct": "PolyploidGtndObserverAdapter & KoopmanOrbitAccelerator",
+        "source_inspiration": "Frontier 4 .gtnd polyploid 8-domain zero-forgetting adapters + 5:1 Koopman skip",
+        "mechanism": "Allow VGI to retain multiple non-interfering observer/domain adaptations in 64-byte-aligned .gtnd delta modules (with 24/24 Sheaf H1 conflict refusal) and accelerate soft/noisy continuous orbits beyond strict finite-field affine maps via Entry 35 / Frontier 4 Koopman skips."
+      },
+      {
+        "hook_id": "VDNA2VGI-04",
+        "target_layer": "VGI Cryptographic Receipt & Sealing",
+        "proposed_construct": "Holonomy5AdicGroundSeal",
+        "source_inspiration": "VLD 8-lane (I*)^8 holonomy seal + 5-adic valuation guard mod 5^12",
+        "mechanism": "Augment VGI's SHA-256 GroundSpec and GroundMorphism fingerprints with algebraic holonomy + 5-adic seals for continuous-tensor perceptual Grounds where bit-level and algebraic-invariant tamper detection are both required."
+      }
+    ]
+  }
+}
