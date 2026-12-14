@@ -19,6 +19,7 @@
 #define _POSIX_C_SOURCE 200809L
 
 #include "gtn_eg2_infer.h"
+#include "gtn_v22_frontier_patches.h"
 
 /* --------------------------------------------------------------------------
  * Full Container Integrity Verifier (Header + Per-Locus + Master Seal)

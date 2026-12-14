@@ -11,6 +11,12 @@ from typing import List, Optional
 from .compiler import VALID_PROFILES, VALID_SCOPES, compile_safetensors_to_gtn
 from .luts import generate_luts_json
 from .ribosome import GtnRibosome, bench_gtn, tamper_test_gtn, verify_gtn
+from .trimodal_tier2 import (
+    infer_audio_12l_from_gtn,
+    infer_vision_16l_from_gtn,
+    train_native_tier2_genomic_q16,
+)
+from .vld_audio_ribosome import fuse_trimodal_768_q16
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -53,6 +59,27 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_inf = sub.add_parser("infer", help="Run zero-float 24L EmbeddingGemma-2 text inference")
     p_inf.add_argument("gtn_path", type=Path)
     p_inf.add_argument("token_ids_json", help="JSON list of token IDs or path to JSON file")
+
+    # infer-vision (B1: 16L Vision tower backed by real .gtn weights)
+    p_vis = sub.add_parser("infer-vision", help="Run zero-float 16L Vision inference from .gtn weights")
+    p_vis.add_argument("gtn_path", type=Path)
+    p_vis.add_argument("--grid-h", type=int, default=4)
+    p_vis.add_argument("--grid-w", type=int, default=4)
+
+    # infer-audio (B1: 12L Audio Conformer backed by real .gtn weights)
+    p_aud = sub.add_parser("infer-audio", help="Run zero-float 12L Audio Conformer inference from .gtn weights")
+    p_aud.add_argument("gtn_path", type=Path)
+    p_aud.add_argument("--frames", type=int, default=8)
+
+    # infer-trimodal (B1: Unified Text 24L + Vision 16L + Audio 12L fusion)
+    p_tri = sub.add_parser("infer-trimodal", help="Run unified Text(24L)+Vision(16L)+Audio(12L) inference")
+    p_tri.add_argument("gtn_path", type=Path)
+    p_tri.add_argument("token_ids_json", help="JSON list of token IDs or path to JSON file")
+
+    # train-tier2 (B1: Native Tier-2 procedural genomic trainer >112k tokens)
+    p_t2 = sub.add_parser("train-tier2", help="Run zero-float Native Tier-2 genomic training (>112k tokens)")
+    p_t2.add_argument("--corpus-tokens", type=int, default=131072)
+    p_t2.add_argument("--epochs", type=int, default=6)
 
     # gen-luts
     p_lut = sub.add_parser("gen-luts", help="Regenerate pinned zero-float integer LUTs")
@@ -110,6 +137,48 @@ def main(argv: Optional[List[str]] = None) -> int:
         }
         print(json.dumps(summary, indent=2, sort_keys=True))
         return 0
+
+    if args.cmd == "infer-vision":
+        res = infer_vision_16l_from_gtn(args.gtn_path, grid_h=args.grid_h, grid_w=args.grid_w)
+        summary = {k: v for k, v in res.items() if k != "embedding_768_q16"}
+        print(json.dumps(summary, indent=2, sort_keys=True))
+        return 0
+
+    if args.cmd == "infer-audio":
+        res = infer_audio_12l_from_gtn(args.gtn_path, num_frames=args.frames)
+        summary = {k: v for k, v in res.items() if k != "embedding_768_q16"}
+        print(json.dumps(summary, indent=2, sort_keys=True))
+        return 0
+
+    if args.cmd == "infer-trimodal":
+        p_tok = Path(args.token_ids_json)
+        toks = json.loads(p_tok.read_text(encoding="utf-8")) if p_tok.exists() else json.loads(args.token_ids_json)
+        with GtnRibosome(args.gtn_path) as rib:
+            txt_out = rib.infer_tokens(toks)
+        vis_out = infer_vision_16l_from_gtn(args.gtn_path)
+        aud_out = infer_audio_12l_from_gtn(args.gtn_path)
+        fused = fuse_trimodal_768_q16(
+            [int(v) for v in txt_out["embedding_768_q16"]],
+            vis_out["embedding_768_q16"],
+            aud_out["embedding_768_q16"],
+        )
+        summary = {
+            "audio_layers_loaded": aud_out["real_weight_layers_loaded"],
+            "audio_sha256": aud_out["embedding_768_sha256"],
+            "contains_float": False,
+            "fused_mrl_sha256": fused["mrl_sha256"],
+            "fused_raw_sha256": fused["raw_sha256"],
+            "text_sha256": txt_out["embedding_768_sha256"],
+            "vision_layers_loaded": vis_out["real_weight_layers_loaded"],
+            "vision_sha256": vis_out["embedding_768_sha256"],
+        }
+        print(json.dumps(summary, indent=2, sort_keys=True))
+        return 0
+
+    if args.cmd == "train-tier2":
+        res = train_native_tier2_genomic_q16(corpus_tokens=args.corpus_tokens, epochs=args.epochs)
+        print(json.dumps(res, indent=2, sort_keys=True))
+        return 0 if res["passed_b1_threshold"] else 1
 
     if args.cmd == "gen-luts":
         d = generate_luts_json(args.out)

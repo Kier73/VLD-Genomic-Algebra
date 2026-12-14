@@ -20,6 +20,10 @@ GTN_MAGIC = b"GTN1\x00\x00\x00\x00"
 GTN_VERSION = 1
 ALIGN_BYTES = 64
 
+# Canonical uint16 (I*)^8 seal discriminator for this module's 8-round ARX involution seal (32 B).
+SEAL_LANE_SCHEMA = "arx_involution_u32x8"
+SEAL_SCHEMA_ID = 3  # uint16: 1=istar8_2i_u64, 2=sl2_z32_lane8, 3=arx_involution_u32x8, 4=vl_holonomy_envelope_v1
+
 CODEC_ABSORBED_DPLUS = 1
 CODEC_FWHT_Q4G32 = 2
 CODEC_FWHT_TERNARY5 = 3
