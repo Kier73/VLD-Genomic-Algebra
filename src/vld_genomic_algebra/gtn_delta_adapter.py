@@ -9,6 +9,7 @@ Strict SAVCE Zero-Float Purity:
 """
 
 import hashlib
+import math
 import struct
 
 from .gtn_container import (
@@ -36,22 +37,24 @@ POLYPLOID_8_DOMAINS = (
 
 
 def cosine_ppm_q16(a, b):
-    """Exact integer cosine similarity in parts-per-million [-1000000 .. +1000000]."""
+    """Exact scale-invariant integer cosine similarity in parts-per-million [-1000000 .. +1000000]."""
     dot = 0
     na = 0
     nb = 0
     for i in range(len(a)):
-        va = a[i]
-        vb = b[i]
-        dot += (va * vb) >> 16
-        na += (va * va) >> 16
-        nb += (vb * vb) >> 16
+        va = int(a[i])
+        vb = int(b[i])
+        dot += va * vb
+        na += va * va
+        nb += vb * vb
     if na <= 0 or nb <= 0:
         return 0
-    denom = isqrt64(na * nb)
+    denom = math.isqrt(na * nb)
     if denom <= 0:
         return 0
-    return (dot * 1000000) // denom
+    if dot >= 0:
+        return (dot * 1000000) // denom
+    return -((-dot * 1000000) // denom)
 
 
 def check_sheaf_h1_obstruction(domain_deltas, max_overlap_ppm=50000):
