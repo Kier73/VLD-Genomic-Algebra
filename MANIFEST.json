@@ -1,6 +1,6 @@
 {
   "contains_float": false,
-  "file_count": 109,
+  "file_count": 112,
   "files": [
     {
       "bytes": 113,
@@ -263,14 +263,24 @@
       "sha256": "26df00ea55f2114e0bc0f5537b9a2e17f19d2171915c86a8ea1664df422532b2"
     },
     {
-      "bytes": 24461,
+      "bytes": 24499,
       "path": "native/gtn_runtime.c",
-      "sha256": "b3e9788dc7f8c1dff1d9356fbac8a9edcdc6f6be754300e80fbeb88a8d63d902"
+      "sha256": "1a0a619206df3986fff97d2647e3486949d75371cee20a9b73c212d2d940722e"
     },
     {
       "bytes": 10394,
       "path": "native/gtn_trimodal_kernels.h",
       "sha256": "4bced8569c9d5460f0e70094a556be24b4e52142026c1c973c39eedebeb1bd2c"
+    },
+    {
+      "bytes": 3641,
+      "path": "native/gtn_v22_avx2_bridge.c",
+      "sha256": "63830b289eaed86d2394169aa1790d47c5e53071c38aafc846f6113e393983b8"
+    },
+    {
+      "bytes": 17142,
+      "path": "native/gtn_v22_frontier_patches.h",
+      "sha256": "369d7e4f455eae934bf703b9f18961badcd08471387bedab3adf1a823b9c77e3"
     },
     {
       "bytes": 6702,
@@ -453,9 +463,9 @@
       "sha256": "9063a926c48d7a431fa86912cb397343cbc40f739b84ce52f1fea4fdfe51487d"
     },
     {
-      "bytes": 4597,
+      "bytes": 8016,
       "path": "src/vld_genomic_algebra/cli.py",
-      "sha256": "01beaa9977fdf29068b6bccb16e55e9030954ac547e9ff412573552c57b327bd"
+      "sha256": "fc0b1d3de43d6871d9c36fa626f8b8607049980c0fbf14f6abd2bdc43215d407"
     },
     {
       "bytes": 41724,
@@ -463,19 +473,19 @@
       "sha256": "a1f8139b425e5d84dbe4e9e8d850bdedabe3e71eb56c0824e2fdc9d33b9bbbe0"
     },
     {
-      "bytes": 18187,
+      "bytes": 18443,
       "path": "src/vld_genomic_algebra/gtn_container.py",
-      "sha256": "5a211e45426d7ad41129d6b14ee64f351843ea085eb5a8bab8bd2dba34b1ff7f"
+      "sha256": "a892e9335b7450a38cceaf9642f9ae97be3510a7388ac7aec292ca1545d2a40a"
     },
     {
-      "bytes": 8951,
+      "bytes": 9029,
       "path": "src/vld_genomic_algebra/gtn_delta_adapter.py",
-      "sha256": "d226e3cfffbaeed203f93a4ad61f8d51a91755aca3df1001fe1f0a00c961c96b"
+      "sha256": "0f05d467577da95fc24e4bf83d85ed607c08235a988922f91fa395ff48d63da0"
     },
     {
-      "bytes": 10183,
+      "bytes": 10321,
       "path": "src/vld_genomic_algebra/integrity.py",
-      "sha256": "f2349a001cd486b8477275c84276bc268402b2e586b9318f28a73f18455e9eed"
+      "sha256": "a984d1fc378a05a790f3712ba44fc1057658d5643e414f0437df37d3bdd59fab"
     },
     {
       "bytes": 4318,
@@ -491,6 +501,11 @@
       "bytes": 42187,
       "path": "src/vld_genomic_algebra/ribosome.py",
       "sha256": "b2018f6aa897d69ad93fe8613dc7c4cbfc6b3b66b91d11a79f6e6ec435bfcde1"
+    },
+    {
+      "bytes": 14375,
+      "path": "src/vld_genomic_algebra/trimodal_tier2.py",
+      "sha256": "5cdf5358c480461630afff9c2565f9cc4c1455f2f58976591e4da53b11c9acbf"
     },
     {
       "bytes": 15917,
@@ -548,8 +563,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "c679702058ff6c912ef8a4ecedef95382e327b01ed695b012b778be7fd651be9",
+  "manifest_sha256": "cd3fa894b78b0b072b3bd252115167cdc16958a55d6b120799749da30eb98a8c",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 16544669
+  "total_bytes": 16583756
 }
