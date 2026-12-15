@@ -9,7 +9,6 @@ Strict SAVCE Zero-Float Purity:
 """
 
 import hashlib
-import math
 import struct
 
 from .gtn_container import (
@@ -49,7 +48,7 @@ def cosine_ppm_q16(a, b):
         nb += vb * vb
     if na <= 0 or nb <= 0:
         return 0
-    denom = math.isqrt(na * nb)
+    denom = isqrt64(na * nb)
     if denom <= 0:
         return 0
     if dot >= 0:
