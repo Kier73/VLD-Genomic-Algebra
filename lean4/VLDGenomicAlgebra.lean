@@ -207,7 +207,7 @@ theorem lax_monoidal_q16_sound
         = q16MulCeil L₂ L₁ * Q16_SCALE * ρ₀
           + q16MulCeil L₂ ε₁ * Q16_SCALE * Q16_SCALE
           + ε₂ * Q16_SCALE * Q16_SCALE := by
-    rw [Nat.add_mul, Nat.add_mul]
+    rw [Nat.add_mul, Nat.add_mul, Nat.add_mul]
     have hcomm : q16MulCeil L₂ L₁ * ρ₀ * Q16_SCALE = q16MulCeil L₂ L₁ * Q16_SCALE * ρ₀ := by
       rw [Nat.mul_assoc, Nat.mul_comm ρ₀ Q16_SCALE, ← Nat.mul_assoc]
     rw [hcomm, Nat.add_assoc]
@@ -277,7 +277,7 @@ theorem sign_energy_invariant (s v : Int) (hs : s = 1 ∨ s = -1) :
     (s * v) * (s * v) = v * v := by
   cases hs with
   | inl h => subst h; simp
-  | inr h => subst h; simp
+  | inr h => subst h; simp [Int.neg_mul, Int.mul_neg]
 
 /-- Antithetic pair energy conservation:
     (u + s*v)^2 + (u - s*v)^2 = 2 * (u^2 + v^2) for every s ∈ {-1, +1}.
@@ -292,7 +292,7 @@ theorem polyploid_antithetic_energy_conservation (u v s : Int) (hs : s = 1 ∨ s
   | inr h =>
     subst h
     simp only [Int.neg_mul, Int.one_mul, Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul,
-               Int.mul_neg, Int.neg_mul, Int.neg_neg, Int.mul_comm v u]
+               Int.mul_neg, Int.mul_comm v u]
     omega
 
 /-! ### Theorem 3(b): Zero-Disruption Rank-Growth Grafting (▷_r) -/
@@ -320,5 +320,55 @@ theorem sheaf_h1_splice_admissibility
     (h_admissible : 2 * (r_H1 + rho_zono) < delta_margin) :
     s_tilde_i > s_tilde_j := by
   omega
+
+/-! ### Theorem 3(d): Disjoint-Support Polyploid Orthogonality & Zero Catastrophic Forgetting -/
+
+/-- Pairwise disjoint support predicate for two integer adapter vectors. -/
+def DisjointSupport : List Int → List Int → Prop
+  | [], _ => True
+  | _, [] => True
+  | a :: as, b :: bs => (a = 0 ∨ b = 0) ∧ DisjointSupport as bs
+
+/-- Theorem 3(d1): Disjoint-support polyploid domain deltas have exact dot product 0 (H^1 = 0). -/
+theorem disjoint_support_dot_zero :
+    ∀ (u v : List Int), DisjointSupport u v → groupDot u v = 0
+  | [], _, _ => rfl
+  | _ :: _, [], _ => rfl
+  | a :: as, b :: bs, ⟨hab, hrest⟩ => by
+    unfold groupDot
+    have ih := disjoint_support_dot_zero as bs hrest
+    rw [ih]
+    cases hab with
+    | inl ha => subst ha; simp
+    | inr hb => subst hb; simp
+
+/-- Elementwise residual addition for applying a domain adapter vector. -/
+def vecAdd : List Int → List Int → List Int
+  | [], _ => []
+  | xs, [] => xs
+  | x :: xs, d :: ds => (x + d) :: vecAdd xs ds
+
+/-- Exact coordinate masking: a query supported on mask M sees 0 perturbation from any delta disjoint from M. -/
+def maskedEval : List Int → List Int → Int
+  | [], _ => 0
+  | _, [] => 0
+  | m :: ms, x :: xs => m * x + maskedEval ms xs
+
+/-- Theorem 3(d2): Zero Catastrophic Forgetting — grafting a new domain delta disjoint from
+    a prior domain's query mask M yields 0 LSB drift on the prior domain's score. -/
+theorem polyploid_zero_forgetting :
+    ∀ (mask base delta : List Int),
+      DisjointSupport mask delta →
+      maskedEval mask (vecAdd base delta) = maskedEval mask base
+  | [], _, _, _ => rfl
+  | _ :: _, [], _, _ => by simp [vecAdd, maskedEval]
+  | _ :: _, _ :: _, [], _ => by simp [vecAdd]
+  | m :: ms, b :: bs, d :: ds, ⟨hmd, hrest⟩ => by
+    simp only [vecAdd, maskedEval]
+    have ih := polyploid_zero_forgetting ms bs ds hrest
+    rw [ih]
+    cases hmd with
+    | inl hm => subst hm; simp
+    | inr hd => subst hd; simp
 
 end VLDGenomicAlgebra

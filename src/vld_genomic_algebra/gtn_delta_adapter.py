@@ -227,6 +227,103 @@ def verify_and_graft_gtnd(gtnd_bytes, expected_base_sha256_hex):
     }
 
 
+def pack_polyploid_gtnd_adapter(
+    base_container_sha256_hex,
+    domain_records,
+    dim=768,
+    rank=16,
+    max_overlap_ppm=50000,
+):
+    """Pack arbitrary verified orthogonal domain delta records into a sealed 64B-aligned .gtnd v1.0 container.
+
+    Enforces strict Sheaf H^1 coboundary gate (refuses contradictory/overlapping adapters fail-closed)
+    and binds to frozen base_container_sha256_hex via Triple Master Seal ((I*)^8 + val5 + SHA-256).
+    """
+    base_digest = bytes.fromhex(base_container_sha256_hex)
+    if len(base_digest) != 32:
+        return {"ok": False, "status": "BASE_DIGEST_INVALID_REFUSED"}
+    if not domain_records:
+        return {"ok": False, "status": "EMPTY_DOMAIN_RECORDS_REFUSED"}
+
+    seen_names = set()
+    normalized = []
+    for idx, rec in enumerate(domain_records):
+        d_name = str(rec["domain"])
+        if not d_name or d_name in seen_names:
+            return {"ok": False, "status": "DUPLICATE_OR_EMPTY_DOMAIN_REFUSED"}
+        seen_names.add(d_name)
+        s_start = int(rec["slice_start"])
+        s_len = int(rec["slice_len"])
+        d_vec = [int(v) for v in rec["delta_vec"]]
+        if len(d_vec) != dim or s_start < 0 or s_len <= 0 or s_start + s_len > dim:
+            return {"ok": False, "status": "DOMAIN_SLICE_BOUNDS_REFUSED"}
+        # Enforce strict support confinement outside active slice so serialized slice matches delta_vec
+        for k in range(dim):
+            if (k < s_start or k >= s_start + s_len) and d_vec[k] != 0:
+                return {"ok": False, "status": "DOMAIN_SUPPORT_LEAK_REFUSED"}
+        normalized.append({
+            "domain_id": int(rec.get("domain_id", idx)),
+            "domain": d_name,
+            "rank": int(rec.get("rank", rank)),
+            "slice_start": s_start,
+            "slice_len": s_len,
+            "delta_vec": d_vec,
+            "contradiction_ppm": int(rec.get("contradiction_ppm", 0)),
+        })
+
+    sheaf = check_sheaf_h1_obstruction(normalized, max_overlap_ppm=max_overlap_ppm)
+    if not sheaf["admitted"]:
+        return {
+            "ok": False,
+            "status": sheaf["status"],
+            "sheaf_h1_ppm": sheaf["sheaf_h1_ppm"],
+            "threshold_ppm": sheaf["threshold_ppm"],
+        }
+
+    payload = bytearray()
+    for rec in normalized:
+        name_b = rec["domain"].encode("utf-8")[:31]
+        name_p = name_b + b"\x00" * (32 - len(name_b))
+        payload.extend(struct.pack("<32sIIII", name_p, rec["domain_id"], rec["rank"], rec["slice_start"], rec["slice_len"]))
+        active = rec["delta_vec"][rec["slice_start"]:rec["slice_start"] + rec["slice_len"]]
+        payload.extend(struct.pack("<" + str(len(active)) + "i", *active))
+
+    payload_bytes = bytes(payload)
+    aligned_pay_len = align64(len(payload_bytes))
+    padded_payload = payload_bytes + (b"\x00" * (aligned_pay_len - len(payload_bytes)))
+
+    val5 = compute_val5_guard(padded_payload)
+    header = struct.pack(
+        "<8sIIII32sQ",
+        GTND_MAGIC,
+        GTND_VERSION,
+        len(normalized),
+        rank,
+        dim,
+        base_digest,
+        val5,
+    )
+    pre_seal = header + padded_payload
+    istar8 = compute_istar8_seal(pre_seal)
+    sha256_pre = hashlib.sha256(pre_seal).digest()
+    footer = struct.pack("<8I", *istar8) + sha256_pre
+    gtnd_bytes = pre_seal + footer
+
+    return {
+        "ok": True,
+        "status": "GTND_PACKED_VERIFIED",
+        "gtnd_bytes": gtnd_bytes,
+        "gtnd_sha256": hashlib.sha256(gtnd_bytes).hexdigest(),
+        "size_bytes": len(gtnd_bytes),
+        "aligned_64b": (len(gtnd_bytes) % 64) == 0,
+        "num_domains": len(normalized),
+        "rank": rank,
+        "dim": dim,
+        "sheaf_h1_ppm": sheaf["sheaf_h1_ppm"],
+        "domain_records": normalized,
+    }
+
+
 def apply_grafted_adapter_q16(base_embedding_q16, grafted, domain_name=None):
     """Apply polyploid adapter cleanly.
 

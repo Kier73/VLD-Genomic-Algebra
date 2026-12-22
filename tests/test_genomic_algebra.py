@@ -246,3 +246,75 @@ def test_compile_verify_tamper_and_dual_audit(tmp_path: Path, profile: str):
         check=True,
     )
     assert "[AUDIT PASS]" in p_js.stdout
+
+
+def test_pack_custom_polyploid_gtnd_zero_forgetting_and_sheaf_h1_refusal():
+    from vld_genomic_algebra.gtn_delta_adapter import (
+        apply_grafted_adapter_q16,
+        pack_polyploid_gtnd_adapter,
+        verify_and_graft_gtnd,
+    )
+
+    base_sha = "a1" * 32
+    d0 = [0] * 64
+    d0[0:32] = [16384 + i * 17 for i in range(32)]
+    d1 = [0] * 64
+    d1[32:64] = [-(16384 + i * 19) for i in range(32)]
+
+    packed = pack_polyploid_gtnd_adapter(
+        base_sha,
+        [
+            {"domain": "skill_alpha", "slice_start": 0, "slice_len": 32, "delta_vec": d0},
+            {"domain": "skill_beta", "slice_start": 32, "slice_len": 32, "delta_vec": d1},
+        ],
+        dim=64,
+        rank=8,
+    )
+    assert packed["ok"] is True
+    assert packed["aligned_64b"] is True
+    assert packed["sheaf_h1_ppm"] == 0
+
+    grafted = verify_and_graft_gtnd(packed["gtnd_bytes"], base_sha)
+    assert grafted["ok"] is True
+    assert grafted["num_domains"] == 2
+    assert grafted["sheaf_h1_ppm"] == 0
+
+    # Zero forgetting on base query (None -> bit-identical) and disjoint domain slices
+    base_vec = [1000 * (i + 1) for i in range(64)]
+    assert apply_grafted_adapter_q16(base_vec, grafted, None) == base_vec
+    out_a = apply_grafted_adapter_q16(base_vec, grafted, "skill_alpha")
+    assert out_a[32:64] == base_vec[32:64]
+    assert out_a[0:32] != base_vec[0:32]
+
+    # Wrong base binding refused
+    assert verify_and_graft_gtnd(packed["gtnd_bytes"], "b2" * 32)["status"] == "BASE_BINDING_MISMATCH_REFUSED"
+
+    # Single-bit tamper refused
+    tampered = bytearray(packed["gtnd_bytes"])
+    tampered[80] ^= 0x01
+    assert verify_and_graft_gtnd(bytes(tampered), base_sha)["status"] == "GTND_SEAL_TAMPER_DETECTED"
+
+    # Non-orthogonal overlapping injection refused by Sheaf H^1 gate
+    bad = pack_polyploid_gtnd_adapter(
+        base_sha,
+        [
+            {"domain": "skill_alpha", "slice_start": 0, "slice_len": 32, "delta_vec": d0},
+            {"domain": "conflict", "slice_start": 0, "slice_len": 32, "delta_vec": d0},
+        ],
+        dim=64,
+        rank=8,
+    )
+    assert bad["ok"] is False
+    assert bad["status"] == "SHEAF_H1_OBSTRUCTION_REFUSED"
+
+    # Support leak outside active slice refused fail-closed
+    leaky = list(d0)
+    leaky[40] = 999
+    leak_res = pack_polyploid_gtnd_adapter(
+        base_sha,
+        [{"domain": "leaky", "slice_start": 0, "slice_len": 32, "delta_vec": leaky}],
+        dim=64,
+        rank=8,
+    )
+    assert leak_res["ok"] is False
+    assert leak_res["status"] == "DOMAIN_SUPPORT_LEAK_REFUSED"
