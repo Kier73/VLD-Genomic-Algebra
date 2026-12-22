@@ -188,9 +188,9 @@
       "sha256": "dfa72a0a1930684aed438a66d25ef58b4eefb9891ce82d16f27eb1e45518aa5b"
     },
     {
-      "bytes": 13802,
+      "bytes": 15768,
       "path": "lean4/VLDGenomicAlgebra.lean",
-      "sha256": "057307f5714c7389129c9dc50baf683f14ed83771ebc1d9c002335cdf2f190a4"
+      "sha256": "a07f6fe5ef76947e1df09e7c034ec2140e7af820742c4b91e51618d4cf71261d"
     },
     {
       "bytes": 30214,
@@ -478,9 +478,9 @@
       "sha256": "a892e9335b7450a38cceaf9642f9ae97be3510a7388ac7aec292ca1545d2a40a"
     },
     {
-      "bytes": 9014,
+      "bytes": 15431,
       "path": "src/vld_genomic_algebra/gtn_delta_adapter.py",
-      "sha256": "07fc4853f7e46fc0f41c963fbcd1ee52598b316829df341123dbd48a9ad3a0e3"
+      "sha256": "0ca3367c040f8f946a350e569095ace9800b6243a4849568701a8be7fccf7e7c"
     },
     {
       "bytes": 10321,
@@ -538,9 +538,9 @@
       "sha256": "fb609552a57ae1efe8f0d3f0f9e2737ff624240a9e8cf100bd9fcaddab7df5f7"
     },
     {
-      "bytes": 9905,
+      "bytes": 17867,
       "path": "tests/test_genomic_algebra.py",
-      "sha256": "21daec70516dc0ac31439a9573333a2c69aad8baf806de6c3de09cbaf104a3d9"
+      "sha256": "d920987e11327201c3785cc054f231940cb914bca1e5a577c28b2dfa6f0530d2"
     },
     {
       "bytes": 2044,
@@ -563,8 +563,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "229ad559912bb83bd5a86c694d72b783c5773c6b8d6184b753d2f897a9c8ce91",
+  "manifest_sha256": "458fd6045e6f070d354bfe294b0d65172f7b14a065f39eff46d443748e0968b6",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 16583741
+  "total_bytes": 16600086
 }

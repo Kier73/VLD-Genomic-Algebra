@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import ast
+import hashlib
 import json
 import math
+import re
 import struct
 import subprocess
 import sys
@@ -12,14 +14,8 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-
 from vld_genomic_algebra.compiler import compile_safetensors_to_gtn
 from vld_genomic_algebra.integrity import (
-    CODEC_ABSORBED_DPLUS,
-    CODEC_EXACT_Q16,
-    CODEC_FWHT_Q4G32,
-    CODEC_FWHT_Q8G32,
-    CODEC_FWHT_TERNARY5,
     IStar8State,
     Val5State,
     bytes_to_acgt,
@@ -93,13 +89,12 @@ def _write_synthetic_safetensors(path: Path) -> None:
     with open(path, "wb") as f:
         f.write(struct.pack("<Q", len(hdr_bytes)))
         f.write(hdr_bytes)
-        for ch in chunks:
-            f.write(ch)
+        f.writelines(chunks)
 
 
 def test_zero_float_ast_purity_of_runtime_modules():
-    """Verify ribosome.py and integrity.py contain ZERO floating-point AST nodes or float ops."""
-    for mod_name in ("ribosome.py", "integrity.py"):
+    """Verify ribosome.py, integrity.py, and gtn_delta_adapter.py contain ZERO floating-point AST nodes or float ops."""
+    for mod_name in ("ribosome.py", "integrity.py", "gtn_delta_adapter.py"):
         src = (REPO_ROOT / "src" / "vld_genomic_algebra" / mod_name).read_text(encoding="utf-8")
         tree = ast.parse(src, filename=mod_name)
         for node in ast.walk(tree):
@@ -343,3 +338,74 @@ def test_pack_custom_polyploid_gtnd_zero_forgetting_and_sheaf_h1_refusal():
 
     res_neg_c = pack_polyploid_gtnd_adapter(base_sha, [{"domain": "ok", "slice_start": 0, "slice_len": 32, "delta_vec": d0, "contradiction_ppm": -1}], dim=64, rank=8)
     assert res_neg_c["ok"] is False and res_neg_c["status"] == "DOMAIN_VALUE_TYPE_OR_RANGE_REFUSED"
+
+    # Crafted valid-seal adversarial .gtnd containers must fail closed in verify_and_graft_gtnd
+    from vld_genomic_algebra.gtn_container import (
+        align64,
+        compute_istar8_seal,
+        compute_val5_guard,
+    )
+    from vld_genomic_algebra.gtn_delta_adapter import GTND_MAGIC, GTND_VERSION
+
+    base_bytes = bytes.fromhex(base_sha)
+
+    def _seal(num_domains: int, dim: int, padded_payload: bytes) -> bytes:
+        val5 = compute_val5_guard(padded_payload)
+        hdr = struct.pack("<8sIIII32sQ", GTND_MAGIC, GTND_VERSION, num_domains, 8, dim, base_bytes, val5)
+        pre = hdr + padded_payload
+        footer = struct.pack("<8I", *compute_istar8_seal(pre)) + hashlib.sha256(pre).digest()
+        return pre + footer
+
+    # Empty domain count (num_domains == 0) refused
+    empty_res = verify_and_graft_gtnd(_seal(0, 64, b"\x00" * 64), base_sha)
+    assert empty_res["ok"] is False and empty_res["status"] == "GTND_HEADER_INVALID"
+
+    # Duplicate domain names on disjoint slices refused (prevents silent shadowing in apply_grafted_adapter_q16)
+    dup_pay = bytearray()
+    for s_start in (0, 4):
+        name_p = b"dup_dom" + b"\x00" * 25
+        dup_pay.extend(struct.pack("<32sIIII", name_p, 0, 8, s_start, 4))
+        dup_pay.extend(struct.pack("<4i", 1000, -1000, 2000, -2000))
+    dup_padded = bytes(dup_pay) + b"\x00" * (align64(len(dup_pay)) - len(dup_pay))
+    dup_res = verify_and_graft_gtnd(_seal(2, 16, dup_padded), base_sha)
+    assert dup_res["ok"] is False and dup_res["status"] == "GTND_DUPLICATE_DOMAIN_REFUSED"
+
+    # Non-zero trailing padding bytes beyond unpacked records refused (48 + 3*4 = 60 B -> 4 B pad)
+    one_pay = bytearray()
+    one_pay.extend(struct.pack("<32sIIII", b"clean_dom" + b"\x00" * 23, 0, 8, 0, 3))
+    one_pay.extend(struct.pack("<3i", 1000, -1000, 2000))
+    pad_len = align64(len(one_pay)) - len(one_pay)
+    assert pad_len == 4
+    dirty_padded = bytes(one_pay) + b"\x00" * (pad_len - 1) + b"\x01"
+    dirty_res = verify_and_graft_gtnd(_seal(1, 16, dirty_padded), base_sha)
+    assert dirty_res["ok"] is False and dirty_res["status"] == "GTND_PAYLOAD_CORRUPT_REFUSED"
+
+
+def test_repo_manifest_sha256_and_file_integrity():
+    """Verify MANIFEST.json zero-float purity, domain-separated manifest_sha256, and all file hashes."""
+    mf = REPO_ROOT / "MANIFEST.json"
+    raw_mf = mf.read_text(encoding="utf-8")
+    float_re = re.compile(
+        r'(?:"(?:\\.|[^"\\])*")|(?P<bad>-0(?=[,\s\}\]]|$)|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+|[eE][+-]?[0-9]+)|\bNaN\b|\bInfinity\b)'
+    )
+    for m in float_re.finditer(raw_mf):
+        assert m.group("bad") is None, f"Float token in MANIFEST.json: {m.group('bad')!r}"
+    data = json.loads(raw_mf)
+    assert data["contains_float"] is False
+    core = {k: v for k, v in data.items() if k != "manifest_sha256"}
+    canon = json.dumps(core, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    expected_sha = hashlib.sha256(data["schema"].encode("ascii") + b"\x00" + canon.encode("ascii")).hexdigest()
+    assert data["manifest_sha256"] == expected_sha
+    assert data["file_count"] == len(data["files"])
+    total_bytes = 0
+    max_bytes = 0
+    for entry in data["files"]:
+        fp = REPO_ROOT / entry["path"]
+        assert fp.is_file(), f"Missing manifest file: {entry['path']}"
+        raw = fp.read_bytes()
+        assert len(raw) == entry["bytes"], f"Byte-size drift on {entry['path']}"
+        assert hashlib.sha256(raw).hexdigest() == entry["sha256"], f"SHA-256 drift on {entry['path']}"
+        total_bytes += len(raw)
+        max_bytes = max(max_bytes, len(raw))
+    assert data["total_bytes"] == total_bytes
+    assert data["max_file_bytes"] == max_bytes

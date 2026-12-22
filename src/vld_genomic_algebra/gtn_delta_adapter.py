@@ -180,7 +180,7 @@ def verify_and_graft_gtnd(gtnd_bytes, expected_base_sha256_hex):
         return {"ok": False, "status": "GTND_SEAL_TAMPER_DETECTED"}
 
     magic, version, num_domains, rank, dim, base_digest, val5 = struct.unpack_from("<8sIIII32sQ", pre_seal, 0)
-    if magic != GTND_MAGIC or version != GTND_VERSION:
+    if magic != GTND_MAGIC or version != GTND_VERSION or num_domains == 0 or dim == 0 or dim > 1048576:
         return {"ok": False, "status": "GTND_HEADER_INVALID"}
     if compute_val5_guard(pre_seal[64:]) != val5:
         return {"ok": False, "status": "GTND_VAL5_MISMATCH"}
@@ -188,9 +188,10 @@ def verify_and_graft_gtnd(gtnd_bytes, expected_base_sha256_hex):
     if base_digest.hex() != expected_base_sha256_hex:
         return {"ok": False, "status": "BASE_BINDING_MISMATCH_REFUSED"}
 
-    # Unpack domains with strict payload and slice bounds checks
+    # Unpack domains with strict payload, uniqueness, and slice bounds checks
     off = 64
     domains = []
+    seen_names = set()
     pre_len = len(pre_seal)
     for _ in range(num_domains):
         if off + 48 > pre_len:
@@ -207,6 +208,9 @@ def verify_and_graft_gtnd(gtnd_bytes, expected_base_sha256_hex):
             return {"ok": False, "status": "GTND_PAYLOAD_CORRUPT_REFUSED"}
         if not d_name:
             return {"ok": False, "status": "GTND_PAYLOAD_CORRUPT_REFUSED"}
+        if d_name in seen_names:
+            return {"ok": False, "status": "GTND_DUPLICATE_DOMAIN_REFUSED"}
+        seen_names.add(d_name)
         full_delta = [0] * dim
         for k in range(s_len):
             full_delta[s_start + k] = active[k]
@@ -219,6 +223,10 @@ def verify_and_graft_gtnd(gtnd_bytes, expected_base_sha256_hex):
             "delta_vec": full_delta,
             "contradiction_ppm": 0,
         })
+
+    rem = pre_len - off
+    if rem < 0 or rem >= 64 or any(b != 0 for b in pre_seal[off:]):
+        return {"ok": False, "status": "GTND_PAYLOAD_CORRUPT_REFUSED"}
 
     sheaf = check_sheaf_h1_obstruction(domains)
     if not sheaf["admitted"]:
@@ -257,7 +265,7 @@ def pack_polyploid_gtnd_adapter(
     if len(base_digest) != 32:
         return {"ok": False, "status": "BASE_DIGEST_INVALID_REFUSED"}
     if (
-        type(dim) is not int or dim <= 0 or dim > MASK32
+        type(dim) is not int or dim <= 0 or dim > 1048576
         or type(rank) is not int or rank < 0 or rank > MASK32
         or type(max_overlap_ppm) is not int or max_overlap_ppm < 0 or max_overlap_ppm > 1000000
     ):
