@@ -18,7 +18,7 @@ from .gtn_container import (
     compute_istar8_seal,
     compute_val5_guard,
 )
-from .vld_vision_ribosome import Q16_ONE, isqrt64, q16_mul
+from .vld_vision_ribosome import isqrt64, q16_mul
 
 GTND_MAGIC = b"GTND1\x00\x00\x00"
 GTND_VERSION = 1
@@ -69,8 +69,7 @@ def check_sheaf_h1_obstruction(domain_deltas, max_overlap_ppm=50000):
         for j in range(i + 1, n):
             c_ppm = cosine_ppm_q16(domain_deltas[i]["delta_vec"], domain_deltas[j]["delta_vec"])
             ac = -c_ppm if c_ppm < 0 else c_ppm
-            if ac > max_h1_ppm:
-                max_h1_ppm = ac
+            max_h1_ppm = max(max_h1_ppm, ac)
         # Also check self-consistency parity flag (contradictory sign flip on dual patch)
         if domain_deltas[i].get("contradiction_ppm", 0) > max_h1_ppm:
             max_h1_ppm = domain_deltas[i]["contradiction_ppm"]
@@ -131,7 +130,6 @@ def build_polyploid_8domain_adapter(base_container_sha256_hex, dim=768, rank=16)
     padded_payload = payload_bytes + (b"\x00" * (aligned_pay_len - len(payload_bytes)))
 
     val5 = compute_val5_guard(padded_payload)
-    total_bytes = 64 + aligned_pay_len + 64  # header(64) + payload + master_seal(64)
     header = struct.pack(
         "<8sIIII32sQ",
         GTND_MAGIC,
