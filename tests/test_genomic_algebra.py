@@ -318,3 +318,28 @@ def test_pack_custom_polyploid_gtnd_zero_forgetting_and_sheaf_h1_refusal():
     )
     assert leak_res["ok"] is False
     assert leak_res["status"] == "DOMAIN_SUPPORT_LEAK_REFUSED"
+
+    # Adversarial fail-closed guards: long domain name (>31B truncation collision), float delta, non-hex base, int32 overflow, negative contradiction_ppm
+    long_a = {"domain": "prefix_that_is_31_bytes_long_00_A", "slice_start": 0, "slice_len": 32, "delta_vec": d0}
+    res_long = pack_polyploid_gtnd_adapter(base_sha, [long_a], dim=64, rank=8)
+    assert res_long["ok"] is False and res_long["status"] == "DOMAIN_NAME_TOO_LONG_REFUSED"
+
+    nul_name = {"domain": "bad\x00name", "slice_start": 0, "slice_len": 32, "delta_vec": d0}
+    res_nul = pack_polyploid_gtnd_adapter(base_sha, [nul_name], dim=64, rank=8)
+    assert res_nul["ok"] is False and res_nul["status"] == "DOMAIN_NAME_INVALID_REFUSED"
+
+    flt_vec = list(d0)
+    flt_vec[0] = 1.5
+    res_flt = pack_polyploid_gtnd_adapter(base_sha, [{"domain": "flt", "slice_start": 0, "slice_len": 32, "delta_vec": flt_vec}], dim=64, rank=8)
+    assert res_flt["ok"] is False and res_flt["status"] == "DOMAIN_VALUE_TYPE_OR_RANGE_REFUSED"
+
+    ovf_vec = list(d0)
+    ovf_vec[0] = 1 << 35
+    res_ovf = pack_polyploid_gtnd_adapter(base_sha, [{"domain": "ovf", "slice_start": 0, "slice_len": 32, "delta_vec": ovf_vec}], dim=64, rank=8)
+    assert res_ovf["ok"] is False and res_ovf["status"] == "DOMAIN_VALUE_TYPE_OR_RANGE_REFUSED"
+
+    res_hex = pack_polyploid_gtnd_adapter("not-valid-hex", [{"domain": "ok", "slice_start": 0, "slice_len": 32, "delta_vec": d0}], dim=64, rank=8)
+    assert res_hex["ok"] is False and res_hex["status"] == "BASE_DIGEST_INVALID_REFUSED"
+
+    res_neg_c = pack_polyploid_gtnd_adapter(base_sha, [{"domain": "ok", "slice_start": 0, "slice_len": 32, "delta_vec": d0, "contradiction_ppm": -1}], dim=64, rank=8)
+    assert res_neg_c["ok"] is False and res_neg_c["status"] == "DOMAIN_VALUE_TYPE_OR_RANGE_REFUSED"

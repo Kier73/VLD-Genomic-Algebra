@@ -190,19 +190,30 @@ def verify_and_graft_gtnd(gtnd_bytes, expected_base_sha256_hex):
     if base_digest.hex() != expected_base_sha256_hex:
         return {"ok": False, "status": "BASE_BINDING_MISMATCH_REFUSED"}
 
-    # Unpack domains
+    # Unpack domains with strict payload and slice bounds checks
     off = 64
     domains = []
+    pre_len = len(pre_seal)
     for _ in range(num_domains):
+        if off + 48 > pre_len:
+            return {"ok": False, "status": "GTND_PAYLOAD_CORRUPT_REFUSED"}
         name_raw, d_id, d_rank, s_start, s_len = struct.unpack_from("<32sIIII", pre_seal, off)
         off += 48
+        if s_len == 0 or s_start + s_len > dim or off + s_len * 4 > pre_len:
+            return {"ok": False, "status": "GTND_PAYLOAD_CORRUPT_REFUSED"}
         active = list(struct.unpack_from("<" + str(s_len) + "i", pre_seal, off))
         off += s_len * 4
+        try:
+            d_name = name_raw.split(b"\x00", 1)[0].decode("utf-8")
+        except UnicodeDecodeError:
+            return {"ok": False, "status": "GTND_PAYLOAD_CORRUPT_REFUSED"}
+        if not d_name:
+            return {"ok": False, "status": "GTND_PAYLOAD_CORRUPT_REFUSED"}
         full_delta = [0] * dim
         for k in range(s_len):
             full_delta[s_start + k] = active[k]
         domains.append({
-            "domain": name_raw.split(b"\x00", 1)[0].decode("utf-8"),
+            "domain": d_name,
             "domain_id": d_id,
             "rank": d_rank,
             "slice_start": s_start,
@@ -239,36 +250,74 @@ def pack_polyploid_gtnd_adapter(
     Enforces strict Sheaf H^1 coboundary gate (refuses contradictory/overlapping adapters fail-closed)
     and binds to frozen base_container_sha256_hex via Triple Master Seal ((I*)^8 + val5 + SHA-256).
     """
-    base_digest = bytes.fromhex(base_container_sha256_hex)
+    if not isinstance(base_container_sha256_hex, str) or len(base_container_sha256_hex) != 64:
+        return {"ok": False, "status": "BASE_DIGEST_INVALID_REFUSED"}
+    try:
+        base_digest = bytes.fromhex(base_container_sha256_hex)
+    except ValueError:
+        return {"ok": False, "status": "BASE_DIGEST_INVALID_REFUSED"}
     if len(base_digest) != 32:
         return {"ok": False, "status": "BASE_DIGEST_INVALID_REFUSED"}
+    if (
+        type(dim) is not int or dim <= 0 or dim > MASK32
+        or type(rank) is not int or rank < 0 or rank > MASK32
+        or type(max_overlap_ppm) is not int or max_overlap_ppm < 0 or max_overlap_ppm > 1000000
+    ):
+        return {"ok": False, "status": "GTND_PARAM_INVALID_REFUSED"}
     if not domain_records:
         return {"ok": False, "status": "EMPTY_DOMAIN_RECORDS_REFUSED"}
 
+    i32_min = -(1 << 31)
+    i32_max = (1 << 31) - 1
     seen_names = set()
     normalized = []
     for idx, rec in enumerate(domain_records):
-        d_name = str(rec["domain"])
-        if not d_name or d_name in seen_names:
+        if not isinstance(rec, dict):
+            return {"ok": False, "status": "DOMAIN_RECORD_INVALID_REFUSED"}
+        raw_name = rec.get("domain")
+        if type(raw_name) is not str or not raw_name or "\x00" in raw_name:
+            return {"ok": False, "status": "DOMAIN_NAME_INVALID_REFUSED"}
+        name_bytes = raw_name.encode("utf-8")
+        if len(name_bytes) > 31:
+            return {"ok": False, "status": "DOMAIN_NAME_TOO_LONG_REFUSED"}
+        if raw_name in seen_names:
             return {"ok": False, "status": "DUPLICATE_OR_EMPTY_DOMAIN_REFUSED"}
-        seen_names.add(d_name)
-        s_start = int(rec["slice_start"])
-        s_len = int(rec["slice_len"])
-        d_vec = [int(v) for v in rec["delta_vec"]]
-        if len(d_vec) != dim or s_start < 0 or s_len <= 0 or s_start + s_len > dim:
+        seen_names.add(raw_name)
+
+        s_start = rec.get("slice_start")
+        s_len = rec.get("slice_len")
+        d_id = rec.get("domain_id", idx)
+        rec_rank = rec.get("rank", rank)
+        contra_ppm = rec.get("contradiction_ppm", 0)
+        if (
+            type(s_start) is not int or type(s_len) is not int
+            or type(d_id) is not int or d_id < 0 or d_id > MASK32
+            or type(rec_rank) is not int or rec_rank < 0 or rec_rank > MASK32
+            or type(contra_ppm) is not int or contra_ppm < 0
+        ):
+            return {"ok": False, "status": "DOMAIN_VALUE_TYPE_OR_RANGE_REFUSED"}
+        raw_vec = rec.get("delta_vec")
+        if not isinstance(raw_vec, (list, tuple)) or len(raw_vec) != dim:
             return {"ok": False, "status": "DOMAIN_SLICE_BOUNDS_REFUSED"}
+        if s_start < 0 or s_len <= 0 or s_start + s_len > dim:
+            return {"ok": False, "status": "DOMAIN_SLICE_BOUNDS_REFUSED"}
+        d_vec = []
+        for v in raw_vec:
+            if type(v) is not int or v < i32_min or v > i32_max:
+                return {"ok": False, "status": "DOMAIN_VALUE_TYPE_OR_RANGE_REFUSED"}
+            d_vec.append(v)
         # Enforce strict support confinement outside active slice so serialized slice matches delta_vec
         for k in range(dim):
             if (k < s_start or k >= s_start + s_len) and d_vec[k] != 0:
                 return {"ok": False, "status": "DOMAIN_SUPPORT_LEAK_REFUSED"}
         normalized.append({
-            "domain_id": int(rec.get("domain_id", idx)),
-            "domain": d_name,
-            "rank": int(rec.get("rank", rank)),
+            "domain_id": d_id,
+            "domain": raw_name,
+            "rank": rec_rank,
             "slice_start": s_start,
             "slice_len": s_len,
             "delta_vec": d_vec,
-            "contradiction_ppm": int(rec.get("contradiction_ppm", 0)),
+            "contradiction_ppm": contra_ppm,
         })
 
     sheaf = check_sheaf_h1_obstruction(normalized, max_overlap_ppm=max_overlap_ppm)
