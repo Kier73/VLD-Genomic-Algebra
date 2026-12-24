@@ -41,7 +41,7 @@ static const uint32_t SHA256_K[64] = {
 GTN_INLINE uint32_t rotr32(uint32_t x, uint32_t n) { return (x >> n) | (x << (32U - n)); }
 GTN_INLINE uint32_t rotl32(uint32_t x, uint32_t n) { return (x << n) | (x >> (32U - n)); }
 
-static void sha256_transform(Sha256Ctx *ctx, const uint8_t blk[64]) {
+static GTN_NOINLINE void sha256_transform(Sha256Ctx *ctx, const uint8_t *blk) {
     uint32_t m[64];
     for (int i = 0; i < 16; ++i) {
         m[i] = ((uint32_t)blk[i * 4] << 24) | ((uint32_t)blk[i * 4 + 1] << 16) |
