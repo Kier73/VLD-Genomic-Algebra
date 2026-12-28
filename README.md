@@ -275,3 +275,16 @@ The machine-readable composition contract for this pipeline is
 FileVisor range source, exact tensor allowlist, supported profiles, evidence
 invariants, security requirements, and current one-shard limitation for
 cross-repository capability discovery.
+
+
+### Repository manifest maintenance
+
+After adding or changing tracked files, refresh the repository's byte counts,
+SHA-256 entries, and domain-separated manifest digest with:
+
+```bash
+python tools/update_manifest.py --write --add path/to/new_file
+```
+
+The CI workflow runs `python tools/update_manifest.py --check` before the test
+suite so stale or incorrectly regenerated manifests are caught early.
