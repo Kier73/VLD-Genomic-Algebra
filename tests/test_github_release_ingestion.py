@@ -82,6 +82,34 @@ class GitHubReleaseIngestionTests(unittest.TestCase):
                 fetch_json=lambda _: bad,
             )
 
+    def test_signed_query_locator_is_not_admitted_from_release_metadata(self):
+        bad = release_metadata()
+        bad["assets"][0]["browser_download_url"] += "?token=secret"
+        with self.assertRaisesRegex(GitHubReleaseAssetError, "github.com"):
+            discover_github_release_asset(
+                "example/models", "model-v1", "model.safetensors",
+                fetch_json=lambda _: bad,
+            )
+
+    def test_host_size_must_match_github_asset_metadata(self):
+        resolution = SimpleNamespace(
+            requested_locator="https://github.com/example/models/releases/download/model-v1/model.safetensors",
+            final_locator="https://cdn.example/model.safetensors",
+            final_url="https://cdn.example/model.safetensors",
+            redirect_chain=[],
+            status=200,
+            content_length=4095,
+            etag='"revision-1"',
+        )
+        with self.assertRaisesRegex(GitHubReleaseAssetError, "size differs"):
+            compile_github_release_asset_to_gtn(
+                "example/models", "model-v1", "model.safetensors", Path("model.gtn"),
+                allowed_hosts={"github.com", "cdn.example"},
+                resolve_url=lambda *_args, **_kwargs: resolution,
+                source_factory=lambda *_args, **_kwargs: object(),
+                fetch_json=lambda _: release_metadata(),
+            )
+
     def test_release_asset_flows_through_host_resolution_into_gtn_compiler(self):
         resolution = SimpleNamespace(
             requested_locator="https://github.com/example/models/releases/download/model-v1/model.safetensors",
