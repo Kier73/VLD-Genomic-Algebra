@@ -152,13 +152,14 @@ receipt = compile_remote_safetensors_to_gtn(
     source,
     Path("artifacts/remote_text.gtn"),
     scope="text",
+    selected_tensor_names=["language_model.layers.0.self_attn.q_proj.weight"],
     profile="q8_high",
     range_chunk_bytes=1 << 20,
     receipt_path=Path("receipts/remote_text.receipt.json"),
 )
 ```
 
-The source must be an explicitly admitted HTTPS object URL with a strong or
+The optional selected_tensor_names allowlist narrows acquisition further than the text/all scope; only named tensors are fetched and encoded. The source must be an explicitly admitted HTTPS object URL with a strong or
 weak revision validator. FileVisor refuses implicit redirects; resolve and
 admit the final object host explicitly before constructing the source. The
 current adapter handles one Safetensors shard per invocation. A Hugging Face
