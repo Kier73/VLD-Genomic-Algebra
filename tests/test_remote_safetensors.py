@@ -156,6 +156,41 @@ class RemoteSafetensorsCompilerTests(unittest.TestCase):
             )
             self.assertEqual(receipt["remote_payload_bytes"], len(payload))
 
+    def test_tensor_allowlist_fetches_only_the_requested_tensor(self):
+        payload, header_bytes, text_tensor_bytes = make_safetensors()
+        source, transport = make_source(payload)
+        with tempfile.TemporaryDirectory() as directory:
+            receipt = compile_remote_safetensors_to_gtn(
+                source, Path(directory) / "vision-only.gtn", scope="all",
+                selected_tensor_names=["vision.proj.weight"], range_chunk_bytes=64,
+            )
+            self.assertEqual(receipt["selected_tensor_names"], ["vision.proj.weight"])
+            self.assertEqual(receipt["selected_tensor_count"], 1)
+            self.assertEqual(
+                receipt["remote_payload_bytes"],
+                8 + len(header_bytes) + text_tensor_bytes,
+            )
+            manifest, _ = read_gtn_arena(Path(directory) / "vision-only.gtn")
+            self.assertEqual(
+                [item["name"] for item in manifest["chromosomes"]],
+                ["vision.proj.weight"],
+            )
+            text_end = 8 + len(header_bytes) + text_tensor_bytes - 1
+            self.assertFalse(any(start <= text_end and end >= 8 + len(header_bytes)
+                                 for start, end in transport.ranges))
+
+    def test_unknown_tensor_allowlist_is_refused_before_weight_reads(self):
+        payload, header_bytes, _ = make_safetensors()
+        source, transport = make_source(payload)
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(RemoteSafetensorsError):
+                compile_remote_safetensors_to_gtn(
+                    source, Path(directory) / "unknown.gtn", scope="all",
+                    selected_tensor_names=["missing.weight"], range_chunk_bytes=64,
+                )
+        data_start = 8 + len(header_bytes)
+        self.assertFalse(any(end >= data_start for _, end in transport.ranges))
+
     def test_unknown_revision_validator_is_refused_before_payload_reads(self):
         payload, _, _ = make_safetensors()
         source, transport = make_source(payload, etag=None)
