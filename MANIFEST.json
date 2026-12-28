@@ -558,9 +558,9 @@
       "sha256": "c2b6722c960c36867be358404c5028b3d2e202fb415e9f6ccf823489d2d19b5a"
     },
     {
-      "bytes": 3008,
+      "bytes": 3064,
       "path": "tools/update_manifest.py",
-      "sha256": "09918f94510662a2dbe54d18693539c908988fd22dcc57b4336acd95a0bfeb4b"
+      "sha256": "d752ec1fed2fefe4f9899b586341fba44bccf72bb1977d577900cac2582dfef1"
     },
     {
       "bytes": 2044,
@@ -583,8 +583,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "9bf3d2036658893603d41111085b08e196160ab6c70b3ee429b54e941953192b",
+  "manifest_sha256": "dca5ab3bff6a799342e60bd8dbb460065b83d8a27540ce0a43ac2a1552db9ab2",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 16640126
+  "total_bytes": 16640182
 }
