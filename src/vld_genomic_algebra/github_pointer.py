@@ -16,6 +16,7 @@ from urllib.parse import quote, urlsplit
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from .integrity import verify_compiled_gtn_container
 from .remote_safetensors import compile_remote_safetensors_to_gtn
 
 
@@ -197,9 +198,53 @@ def compile_github_model_pointer_to_gtn(
         receipt_path=None,
         **compiler_options,
     )
+    container_bytes = Path(output_path).read_bytes()
+    verification = verify_compiled_gtn_container(container_bytes)
+    if not verification.get("ok"):
+        raise GitHubModelPointerError(
+            "compiled GTN container failed Master Seal verification: "
+            + str(verification.get("reason", "unknown"))
+        )
+    if verification.get("locus_count") != receipt.get("selected_tensor_count"):
+        raise GitHubModelPointerError("verified GTN locus count differs from selected tensor count")
+    if verification.get("container_sha256") != receipt.get("output_gtn_sha256"):
+        raise GitHubModelPointerError("verified GTN container digest differs from compiler receipt")
+    compiler_receipt = receipt.get("compiler_receipt")
+    if not isinstance(compiler_receipt, dict):
+        raise GitHubModelPointerError("compiler receipt is missing from remote compilation receipt")
+    if verification.get("master_istar8_u32") != compiler_receipt.get("master_istar8_u32"):
+        raise GitHubModelPointerError(
+            "verified IStar8 master seal differs from compiler receipt "
+            f"(verified={verification.get('master_istar8_u32')!r}, "
+            f"receipt={compiler_receipt.get('master_istar8_u32')!r})"
+        )
+    if verification.get("master_val5") != compiler_receipt.get("master_val5"):
+        raise GitHubModelPointerError("verified Val5 master seal differs from compiler receipt")
+    receipt["container_verification"] = {
+        "status": verification["status"],
+        "verified": True,
+        "total_bytes": verification["total_bytes"],
+        "aligned_64b": verification["aligned_64b"],
+        "locus_count": verification["locus_count"],
+        "val5_guard": verification["val5_guard"],
+        "container_sha256": verification["container_sha256"],
+        "pre_seal_sha256": verification["pre_seal_sha256"],
+        "master_istar8_verified": verification["master_istar8_verified"],
+        "master_val5_verified": verification["master_val5_verified"],
+        "locus_seals_verified": verification["locus_seals_verified"],
+        "master_istar8_u32": verification["master_istar8_u32"],
+        "master_val5": verification["master_val5"],
+    }
+    del verification
+    del container_bytes
+
+    resolved_locator = getattr(resolution, "final_locator", None)
+    if not isinstance(resolved_locator, str) or not resolved_locator:
+        final_parts = urlsplit(final_url)
+        resolved_locator = f"{final_parts.scheme}://{final_parts.netloc}{final_parts.path}"
     receipt["github_model_pointer"] = {
         **pointer,
-        "resolved_url": final_url,
+        "resolved_locator": resolved_locator,
         "declared_model_sha256_status": (
             "not_verified_partial_ingestion"
             if pointer["source"]["sha256"] else "not_provided"
