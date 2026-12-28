@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gtn.model-information/1",
+  "title": "GTN Model Information Envelope",
+  "description": "A source-pinned, typed observation of model information. Bytes may remain remote; the envelope identifies exactly what was observed, how it was interpreted, the evidence supporting that interpretation, and the measured acquisition cost.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "gtn.model-information/1"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40,64}$"
+        }
+      },
+      "required": [
+        "provider",
+        "source_id",
+        "uri",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "model_card",
+            "config",
+            "tokenizer",
+            "tensor_index",
+            "tensor_header",
+            "tensor_range",
+            "graph",
+            "recipe",
+            "evaluation",
+            "unknown"
+          ]
+        },
+        "logical_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "encoding": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "logical_name",
+        "encoding"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "complete_object",
+        "verified_range",
+        "metadata_only",
+        "partial_capture",
+        "synthetic_fixture"
+      ]
+    },
+    "locator": {
+      "type": "object"
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "byte_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "byte_length",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "interpretation": {
+      "type": "object"
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "http_status": {
+          "type": "integer"
+        },
+        "range": {
+          "type": "string"
+        },
+        "revision_verified": {
+          "type": "boolean"
+        },
+        "ranges": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "revision_id": {
+          "type": "string"
+        },
+        "range_digests": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "etag": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "source",
+    "artifact",
+    "scope",
+    "locator",
+    "content",
+    "interpretation",
+    "evidence",
+    "cost"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "const": "verified_range"
+          }
+        },
+        "required": [
+          "scope"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "required": [
+              "http_status",
+              "range",
+              "revision_verified"
+            ],
+            "properties": {
+              "http_status": {
+                "const": 206
+              },
+              "revision_verified": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
