@@ -16,6 +16,7 @@ from urllib.parse import quote, urlsplit
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from .gtn_container import verify_and_unpack_gtn
 from .remote_safetensors import compile_remote_safetensors_to_gtn
 
 
@@ -197,6 +198,30 @@ def compile_github_model_pointer_to_gtn(
         receipt_path=None,
         **compiler_options,
     )
+    container_bytes = Path(output_path).read_bytes()
+    verification = verify_and_unpack_gtn(container_bytes)
+    if not verification.get("ok"):
+        raise GitHubModelPointerError(
+            "compiled GTN container failed Master Seal verification: "
+            + str(verification.get("reason", "unknown"))
+        )
+    if verification.get("locus_count") != receipt.get("selected_tensor_count"):
+        raise GitHubModelPointerError("verified GTN locus count differs from selected tensor count")
+    if verification.get("container_sha256") != receipt.get("output_gtn_sha256"):
+        raise GitHubModelPointerError("verified GTN container digest differs from compiler receipt")
+    receipt["container_verification"] = {
+        "status": verification["status"],
+        "verified": True,
+        "total_bytes": verification["total_bytes"],
+        "aligned_64b": verification["aligned_64b"],
+        "locus_count": verification["locus_count"],
+        "val5_guard": verification["val5_guard"],
+        "container_sha256": verification["container_sha256"],
+        "pre_seal_sha256": verification["pre_seal_sha256"],
+    }
+    del verification
+    del container_bytes
+
     resolved_locator = getattr(resolution, "final_locator", None)
     if not isinstance(resolved_locator, str) or not resolved_locator:
         final_parts = urlsplit(final_url)
