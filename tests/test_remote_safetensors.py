@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import struct
@@ -160,6 +161,25 @@ class RemoteSafetensorsCompilerTests(unittest.TestCase):
             self.assertEqual(
                 receipt["remote_payload_bytes"], 8 + len(header_bytes) + text_tensor_bytes
             )
+            envelopes = receipt["information_envelopes"]
+            self.assertEqual(len(envelopes), 1)
+            envelope = envelopes[0]
+            tensor_meta = json.loads(header_bytes)["language_model.proj.weight"]
+            data_base = 8 + len(header_bytes)
+            tensor_start, tensor_end = tensor_meta["data_offsets"]
+            expected_tensor_digest = hashlib.sha256(
+                payload[data_base + tensor_start:data_base + tensor_end]
+            ).hexdigest()
+            self.assertEqual(envelope["schema_version"], "gtn.model-information/1")
+            self.assertEqual(envelope["artifact"]["kind"], "tensor_range")
+            self.assertEqual(envelope["artifact"]["logical_name"], "language_model.proj.weight")
+            self.assertEqual(envelope["scope"], "verified_range")
+            self.assertEqual(envelope["content"]["byte_length"], tensor_end - tensor_start)
+            self.assertEqual(envelope["content"]["sha256"], expected_tensor_digest)
+            self.assertEqual(envelope["evidence"]["http_status"], 206)
+            self.assertTrue(envelope["evidence"]["revision_verified"])
+            self.assertEqual(envelope["source"]["uri"],
+                             "https://cdn.models.example/object/model.safetensors")
             self.assertNotIn("token=secret", json.dumps(receipt))
             manifest, _ = read_gtn_arena(Path(directory) / "host-resolved.gtn")
             self.assertEqual(manifest["tensor_count"], 1)
