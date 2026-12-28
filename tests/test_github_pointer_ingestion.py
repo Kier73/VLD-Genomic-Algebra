@@ -143,8 +143,9 @@ class GitHubModelPointerTests(unittest.TestCase):
             )
             self.assertEqual(compiler.call_args.kwargs["source_resolution"], resolution)
             self.assertEqual(receipt["github_model_pointer"]["commit_sha"], COMMIT)
-            self.assertEqual(receipt["github_model_pointer"]["resolved_url"],
+            self.assertEqual(receipt["github_model_pointer"]["resolved_locator"],
                              "https://cdn.example/model.safetensors")
+            self.assertNotIn("?", receipt["github_model_pointer"]["resolved_locator"])
             stored = json.loads(receipt_path.read_text(encoding="utf-8"))
             self.assertEqual(stored["github_model_pointer"]["source"]["revision"], HOST_REVISION)
 
