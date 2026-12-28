@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+from urllib.parse import urlsplit
 
 from filevisor.contracts import ResourceBudget
 from filevisor.http_range import RemoteHTTPSource, resolve_public_https_redirects
@@ -74,7 +75,7 @@ def main() -> int:
         "model_revision": pointer["source"]["revision"],
         "declared_model_sha256": pointer["source"]["sha256"],
         "declared_model_sha256_status": "not_verified_one_byte_probe",
-        "host": __import__("urllib.parse", fromlist=["urlsplit"]).urlsplit(final_url).hostname,
+        "host": urlsplit(final_url).hostname,
         "source_size_bytes": descriptor.size,
         "source_revision_id": descriptor.revision_id,
         "source_revision_strength": descriptor.revision_strength,
