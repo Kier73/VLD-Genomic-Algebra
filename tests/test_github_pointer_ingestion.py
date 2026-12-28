@@ -118,15 +118,36 @@ class GitHubModelPointerTests(unittest.TestCase):
 
         with TemporaryDirectory() as directory:
             receipt_path = Path(directory) / "model.receipt.json"
+            output_path = Path(directory) / "model.gtn"
+            output_path.write_bytes(b"fixture-gtn")
+            import hashlib
+            output_digest = hashlib.sha256(b"fixture-gtn").hexdigest()
+            verification = {
+                "ok": True,
+                "status": "MASTER_SEAL_VERIFIED",
+                "total_bytes": len(b"fixture-gtn"),
+                "aligned_64b": True,
+                "locus_count": 1,
+                "val5_guard": 123,
+                "container_sha256": output_digest,
+                "pre_seal_sha256": "ab" * 32,
+            }
             with patch(
                 "vld_genomic_algebra.github_pointer.compile_remote_safetensors_to_gtn",
-                return_value={"schema": "vld.genomic_algebra.remote_safetensors_receipt/1.0"},
-            ) as compiler:
+                return_value={
+                    "schema": "vld.genomic_algebra.remote_safetensors_receipt/1.0",
+                    "selected_tensor_count": 1,
+                    "output_gtn_sha256": output_digest,
+                },
+            ) as compiler, patch(
+                "vld_genomic_algebra.github_pointer.verify_and_unpack_gtn",
+                return_value=verification,
+            ):
                 receipt = compile_github_model_pointer_to_gtn(
                     "example/model-index",
                     "models/model_source.json",
                     COMMIT,
-                    Path(directory) / "model.gtn",
+                    output_path,
                     allowed_hosts={"huggingface.co", "cdn.example"},
                     resolve_url=resolve,
                     source_factory=source_factory,
@@ -143,8 +164,12 @@ class GitHubModelPointerTests(unittest.TestCase):
             )
             self.assertEqual(compiler.call_args.kwargs["source_resolution"], resolution)
             self.assertEqual(receipt["github_model_pointer"]["commit_sha"], COMMIT)
-            self.assertEqual(receipt["github_model_pointer"]["resolved_url"],
+            self.assertEqual(receipt["github_model_pointer"]["resolved_locator"],
                              "https://cdn.example/model.safetensors")
+            self.assertNotIn("?", receipt["github_model_pointer"]["resolved_locator"])
+            self.assertTrue(receipt["container_verification"]["verified"])
+            self.assertEqual(receipt["container_verification"]["status"], "MASTER_SEAL_VERIFIED")
+            self.assertEqual(receipt["container_verification"]["locus_count"], 1)
             stored = json.loads(receipt_path.read_text(encoding="utf-8"))
             self.assertEqual(stored["github_model_pointer"]["source"]["revision"], HOST_REVISION)
 
@@ -253,6 +278,16 @@ class GitHubModelPointerTests(unittest.TestCase):
                              hashlib.sha256(tensor).hexdigest())
             self.assertEqual(receipt["remote_payload_bytes"], 8 + len(header_raw) + len(tensor))
             self.assertEqual(receipt["output_gtn_sha256"], hashlib.sha256(output.read_bytes()).hexdigest())
+            self.assertTrue(receipt["container_verification"]["verified"])
+            self.assertEqual(receipt["container_verification"]["status"], "MASTER_SEAL_VERIFIED")
+            self.assertEqual(
+                receipt["container_verification"]["locus_count"],
+                receipt["selected_tensor_count"],
+            )
+            self.assertEqual(
+                receipt["container_verification"]["container_sha256"],
+                receipt["output_gtn_sha256"],
+            )
 
     def test_pointer_host_must_be_explicitly_allowlisted(self):
         with self.assertRaisesRegex(GitHubModelPointerError, "not in the explicit allowlist"):
