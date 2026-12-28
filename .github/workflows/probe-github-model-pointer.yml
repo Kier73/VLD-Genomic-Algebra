@@ -42,6 +42,7 @@ jobs:
           python -m pip install -e ".[dev]"
       - name: Fetch GitHub pointer and verify one byte from the external model host
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           PYTHONPATH: ${{ github.workspace }}/external/FileVisor/src
         run: |
           python scripts/probe_github_model_pointer.py \
