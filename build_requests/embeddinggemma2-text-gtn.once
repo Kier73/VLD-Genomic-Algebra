@@ -1,6 +1,0 @@
-schema: vld.one-shot-gtn-build-request/1.0
-pointer: model_sources/embeddinggemma2.model_source.json
-scope: text
-purpose: verify the complete commit-pinned GitHub-to-Hugging-Face-to-FileVisor-to-GTN path
-max_total_bytes: 2147483648
-request: execute once; preserve GTN artifact and source-bound receipt
