@@ -225,3 +225,46 @@ Merged from the Drive `VLD Genomic-Algebra` folder (`vld_genomic_algebra_v1.1_up
 **Seal tag.** The `(I*)^8` integrity seal here is `SEAL_LANE_SCHEMA = "sl2_z32_lane8"` (8 lanes of 2x2 `uint32` matrices over `SL_2(Z/2^32Z)`, 128 B, no sticky trap). It is distinct from I_star's `istar8_2i_u64` (8 B packed 7-bit `2I` lanes). Cross-repo capsules must carry the tag.
 
 Verification: `pytest` 7/7; `python tests/run_v11_e2e_integration.py` (needs gcc/objdump; run under Linux/WSL) 56/56; Python and Node receipt auditors PASS.
+
+### Resolve a model-host URL before remote GTN compilation
+
+For Hugging Face-style model URLs, resolve the bounded redirect chain first,
+then use FileVisor's pinned range source. The resolver performs HEAD requests
+only; the selected tensor payload is fetched later by the GenomicTensor compiler.
+
+```python
+from pathlib import Path
+from filevisor import RemoteHTTPSource, ResourceBudget, resolve_public_https_redirects
+from vld_genomic_algebra import compile_remote_safetensors_to_gtn
+
+allowed_hosts = {"huggingface.co", "approved-model-object-host.example"}
+resolved = resolve_public_https_redirects(
+    IMMUTABLE_MODEL_REPOSITORY_URL,
+    allowed_hosts=allowed_hosts,
+)
+source = RemoteHTTPSource(
+    resolved.final_url,
+    allowed_hosts=allowed_hosts,
+    budget=ResourceBudget(
+        max_bytes=1 << 20,
+        max_total_bytes=2 << 30,
+        max_requests=10000,
+        max_memory_bytes=1 << 20,
+        timeout_seconds=30,
+    ),
+)
+receipt = compile_remote_safetensors_to_gtn(
+    source,
+    Path("artifacts/remote_tensor.gtn"),
+    scope="text",
+    selected_tensor_names=["TENSOR_NAME_FROM_PINNED_HEADER"],
+    source_resolution=resolved,
+    profile="q8_high",
+    receipt_path=Path("receipts/remote_tensor.receipt.json"),
+)
+```
+
+The same exact hostname allowlist must be supplied to both components. The
+receipt binds the requested locator, final safe locator, redirect chain,
+revision-pinned range observations, and compiled output digest. Signed query
+strings are not written into the receipt.
