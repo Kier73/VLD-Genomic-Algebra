@@ -209,13 +209,16 @@ def compile_github_model_pointer_to_gtn(
         raise GitHubModelPointerError("verified GTN locus count differs from selected tensor count")
     if verification.get("container_sha256") != receipt.get("output_gtn_sha256"):
         raise GitHubModelPointerError("verified GTN container digest differs from compiler receipt")
-    if verification.get("master_istar8_u32") != receipt.get("master_istar8_u32"):
+    compiler_receipt = receipt.get("compiler_receipt")
+    if not isinstance(compiler_receipt, dict):
+        raise GitHubModelPointerError("compiler receipt is missing from remote compilation receipt")
+    if verification.get("master_istar8_u32") != compiler_receipt.get("master_istar8_u32"):
         raise GitHubModelPointerError(
             "verified IStar8 master seal differs from compiler receipt "
             f"(verified={verification.get('master_istar8_u32')!r}, "
-            f"receipt={receipt.get('master_istar8_u32')!r})"
+            f"receipt={compiler_receipt.get('master_istar8_u32')!r})"
         )
-    if verification.get("master_val5") != receipt.get("master_val5"):
+    if verification.get("master_val5") != compiler_receipt.get("master_val5"):
         raise GitHubModelPointerError("verified Val5 master seal differs from compiler receipt")
     receipt["container_verification"] = {
         "status": verification["status"],
