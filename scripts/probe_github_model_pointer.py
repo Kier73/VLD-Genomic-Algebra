@@ -5,11 +5,32 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-from urllib.parse import urlsplit
+from urllib.error import HTTPError
+from urllib.parse import urljoin, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from filevisor.contracts import ResourceBudget
 from filevisor.http_range import RemoteHTTPSource, resolve_public_https_redirects
 from vld_genomic_algebra.github_pointer import discover_github_model_pointer
+
+
+class _NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def first_redirect_host(url: str) -> str | None:
+    opener = build_opener(_NoRedirect)
+    request = Request(url, headers={"User-Agent": "VLD-Genomic-Algebra/1.0"}, method="HEAD")
+    try:
+        with opener.open(request, timeout=20):
+            return None
+    except HTTPError as exc:
+        if 300 <= exc.code < 400:
+            location = exc.headers.get("Location")
+            if location:
+                return urlsplit(urljoin(url, location)).hostname
+        raise
 
 
 DEFAULT_ALLOWED_HOSTS = {
@@ -34,6 +55,8 @@ def main() -> int:
     )
     allowed_hosts = set(DEFAULT_ALLOWED_HOSTS)
     source_url = pointer["source"]["url"]
+    first_host = first_redirect_host(source_url)
+    print(json.dumps({"first_redirect_host": first_host}, sort_keys=True))
     resolution = resolve_public_https_redirects(
         source_url, allowed_hosts=allowed_hosts
     )
