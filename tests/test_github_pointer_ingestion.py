@@ -138,6 +138,112 @@ class GitHubModelPointerTests(unittest.TestCase):
             stored = json.loads(receipt_path.read_text(encoding="utf-8"))
             self.assertEqual(stored["github_model_pointer"]["source"]["revision"], HOST_REVISION)
 
+    def test_full_mocked_github_pointer_host_fetch_compiles_a_real_gtn(self):
+        import hashlib
+        import struct
+
+        values = [((index % 13) - 6) / 16 for index in range(64)]
+        tensor = struct.pack("<64f", *values)
+        tensor_name = "language_model.embed_tokens.weight"
+        header = {
+            tensor_name: {
+                "dtype": "F32",
+                "shape": [2, 32],
+                "data_offsets": [0, len(tensor)],
+            }
+        }
+        header_raw = json.dumps(header, sort_keys=True, separators=(",", ":")).encode()
+        payload = struct.pack("<Q", len(header_raw)) + header_raw + tensor
+        total = len(payload)
+        final_url = "https://cdn.example/model.safetensors"
+        requested_url = pointer_payload()["source"]["url"]
+
+        class Descriptor:
+            source_id = "github-pointer-fixture"
+            locator = final_url
+            size = total
+            revision_id = HOST_REVISION
+            revision_strength = "strong"
+            etag = '"fixture-v1"'
+
+            def to_dict(self):
+                return {
+                    "source_id": self.source_id,
+                    "locator": self.locator,
+                    "size": self.size,
+                    "revision_id": self.revision_id,
+                    "revision_strength": self.revision_strength,
+                    "etag": self.etag,
+                }
+
+        class Source:
+            def __init__(self):
+                self.descriptor = Descriptor()
+                self.request_count = 0
+                self.range_read_count = 0
+                self.bytes_transferred = 0
+
+            def describe(self):
+                return self.descriptor
+
+            def read_range(self, start, length):
+                self.request_count += 1
+                self.range_read_count += 1
+                data = payload[start:start + length]
+                self.bytes_transferred += len(data)
+                return SimpleNamespace(
+                    data=data,
+                    response_status=206,
+                    source_id=self.descriptor.source_id,
+                    revision_id=self.descriptor.revision_id,
+                    start=start,
+                    end=start + len(data) - 1,
+                    total_length=total,
+                    content_digest=hashlib.sha256(data).hexdigest(),
+                )
+
+        source = Source()
+        resolution = SimpleNamespace(
+            requested_locator=requested_url,
+            final_locator=final_url,
+            final_url=final_url,
+            redirect_chain=[(302, "huggingface.co", "cdn.example")],
+            status=200,
+            content_length=total,
+            etag='"fixture-v1"',
+        )
+
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "from-github-pointer.gtn"
+            receipt = compile_github_model_pointer_to_gtn(
+                "example/model-index",
+                "models/model_source.json",
+                COMMIT,
+                output,
+                allowed_hosts={"huggingface.co", "cdn.example"},
+                resolve_url=lambda url, **_: resolution,
+                source_factory=lambda *_args, **_kwargs: source,
+                fetch_file=lambda _: github_contents(
+                    pointer_payload(source={
+                        "provider": "huggingface",
+                        "url": requested_url,
+                        "revision": HOST_REVISION,
+                        "size": total,
+                    })
+                ),
+                range_chunk_bytes=64,
+            )
+            self.assertTrue(output.is_file())
+            self.assertGreater(output.stat().st_size, 0)
+            self.assertEqual(receipt["github_model_pointer"]["commit_sha"], COMMIT)
+            self.assertEqual(receipt["source"]["revision_id"], HOST_REVISION)
+            self.assertEqual(receipt["selected_tensor_names"], [tensor_name])
+            self.assertEqual(receipt["information_envelopes"][0]["scope"], "verified_range")
+            self.assertEqual(receipt["information_envelopes"][0]["content"]["sha256"],
+                             hashlib.sha256(tensor).hexdigest())
+            self.assertEqual(receipt["remote_payload_bytes"], 8 + len(header_raw) + len(tensor))
+            self.assertEqual(receipt["output_gtn_sha256"], hashlib.sha256(output.read_bytes()).hexdigest())
+
     def test_pointer_host_must_be_explicitly_allowlisted(self):
         with self.assertRaisesRegex(GitHubModelPointerError, "not in the explicit allowlist"):
             compile_github_model_pointer_to_gtn(
