@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Audit repository manifest digest
+        run: python tools/update_manifest.py --check
       - name: Install package & dev dependencies
         run: |
           python -m pip install --upgrade pip
