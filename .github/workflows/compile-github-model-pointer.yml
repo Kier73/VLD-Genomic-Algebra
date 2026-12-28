@@ -1,10 +1,6 @@
 name: Compile GitHub-pinned model pointer to GTN
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "build_requests/embeddinggemma2-text-gtn.once"
   workflow_dispatch:
     inputs:
       pointer_path:
