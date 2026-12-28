@@ -503,14 +503,14 @@
       "sha256": "caac3bfe5f09a5a1f5ab7e41e775c74cc666a46a428ccc266e90630a9205b81e"
     },
     {
-      "bytes": 3116,
+      "bytes": 3140,
       "path": "scripts/compile_github_model_pointer.py",
-      "sha256": "7d39ad376b012cb896f202f0e0c481b04573925e8700345232824709923e699f"
+      "sha256": "e453c20498e949fde360a6336209b9f7d2131a330dbc9cc1e2ea11107a28b8ee"
     },
     {
-      "bytes": 4309,
+      "bytes": 4333,
       "path": "scripts/probe_github_model_pointer.py",
-      "sha256": "bc6c1f2984e7727b6ba4c548dd4749c7126d5bcc73c5791f10d96428c862965f"
+      "sha256": "d4cdfd6cd3c922be0691583542de17d3e9d606ff1892cd0983912f29cbedfc7a"
     },
     {
       "bytes": 1980,
@@ -653,8 +653,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "eedb3d9c3ab705d1e4634ebf995a83bc7d62698d1482c77ae34516f448926fdd",
+  "manifest_sha256": "18c9acd911fdd4eed005de267c1765072da467c32bbef3fc2969492fc193271b",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 16712845
+  "total_bytes": 16712893
 }
