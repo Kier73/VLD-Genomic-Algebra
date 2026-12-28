@@ -1,6 +1,9 @@
 name: Compile GitHub-pinned model pointer to GTN
 
 on:
+  push:
+    branches:
+      - experiment/embeddinggemma2-gtn-compile-20261228
   workflow_dispatch:
     inputs:
       pointer_path:
