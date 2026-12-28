@@ -120,6 +120,12 @@ def discover_github_model_pointer(
     expected_size = source.get("size")
     if expected_size is not None and (type(expected_size) is not int or expected_size < 9):
         raise GitHubModelPointerError("source.size must be a valid positive object size")
+    declared_sha256 = source.get("sha256")
+    if declared_sha256 is not None and (
+        not isinstance(declared_sha256, str)
+        or not re.fullmatch(r"[0-9a-f]{64}", declared_sha256)
+    ):
+        raise GitHubModelPointerError("source.sha256 must be a lowercase SHA-256 digest")
     file_sha = response.get("sha")
     if not isinstance(file_sha, str) or not re.fullmatch(r"[0-9a-f]{40}", file_sha):
         raise GitHubModelPointerError("GitHub pointer blob SHA is missing or malformed")
@@ -141,6 +147,7 @@ def discover_github_model_pointer(
             "url": source_url,
             "revision": revision,
             "size": expected_size,
+            "sha256": declared_sha256,
         },
     }
 
@@ -191,6 +198,10 @@ def compile_github_model_pointer_to_gtn(
     receipt["github_model_pointer"] = {
         **pointer,
         "resolved_url": final_url,
+        "declared_model_sha256_status": (
+            "not_verified_partial_ingestion"
+            if pointer["source"]["sha256"] else "not_provided"
+        ),
         "pointer_commit_verified_by": "GitHub contents API ref parameter",
     }
     if receipt_path is not None:
