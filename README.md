@@ -120,6 +120,53 @@ vld-ga compile /path/to/embeddinggemma-2/model.safetensors artifacts/eg2_text_q8
   --scope text --profile q8_high --receipt receipts/eg2_text_q8_high_conversion_receipt.json
 ```
 
+
+
+### Compile from a revision-pinned remote Safetensors source
+
+The Python API can use a FileVisor-compatible range source to compile only the
+selected tensor scope. It reads the Safetensors header first, then fetches the
+selected tensor byte intervals in bounded chunks. Unselected tensor payloads
+are neither fetched nor staged. The local compiler remains the single source
+of truth for codec selection, numerical conversion, and GenomicTensor sealing.
+
+```python
+from pathlib import Path
+
+from filevisor.contracts import ResourceBudget
+from filevisor.http_range import RemoteHTTPSource
+from vld_genomic_algebra import compile_remote_safetensors_to_gtn
+
+source = RemoteHTTPSource(
+    DIRECT_IMMUTABLE_OBJECT_URL,
+    allowed_hosts={"approved-model-object-host.example"},
+    budget=ResourceBudget(
+        max_bytes=1 << 20,
+        max_total_bytes=2 << 30,
+        max_requests=10000,
+        max_memory_bytes=1 << 20,
+        timeout_seconds=30,
+    ),
+)
+receipt = compile_remote_safetensors_to_gtn(
+    source,
+    Path("artifacts/remote_text.gtn"),
+    scope="text",
+    profile="q8_high",
+    range_chunk_bytes=1 << 20,
+    receipt_path=Path("receipts/remote_text.receipt.json"),
+)
+```
+
+The source must be an explicitly admitted HTTPS object URL with a strong or
+weak revision validator. FileVisor refuses implicit redirects; resolve and
+admit the final object host explicitly before constructing the source. The
+current adapter handles one Safetensors shard per invocation. A Hugging Face
+repository index resolver and multi-shard orchestration remain follow-on work.
+The sparse staging file has the logical size of the source object, but only the
+header and selected tensor ranges are written. The receipt records each 206
+range, source revision, byte count, digest, compiler result, and output digest.
+
 ### Verify, Tamper-Test & Run Zero-Float 24L Inference
 ```bash
 vld-ga verify artifacts/eg2_text_q8_high.gtn
