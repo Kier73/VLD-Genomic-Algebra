@@ -13,8 +13,10 @@ Implements:
 
 from __future__ import annotations
 
+import hashlib
+import json
 import struct
-from typing import Dict, List
+from typing import Any, Dict, List
 
 import numpy as np
 
@@ -287,3 +289,136 @@ class Val5State:
 def bytes_to_acgt(data: bytes) -> bytes:
     """Bijective Base-4 nucleotide encoding (4 nt/byte, MSB-first: 00=A,01=C,10=G,11=T)."""
     return b"".join(BYTE_TO_ACGT[b] for b in data)
+
+def verify_compiled_gtn_container(container: bytes | bytearray | memoryview) -> Dict[str, Any]:
+    """Verify the compiler's manifest/arena GTN format and its SL2-Z32 Master Seal.
+
+    The compiler format is distinct from the legacy ARX container in
+    :mod:`gtn_container`: its footer is folded IStar8 (16 bytes), Val5
+    accumulator and valuation (16 bytes), and SHA-256 (32 bytes). The
+    IStar8/Val5 master states cover concatenated locus payloads; SHA-256
+    covers the complete pre-footer container (header, manifest, arena, pads).
+    """
+    def fail(reason: str) -> Dict[str, Any]:
+        return {"ok": False, "status": "SEAL_TAMPER_DETECTED", "reason": reason}
+
+    raw = bytes(container)
+    if len(raw) < 128 or len(raw) % ALIGN_BYTES:
+        return fail("alignment_or_size")
+    if raw[:8] != GTN_MAGIC:
+        return fail("magic_mismatch")
+
+    try:
+        header_len = struct.unpack_from("<Q", raw, 8)[0]
+    except struct.error:
+        return fail("header_length_missing")
+    data_offset = 16 + header_len
+    if header_len < 1 or data_offset % ALIGN_BYTES or data_offset > len(raw) - 64:
+        return fail("header_alignment_or_bounds")
+
+    pre_seal = raw[:-64]
+    footer = raw[-64:]
+    stored_pre_seal_sha = footer[32:64]
+    calculated_pre_seal_sha = hashlib.sha256(pre_seal).digest()
+    if calculated_pre_seal_sha != stored_pre_seal_sha:
+        return fail("sha256_mismatch")
+
+    manifest_raw = raw[16:data_offset]
+
+    def reject_float(token: str) -> None:
+        raise ValueError("floating-point JSON token is forbidden: " + token)
+
+    try:
+        manifest = json.loads(
+            manifest_raw.decode("utf-8"),
+            parse_float=reject_float,
+            parse_constant=reject_float,
+        )
+    except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
+        return fail("manifest_json_invalid")
+
+    if not isinstance(manifest, dict):
+        return fail("manifest_not_object")
+    if manifest.get("format") != "GenomicTensor" or manifest.get("schema_version") != "1.0":
+        return fail("manifest_schema_mismatch")
+    if manifest.get("contains_float") is not False:
+        return fail("manifest_contains_float")
+    chromosomes = manifest.get("chromosomes")
+    arena_bytes = manifest.get("arena_bytes")
+    tensor_count = manifest.get("tensor_count")
+    if not isinstance(chromosomes, list):
+        return fail("chromosome_table_missing")
+    if type(arena_bytes) is not int or arena_bytes < 0 or arena_bytes % ALIGN_BYTES:
+        return fail("arena_size_invalid")
+    if type(tensor_count) is not int or tensor_count != len(chromosomes):
+        return fail("locus_count_mismatch")
+    if data_offset + arena_bytes + 64 != len(raw):
+        return fail("container_length_mismatch")
+
+    arena = raw[data_offset:data_offset + arena_bytes]
+    master_istar8 = IStar8State()
+    master_val5 = Val5State()
+    expected_offset = 0
+
+    for index, chromosome in enumerate(chromosomes):
+        if not isinstance(chromosome, dict):
+            return fail("locus_entry_invalid")
+        offset = chromosome.get("arena_offset")
+        payload_bytes = chromosome.get("payload_bytes")
+        codec_id = chromosome.get("codec_id")
+        if type(offset) is not int or type(payload_bytes) is not int:
+            return fail("locus_coordinates_invalid")
+        if offset != expected_offset or offset % ALIGN_BYTES or payload_bytes < 0:
+            return fail("locus_alignment_or_order")
+        if codec_id not in CODEC_NAMES or chromosome.get("codec") != CODEC_NAMES[codec_id]:
+            return fail("locus_codec_mismatch")
+        payload_end = offset + payload_bytes
+        aligned_end = offset + ((payload_bytes + ALIGN_BYTES - 1) // ALIGN_BYTES) * ALIGN_BYTES
+        if payload_end > arena_bytes or aligned_end > arena_bytes:
+            return fail("locus_bounds")
+        payload = arena[offset:payload_end]
+        padding = arena[payload_end:aligned_end]
+        if any(padding):
+            return fail("locus_padding_nonzero")
+
+        locus_istar8 = IStar8State()
+        locus_val5 = Val5State()
+        locus_istar8.update(payload)
+        locus_val5.update(payload)
+        if not locus_istar8.verify_unimodular():
+            return fail("locus_istar8_unimodular")
+        if chromosome.get("istar8_seal") != locus_istar8.digest_u32():
+            return fail("locus_istar8_mismatch")
+        if chromosome.get("val5_checksum") != locus_val5.digest_dict():
+            return fail("locus_val5_mismatch")
+
+        master_istar8.update(payload)
+        master_val5.update(payload)
+        expected_offset = aligned_end
+
+    if expected_offset != arena_bytes:
+        return fail("arena_coverage_mismatch")
+    if not master_istar8.verify_unimodular():
+        return fail("master_istar8_unimodular")
+    if master_istar8.digest_folded_u16_bytes() != footer[:16]:
+        return fail("master_istar8_mismatch")
+    stored_val5_acc, stored_val5_guard = struct.unpack_from("<QQ", footer, 16)
+    if stored_val5_acc != master_val5.acc or stored_val5_guard != master_val5.v5_guard():
+        return fail("master_val5_mismatch")
+
+    return {
+        "ok": True,
+        "status": "MASTER_SEAL_VERIFIED",
+        "reason": None,
+        "total_bytes": len(raw),
+        "aligned_64b": True,
+        "locus_count": tensor_count,
+        "arena_bytes": arena_bytes,
+        "val5_guard": int(stored_val5_guard),
+        "container_sha256": hashlib.sha256(raw).hexdigest(),
+        "pre_seal_sha256": stored_pre_seal_sha.hex(),
+        "master_istar8_verified": True,
+        "master_val5_verified": True,
+        "locus_seals_verified": True,
+    }
+
