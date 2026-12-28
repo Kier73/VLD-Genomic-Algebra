@@ -533,9 +533,9 @@
       "sha256": "eea23d50e8eab8279e4d8002cf5e3d19497d35f4ee6d696f2142ac804e7670c0"
     },
     {
-      "bytes": 9457,
+      "bytes": 10963,
       "path": "src/vld_genomic_algebra/github_pointer.py",
-      "sha256": "a2dde5bb02cc6439f411a9f8d98abe40ee236f4aa421f25fe55cf7bfeead288f"
+      "sha256": "26a549e030a23bc2de2af8c3d8d76acd488bde89d4cbb4c919925abf2b527a9e"
     },
     {
       "bytes": 7990,
@@ -618,9 +618,9 @@
       "sha256": "d920987e11327201c3785cc054f231940cb914bca1e5a577c28b2dfa6f0530d2"
     },
     {
-      "bytes": 11006,
+      "bytes": 12694,
       "path": "tests/test_github_pointer_ingestion.py",
-      "sha256": "9c895b3ede0f8ec175ef9d4d510a09a782152b6b260f74cfd9532580e99033de"
+      "sha256": "7fb6a6808d14f6913dba42c2c93c5061b2ef0ba85a9267045fd8682a27b25384"
     },
     {
       "bytes": 7168,
@@ -658,8 +658,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "ccb1cad6803ac545022cf05f9851db643ad86368b23d774c04c954b6dbf0827d",
+  "manifest_sha256": "8ea5e07fd39d23312040e07b4cd428f9ec1e972c92960f6b0f9a1329981df304",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 16716390
+  "total_bytes": 16719584
 }
