@@ -292,6 +292,14 @@ class GitHubModelPointerTests(unittest.TestCase):
             self.assertTrue(receipt["container_verification"]["master_istar8_verified"])
             self.assertTrue(receipt["container_verification"]["master_val5_verified"])
             self.assertTrue(receipt["container_verification"]["locus_seals_verified"])
+            self.assertEqual(
+                receipt["container_verification"]["master_istar8_u32"],
+                receipt["master_istar8_u32"],
+            )
+            self.assertEqual(
+                receipt["container_verification"]["master_val5"],
+                receipt["master_val5"],
+            )
 
             tampered = bytearray(output.read_bytes())
             tampered[20] ^= 0x01
