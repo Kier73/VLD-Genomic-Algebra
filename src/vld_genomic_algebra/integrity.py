@@ -386,11 +386,19 @@ def verify_compiled_gtn_container(container: bytes | bytearray | memoryview) -> 
         locus_istar8.update(payload)
         locus_val5.update(payload)
         if not locus_istar8.verify_unimodular():
-            return fail("locus_istar8_unimodular")
-        if chromosome.get("istar8_seal") != locus_istar8.digest_u32():
-            return fail("locus_istar8_mismatch")
-        if chromosome.get("val5_checksum") != locus_val5.digest_dict():
-            return fail("locus_val5_mismatch")
+            return fail(f"locus_istar8_unimodular:{index}:{chromosome.get('name')}")
+        actual_val5 = locus_val5.digest_dict()
+        if chromosome.get("val5_checksum") != actual_val5:
+            return fail(
+                f"locus_val5_mismatch:{index}:{chromosome.get('name')}:"
+                f"actual={actual_val5!r}:expected={chromosome.get('val5_checksum')!r}"
+            )
+        actual_istar8 = locus_istar8.digest_u32()
+        if chromosome.get("istar8_seal") != actual_istar8:
+            return fail(
+                f"locus_istar8_mismatch:{index}:{chromosome.get('name')}:"
+                f"actual={actual_istar8!r}:expected={chromosome.get('istar8_seal')!r}"
+            )
 
         master_istar8.update(payload)
         master_val5.update(payload)
