@@ -123,15 +123,22 @@ class GitHubModelPointerTests(unittest.TestCase):
             output_path.write_bytes(b"fixture-gtn")
             import hashlib
             output_digest = hashlib.sha256(b"fixture-gtn").hexdigest()
+            master_istar8 = [1, 2, 3, 4, 5, 6, 7, 8]
+            master_val5 = {"sum_mod_5_12": 123, "v5_guard": 2}
             verification = {
                 "ok": True,
                 "status": "MASTER_SEAL_VERIFIED",
                 "total_bytes": len(b"fixture-gtn"),
                 "aligned_64b": True,
                 "locus_count": 1,
-                "val5_guard": 123,
+                "val5_guard": 2,
                 "container_sha256": output_digest,
                 "pre_seal_sha256": "ab" * 32,
+                "master_istar8_verified": True,
+                "master_val5_verified": True,
+                "locus_seals_verified": True,
+                "master_istar8_u32": master_istar8,
+                "master_val5": master_val5,
             }
             with patch(
                 "vld_genomic_algebra.github_pointer.compile_remote_safetensors_to_gtn",
@@ -139,9 +146,11 @@ class GitHubModelPointerTests(unittest.TestCase):
                     "schema": "vld.genomic_algebra.remote_safetensors_receipt/1.0",
                     "selected_tensor_count": 1,
                     "output_gtn_sha256": output_digest,
+                    "master_istar8_u32": master_istar8,
+                    "master_val5": master_val5,
                 },
             ) as compiler, patch(
-                "vld_genomic_algebra.github_pointer.verify_and_unpack_gtn",
+                "vld_genomic_algebra.github_pointer.verify_compiled_gtn_container",
                 return_value=verification,
             ):
                 receipt = compile_github_model_pointer_to_gtn(
