@@ -16,6 +16,44 @@
   },
   "required": ["repository", "path", "commit_sha", "allowed_hosts", "output_path"],
   "additionalProperties": false,
+  "$defs": {
+    "model_pointer": {
+      "type": "object",
+      "properties": {
+        "schema": {"const": "vld.github_model_pointer/1.0"},
+        "model": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "format": {"const": "safetensors"},
+            "scope": {"type": "string", "enum": ["text", "all"], "default": "text"},
+            "selected_tensor_names": {
+              "type": "array",
+              "items": {"type": "string", "minLength": 1},
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": ["name", "format"],
+          "additionalProperties": false
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "provider": {"type": "string", "minLength": 1},
+            "url": {"type": "string", "format": "uri"},
+            "revision": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+            "size": {"type": "integer", "minimum": 9},
+            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          },
+          "required": ["url", "revision"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["schema", "model", "source"],
+      "additionalProperties": false
+    }
+  },
   "x-composition": {
     "github_pointer_fetch": {
       "operationId": "discover_github_model_pointer",
@@ -63,6 +101,7 @@
   "x-epistemic-boundary": [
     "The GitHub commit pins the pointer file, not the external model publisher's identity.",
     "The host revision pins the model locator; range evidence independently verifies the bytes actually observed.",
+    "A declared whole-model SHA-256 is not verified during partial tensor ingestion.",
     "Unobserved tensor bytes are not claimed to be verified."
   ]
 }
