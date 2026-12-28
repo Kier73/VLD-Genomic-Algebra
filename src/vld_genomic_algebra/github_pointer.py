@@ -76,7 +76,8 @@ def discover_github_model_pointer(
     if response.get("encoding") != "base64" or not isinstance(response.get("content"), str):
         raise GitHubModelPointerError("GitHub pointer file must be returned as base64 content")
     try:
-        raw = base64.b64decode(response["content"], validate=True)
+        encoded = "".join(response["content"].split())
+        raw = base64.b64decode(encoded, validate=True)
         pointer = json.loads(raw.decode("utf-8"))
     except (ValueError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise GitHubModelPointerError("GitHub pointer file is not valid base64 UTF-8 JSON") from exc
