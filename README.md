@@ -288,3 +288,11 @@ python tools/update_manifest.py --write --add path/to/new_file
 
 The CI workflow runs `python tools/update_manifest.py --check` before the test
 suite so stale or incorrectly regenerated manifests are caught early.
+
+
+Each selected tensor also emits a `gtn.model-information/1` envelope in the
+remote receipt. The envelope binds the pinned source revision, safe object
+locator, tensor name and byte interval, tensor digest, dtype/shape
+interpretation, HTTP 206 evidence, and acquisition cost. The shared contract is
+defined in `schemas/model_information.v1.json` and is intended to be consumed
+by Agent-Improv and discovered by the In-Formation-Space repository exchange.
