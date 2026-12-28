@@ -240,8 +240,11 @@ def compile_remote_safetensors_to_gtn(
             staged.write(prefix)
             staged.write(header_raw)
 
+            tensor_observations: dict[str, dict[str, Any]] = {}
             for tensor_name, offset_start, offset_end in selected:
                 cursor = offset_start
+                tensor_hash = hashlib.sha256()
+                tensor_ranges: list[dict[str, Any]] = []
                 while cursor < offset_end:
                     take = min(range_chunk_bytes, offset_end - cursor)
                     absolute_start = data_base + cursor
@@ -250,10 +253,16 @@ def compile_remote_safetensors_to_gtn(
                     )
                     record["tensor"] = tensor_name
                     range_records.append(record)
+                    tensor_ranges.append(record)
+                    tensor_hash.update(data)
                     remote_payload_bytes += take
                     staged.seek(absolute_start)
                     staged.write(data)
                     cursor += take
+                tensor_observations[tensor_name] = {
+                    "sha256": tensor_hash.hexdigest(),
+                    "ranges": tensor_ranges,
+                }
             staged.flush()
 
         compiler_receipt = compile_safetensors_to_gtn(
@@ -278,6 +287,75 @@ def compile_remote_safetensors_to_gtn(
             "revision_id": descriptor.revision_id,
             "revision_strength": descriptor.revision_strength,
         }
+        information_envelopes = []
+        for tensor_name, offset_start, offset_end in selected:
+            meta = header[tensor_name]
+            observation = tensor_observations[tensor_name]
+            tensor_ranges = observation["ranges"]
+            byte_length = offset_end - offset_start
+            absolute_start = data_base + offset_start
+            absolute_end = data_base + offset_end - 1
+            range_labels = [
+                f"bytes {record['start']}-{record['end']}/{total_size}"
+                for record in tensor_ranges
+            ]
+            evidence = {
+                "revision_verified": True,
+                "revision_id": descriptor.revision_id,
+                "revision_strength": descriptor.revision_strength,
+            }
+            if tensor_ranges:
+                evidence.update({
+                    "http_status": 206,
+                    "range": range_labels[0] if len(range_labels) == 1 else (
+                        f"{range_labels[0]} (+{len(range_labels) - 1} additional)"
+                    ),
+                    "ranges": range_labels,
+                    "range_digests": [record["sha256"] for record in tensor_ranges],
+                    "etag": descriptor.etag,
+                })
+            information_envelopes.append({
+                "schema_version": "gtn.model-information/1",
+                "source": {
+                    "provider": "https",
+                    "source_id": descriptor.source_id,
+                    "uri": descriptor.locator,
+                    "revision": descriptor.revision_id,
+                },
+                "artifact": {
+                    "kind": "tensor_range" if byte_length else "tensor_header",
+                    "logical_name": tensor_name,
+                    "encoding": meta["dtype"],
+                },
+                "scope": "verified_range" if byte_length else "metadata_only",
+                "locator": {
+                    "shard": descriptor.locator,
+                    "tensor": tensor_name,
+                    "start": absolute_start,
+                    "end": absolute_end,
+                    "tensor_offset_start": offset_start,
+                    "tensor_offset_end": offset_end,
+                },
+                "content": {
+                    "byte_length": byte_length,
+                    "sha256": observation["sha256"],
+                },
+                "interpretation": {
+                    "layout": "safetensors",
+                    "shape": meta["shape"],
+                    "dtype": meta["dtype"],
+                    "itemsize": dtype_itemsize(meta["dtype"]),
+                },
+                "evidence": evidence,
+                "cost": {
+                    "payload_bytes": byte_length,
+                    "range_requests": len(tensor_ranges),
+                    "source_request_count": int(getattr(source, "request_count", 0)),
+                    "source_bytes_transferred": int(
+                        getattr(source, "bytes_transferred", remote_payload_bytes)
+                    ),
+                },
+            })
         receipt = {
             "schema": "vld.genomic_algebra.remote_safetensors_receipt/1.0",
             "contains_float": False,
@@ -297,6 +375,7 @@ def compile_remote_safetensors_to_gtn(
             "sparse_staging_logical_bytes": total_size,
             "sparse_staging_payload_bytes": remote_payload_bytes,
             "ranges": range_records,
+            "information_envelopes": information_envelopes,
             "output_gtn": output_path.name,
             "output_gtn_bytes": output_path.stat().st_size,
             "output_gtn_sha256": output_hash.hexdigest(),
