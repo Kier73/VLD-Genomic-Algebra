@@ -45,6 +45,7 @@ jobs:
           python -m pip install -e ".[dev]"
       - name: Fetch pinned GitHub pointer and compile selected external-host tensor ranges
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           PYTHONPATH: ${{ github.workspace }}/external/FileVisor/src
         run: |
           python scripts/compile_github_model_pointer.py \
