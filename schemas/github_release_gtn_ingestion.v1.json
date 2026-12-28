@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vld.github-release-gtn-ingestion.v1",
+  "title": "GitHub release model asset to GenomicTensor ingestion",
+  "type": "object",
+  "operationId": "compile_github_release_asset_to_gtn",
+  "description": "Fetches exact GitHub release metadata, resolves the release asset through an allowlisted host redirect chain, and compiles selected revision-pinned Safetensors tensor ranges into a sealed GenomicTensor.",
+  "properties": {
+    "repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "tag": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "asset_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "allowed_hosts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "output_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profile": {
+      "type": "string",
+      "enum": ["hybrid_v1", "q4_all", "q8_high"],
+      "default": "hybrid_v1"
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["all", "text"],
+      "default": "text"
+    },
+    "selected_tensor_names": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "range_chunk_bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1048576
+    },
+    "max_header_bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16777216
+    },
+    "chunk_rows": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1024
+    },
+    "receipt_path": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "repository",
+    "tag",
+    "asset_name",
+    "allowed_hosts",
+    "output_path"
+  ],
+  "additionalProperties": false,
+  "x-composition": {
+    "metadata_discovery": {
+      "operationId": "discover_github_release_asset",
+      "properties": {
+        "repository": {"type": "string"},
+        "tag": {"type": "string"},
+        "asset_name": {"type": "string"}
+      },
+      "required": ["repository", "tag", "asset_name"]
+    },
+    "host_resolution": {
+      "operationId": "resolve_public_https_redirects",
+      "properties": {
+        "url": {"type": "string", "format": "uri"},
+        "allowed_hosts": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      },
+      "required": ["url", "allowed_hosts"]
+    },
+    "range_acquisition": {
+      "operationId": "RemoteHTTPSource",
+      "properties": {
+        "final_url": {"type": "string", "format": "uri"},
+        "allowed_hosts": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "budget": {"type": "object"}
+      },
+      "required": ["final_url", "allowed_hosts"]
+    },
+    "translation": {
+      "operationId": "compile_remote_safetensors_to_gtn",
+      "properties": {
+        "scope": {"type": "string"},
+        "selected_tensor_names": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  },
+  "x-invariants": [
+    "GitHub release tag and exact asset name must match the fetched metadata.",
+    "Draft releases and ambiguous duplicate asset names are rejected.",
+    "The asset download locator must be credential-free HTTPS on github.com.",
+    "Every redirect hop must be admitted by the explicit public-host allowlist.",
+    "The resolved host object size must equal the GitHub release asset size.",
+    "The host range source must pin a strong or weak revision validator.",
+    "Every tensor payload range must be returned with exact HTTP 206 coordinates and a verified digest.",
+    "Only selected tensor payload ranges are fetched and compiled.",
+    "The receipt preserves GitHub release identity, redirect resolution, source revision, range evidence, model-information envelopes, and output GTN digest."
+  ],
+  "x-epistemic-boundary": [
+    "GitHub release metadata identifies the published asset but does not authenticate its publisher.",
+    "A GitHub whole-asset digest is a declared value and is not verified by partial tensor ingestion.",
+    "Selected range digests verify the observed ranges, not unobserved bytes.",
+    "Model code and build scripts are never executed."
+  ]
+}
