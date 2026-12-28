@@ -366,7 +366,7 @@ def verify_compiled_gtn_container(container: bytes | bytearray | memoryview) -> 
         offset = chromosome.get("arena_offset")
         payload_bytes = chromosome.get("payload_bytes")
         codec_id = chromosome.get("codec_id")
-        if type(offset) is not int or type(payload_bytes) is not int:
+        if type(offset) is not int or type(payload_bytes) is not int or type(codec_id) is not int:
             return fail("locus_coordinates_invalid")
         if offset != expected_offset or offset % ALIGN_BYTES or payload_bytes < 0:
             return fail("locus_alignment_or_order")
@@ -406,6 +406,8 @@ def verify_compiled_gtn_container(container: bytes | bytearray | memoryview) -> 
     if stored_val5_acc != master_val5.acc or stored_val5_guard != master_val5.v5_guard():
         return fail("master_val5_mismatch")
 
+    master_istar8_u32 = master_istar8.digest_u32()
+    master_val5_digest = master_val5.digest_dict()
     return {
         "ok": True,
         "status": "MASTER_SEAL_VERIFIED",
@@ -420,5 +422,7 @@ def verify_compiled_gtn_container(container: bytes | bytearray | memoryview) -> 
         "master_istar8_verified": True,
         "master_val5_verified": True,
         "locus_seals_verified": True,
+        "master_istar8_u32": master_istar8_u32,
+        "master_val5": master_val5_digest,
     }
 
