@@ -8,6 +8,7 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from vld_genomic_algebra.integrity import verify_compiled_gtn_container
 from vld_genomic_algebra.github_pointer import (
     GitHubModelPointerError,
     compile_github_model_pointer_to_gtn,
@@ -288,6 +289,15 @@ class GitHubModelPointerTests(unittest.TestCase):
                 receipt["container_verification"]["container_sha256"],
                 receipt["output_gtn_sha256"],
             )
+            self.assertTrue(receipt["container_verification"]["master_istar8_verified"])
+            self.assertTrue(receipt["container_verification"]["master_val5_verified"])
+            self.assertTrue(receipt["container_verification"]["locus_seals_verified"])
+
+            tampered = bytearray(output.read_bytes())
+            tampered[20] ^= 0x01
+            rejected = verify_compiled_gtn_container(tampered)
+            self.assertFalse(rejected["ok"])
+            self.assertEqual(rejected["reason"], "sha256_mismatch")
 
     def test_pointer_host_must_be_explicitly_allowlisted(self):
         with self.assertRaisesRegex(GitHubModelPointerError, "not in the explicit allowlist"):
