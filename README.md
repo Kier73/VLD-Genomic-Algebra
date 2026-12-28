@@ -268,3 +268,10 @@ The same exact hostname allowlist must be supplied to both components. The
 receipt binds the requested locator, final safe locator, redirect chain,
 revision-pinned range observations, and compiled output digest. Signed query
 strings are not written into the receipt.
+
+
+The machine-readable composition contract for this pipeline is
+`schemas/remote_safetensors_ingestion.v1.json`. It exposes the host resolver,
+FileVisor range source, exact tensor allowlist, supported profiles, evidence
+invariants, security requirements, and current one-shard limitation for
+cross-repository capability discovery.
