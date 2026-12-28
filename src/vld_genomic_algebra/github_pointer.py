@@ -16,7 +16,7 @@ from urllib.parse import quote, urlsplit
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from .gtn_container import verify_and_unpack_gtn
+from .integrity import verify_compiled_gtn_container
 from .remote_safetensors import compile_remote_safetensors_to_gtn
 
 
@@ -199,7 +199,7 @@ def compile_github_model_pointer_to_gtn(
         **compiler_options,
     )
     container_bytes = Path(output_path).read_bytes()
-    verification = verify_and_unpack_gtn(container_bytes)
+    verification = verify_compiled_gtn_container(container_bytes)
     if not verification.get("ok"):
         raise GitHubModelPointerError(
             "compiled GTN container failed Master Seal verification: "
@@ -218,6 +218,9 @@ def compile_github_model_pointer_to_gtn(
         "val5_guard": verification["val5_guard"],
         "container_sha256": verification["container_sha256"],
         "pre_seal_sha256": verification["pre_seal_sha256"],
+        "master_istar8_verified": verification["master_istar8_verified"],
+        "master_val5_verified": verification["master_val5_verified"],
+        "locus_seals_verified": verification["locus_seals_verified"],
     }
     del verification
     del container_bytes
