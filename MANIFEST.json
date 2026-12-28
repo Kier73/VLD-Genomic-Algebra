@@ -1,6 +1,6 @@
 {
   "contains_float": false,
-  "file_count": 115,
+  "file_count": 116,
   "files": [
     {
       "bytes": 113,
@@ -8,9 +8,9 @@
       "sha256": "c0c512d7f43d899f564c34f6b59e176f501eb3c5f25a10f9cfc72f6e2972e9b2"
     },
     {
-      "bytes": 1279,
+      "bytes": 1379,
       "path": ".github/workflows/ci.yml",
-      "sha256": "f39d9510896bed34fbca563edaee037ceafa03b941c2c7ac1508fa61bc8cd792"
+      "sha256": "35c0b28c6927576779bd58f5b6202b80073149b07faea82d6d5ef06c11304949"
     },
     {
       "bytes": 566,
@@ -293,9 +293,9 @@
       "sha256": "6ca9ff32e48731b33ce2648538f6d4f6cefa0d0043bdc84f1dc6e25244df0c58"
     },
     {
-      "bytes": 18318,
+      "bytes": 18721,
       "path": "README.md",
-      "sha256": "fce3f9922889f15960d086c91338b11a174e56c9612ad69737d777a406d2a71e"
+      "sha256": "86e4a2795c7df1d06af5cacb8e66f9cedd995c99b70154d0eb589224d924ef29"
     },
     {
       "bytes": 9048,
@@ -558,6 +558,11 @@
       "sha256": "c2b6722c960c36867be358404c5028b3d2e202fb415e9f6ccf823489d2d19b5a"
     },
     {
+      "bytes": 3008,
+      "path": "tools/update_manifest.py",
+      "sha256": "09918f94510662a2dbe54d18693539c908988fd22dcc57b4336acd95a0bfeb4b"
+    },
+    {
       "bytes": 2044,
       "path": "vdna/eg2_v11_unified.vdna",
       "sha256": "697f6f49d0f373ec450a44a7a7dad4067d2569d14577659bc24ec55ed224d8b9"
@@ -578,8 +583,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "6fa125827be142e21f36e34819721a9a94ffbf751238bebd608c0f941997e335",
+  "manifest_sha256": "9bf3d2036658893603d41111085b08e196160ab6c70b3ee429b54e941953192b",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 16636615
+  "total_bytes": 16640126
 }
