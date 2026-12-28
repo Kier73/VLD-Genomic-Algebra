@@ -209,6 +209,10 @@ def compile_github_model_pointer_to_gtn(
         raise GitHubModelPointerError("verified GTN locus count differs from selected tensor count")
     if verification.get("container_sha256") != receipt.get("output_gtn_sha256"):
         raise GitHubModelPointerError("verified GTN container digest differs from compiler receipt")
+    if verification.get("master_istar8_u32") != receipt.get("master_istar8_u32"):
+        raise GitHubModelPointerError("verified IStar8 master seal differs from compiler receipt")
+    if verification.get("master_val5") != receipt.get("master_val5"):
+        raise GitHubModelPointerError("verified Val5 master seal differs from compiler receipt")
     receipt["container_verification"] = {
         "status": verification["status"],
         "verified": True,
@@ -221,6 +225,8 @@ def compile_github_model_pointer_to_gtn(
         "master_istar8_verified": verification["master_istar8_verified"],
         "master_val5_verified": verification["master_val5_verified"],
         "locus_seals_verified": verification["locus_seals_verified"],
+        "master_istar8_u32": verification["master_istar8_u32"],
+        "master_val5": verification["master_val5"],
     }
     del verification
     del container_bytes
