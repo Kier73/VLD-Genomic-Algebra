@@ -59,15 +59,21 @@ def main() -> int:
 
     manifest_path = args.root / args.manifest
     original = json.loads(manifest_path.read_text(encoding="utf-8"))
+    current = original.get("manifest_sha256")
+    original_entries = {item["path"]: item for item in original["files"]}
     data = refresh(original, args.root, args.add)
     expected = data["manifest_sha256"]
-    current = original.get("manifest_sha256")
+    stale_files = [
+        item["path"] for item in data["files"]
+        if original_entries.get(item["path"]) != item
+    ]
     report = {
         "expected_manifest_sha256": expected,
         "current_manifest_sha256": current,
         "file_count": data["file_count"],
         "total_bytes": data["total_bytes"],
-        "matches": expected == current,
+        "stale_files": stale_files,
+        "matches": expected == current and not stale_files,
     }
     print(json.dumps(report, sort_keys=True))
     if args.write:
@@ -78,7 +84,7 @@ def main() -> int:
         return 0
     if args.report:
         return 0
-    return 0 if expected == current else 1
+    return 0 if expected == current and not stale_files else 1
 
 
 if __name__ == "__main__":
