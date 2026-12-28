@@ -550,6 +550,7 @@ def compile_safetensors_to_gtn(
     export_acgt: bool = False,
     receipt_path: Optional[Path] = None,
     chunk_rows: int = 1024,
+    selected_tensor_names: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     if profile not in VALID_PROFILES:
         raise ValueError(f"Unsupported profile {profile!r}; choose from {VALID_PROFILES}")
@@ -567,7 +568,22 @@ def compile_safetensors_to_gtn(
         try:
             header, data_base = parse_safetensors_header(mm)
             all_names = sorted(k for k in header.keys() if k != "__metadata__")
-            tensor_names = filter_tensor_names(all_names, scope)
+            scope_tensor_names = filter_tensor_names(all_names, scope)
+            if selected_tensor_names is None:
+                tensor_names = scope_tensor_names
+            else:
+                if (not isinstance(selected_tensor_names, list)
+                        or any(not isinstance(name, str) or not name for name in selected_tensor_names)):
+                    raise ValueError("selected_tensor_names must be a list of non-empty names")
+                if len(set(selected_tensor_names)) != len(selected_tensor_names):
+                    raise ValueError("selected_tensor_names must not contain duplicates")
+                requested = set(selected_tensor_names)
+                unknown = requested - set(scope_tensor_names)
+                if unknown:
+                    raise ValueError(f"selected tensors are absent or outside scope: {sorted(unknown)}")
+                if not requested:
+                    raise ValueError("selected_tensor_names must not be empty")
+                tensor_names = [name for name in scope_tensor_names if name in requested]
 
             absorbed_norms = find_norm_absorptions(tensor_names, header)
             proj_to_norm = {v: k for k, v in absorbed_norms.items()}
