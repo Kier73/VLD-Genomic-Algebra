@@ -146,6 +146,16 @@ class GitHubModelPointerTests(unittest.TestCase):
             self.assertEqual(receipt["github_model_pointer"]["resolved_locator"],
                              "https://cdn.example/model.safetensors")
             self.assertNotIn("?", receipt["github_model_pointer"]["resolved_locator"])
+            self.assertTrue(receipt["container_verification"]["verified"])
+            self.assertEqual(receipt["container_verification"]["status"], "MASTER_SEAL_VERIFIED")
+            self.assertEqual(
+                receipt["container_verification"]["locus_count"],
+                receipt["selected_tensor_count"],
+            )
+            self.assertEqual(
+                receipt["container_verification"]["container_sha256"],
+                receipt["output_gtn_sha256"],
+            )
             stored = json.loads(receipt_path.read_text(encoding="utf-8"))
             self.assertEqual(stored["github_model_pointer"]["source"]["revision"], HOST_REVISION)
 
