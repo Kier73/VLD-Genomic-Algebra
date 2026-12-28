@@ -13,9 +13,9 @@
       "sha256": "58ec46c94eaec6ee3197c0d77ece6c6b6ca82ca12df2a4e7aee707550dec9298"
     },
     {
-      "bytes": 2512,
+      "bytes": 2411,
       "path": ".github/workflows/compile-github-model-pointer.yml",
-      "sha256": "3446a8af7c26f9d4d9cba8d807954b39a4d3566234f3cf5b549d189f4f5e3902"
+      "sha256": "741d5a69809cf896ae5a9cf97acb7d83e0d461b5ecf93e0d48dad90bfd0b436c"
     },
     {
       "bytes": 1692,
@@ -663,8 +663,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "e9a715b9c99e08c1d4cf61379039d5a95ce2b58b2f90d4e7f2a74c21a1e7f61c",
+  "manifest_sha256": "b42fa2ac81d8dba3095f47506848b84af2a655e2a451f67e45a4b51544d77b29",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 16730337
+  "total_bytes": 16730236
 }
