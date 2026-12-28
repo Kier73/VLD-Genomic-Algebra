@@ -71,6 +71,7 @@ def compile_remote_safetensors_to_gtn(
     *,
     profile: str = "hybrid_v1",
     scope: str = "text",
+    selected_tensor_names: list[str] | None = None,
     export_acgt: bool = False,
     receipt_path: Path | None = None,
     range_chunk_bytes: int = 1 << 20,
@@ -148,7 +149,24 @@ def compile_remote_safetensors_to_gtn(
         raise RemoteSafetensorsError("Safetensors header root must be an object")
 
     all_names = sorted(name for name in header if name != "__metadata__")
-    tensor_names = filter_tensor_names(all_names, scope)
+    scope_tensor_names = filter_tensor_names(all_names, scope)
+    if selected_tensor_names is None:
+        tensor_names = scope_tensor_names
+    else:
+        if (not isinstance(selected_tensor_names, list)
+                or any(not isinstance(name, str) or not name for name in selected_tensor_names)):
+            raise RemoteSafetensorsError("selected_tensor_names must be a list of non-empty names")
+        if len(set(selected_tensor_names)) != len(selected_tensor_names):
+            raise RemoteSafetensorsError("selected_tensor_names must not contain duplicates")
+        requested = set(selected_tensor_names)
+        unknown = requested - set(scope_tensor_names)
+        if unknown:
+            raise RemoteSafetensorsError(
+                f"selected tensors are absent or outside scope: {sorted(unknown)}"
+            )
+        if not requested:
+            raise RemoteSafetensorsError("selected_tensor_names must not be empty")
+        tensor_names = [name for name in scope_tensor_names if name in requested]
     if not tensor_names:
         raise RemoteSafetensorsError(f"no tensors are available for scope {scope!r}")
 
@@ -212,6 +230,7 @@ def compile_remote_safetensors_to_gtn(
             export_acgt=export_acgt,
             receipt_path=None,
             chunk_rows=chunk_rows,
+            selected_tensor_names=tensor_names,
         )
 
         output_hash = hashlib.sha256()
