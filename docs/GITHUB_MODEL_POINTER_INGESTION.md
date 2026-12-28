@@ -26,7 +26,8 @@ The adapter fetches the pointer through GitHub's Contents API at the requested c
     "provider": "huggingface",
     "url": "https://huggingface.co/example/model/resolve/0123456789abcdef0123456789abcdef01234567/model.safetensors",
     "revision": "0123456789abcdef0123456789abcdef01234567",
-    "size": 4096
+    "size": 4096,
+    "sha256": "197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79"
   }
 }
 ```
