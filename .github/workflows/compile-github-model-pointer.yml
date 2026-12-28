@@ -53,11 +53,11 @@ jobs:
         run: |
           python scripts/compile_github_model_pointer.py \
             --repository "${GITHUB_REPOSITORY}" \
-            --pointer-path "${{ inputs.pointer_path }}" \
+            --pointer-path "${{ inputs.pointer_path || 'model_sources/embeddinggemma2.model_source.json' }}" \
             --commit-sha "${GITHUB_SHA}" \
             --output artifacts/embeddinggemma2-text.gtn \
             --receipt artifacts/embeddinggemma2-text.receipt.json \
-            --max-total-bytes "${{ inputs.max_total_bytes }}"
+            --max-total-bytes "${{ inputs.max_total_bytes || '2147483648' }}"
       - name: Preserve compiled GTN and source-bound receipt
         uses: actions/upload-artifact@v4
         with:
