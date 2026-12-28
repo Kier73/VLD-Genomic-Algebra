@@ -1,6 +1,6 @@
 {
   "contains_float": false,
-  "file_count": 112,
+  "file_count": 114,
   "files": [
     {
       "bytes": 113,
@@ -8,24 +8,14 @@
       "sha256": "c0c512d7f43d899f564c34f6b59e176f501eb3c5f25a10f9cfc72f6e2972e9b2"
     },
     {
-      "bytes": 902,
+      "bytes": 1279,
       "path": ".github/workflows/ci.yml",
-      "sha256": "5305a75455acdd3742315472889e1635b4312f828d1e21f0c28e19ae6b8340f5"
+      "sha256": "fac233440463a3af482457895ee50f2fa225133d72e8ca1ea4bd5ccdd64976d9"
     },
     {
       "bytes": 566,
       "path": ".gitignore",
       "sha256": "09d03ec9f696185035456232ab44631846fad0cb7f56788a94a39152f7594bfc"
-    },
-    {
-      "bytes": 1063,
-      "path": "LICENSE",
-      "sha256": "9a05cf22448bc765a227a90064abcdab21c2e5a9422437a1be12cb7d83f43602"
-    },
-    {
-      "bytes": 14437,
-      "path": "README.md",
-      "sha256": "166dfa6bf6e7c6ebacd93cfcd8e67eb964376e34e15d1dc4efb5abe9c3886a88"
     },
     {
       "bytes": 42961,
@@ -118,11 +108,6 @@
       "sha256": "4a8a0fae5f0f870e4c21d54b7700dca11c2be1639c6d89a5f3924d9705b6d45c"
     },
     {
-      "bytes": 4235,
-      "path": "docs/UPGRADE_GUIDE_v1.1.md",
-      "sha256": "0225703de7d2c0f56710058629db8eb6ab8e60b84981bd7c6cb569db5b08abeb"
-    },
-    {
       "bytes": 2029197,
       "path": "docs/reports/00_VLD_Genomic_Algebra_Master_RD_Report.docx",
       "sha256": "ce2a6fa7463674ed19852b60ac3ac2b3e3b21940f90cb1e834d8c10b3e5a044b"
@@ -136,6 +121,11 @@
       "bytes": 2577486,
       "path": "docs/reports/02_Genomic_Tensor_Format_Spec_and_EG2_Safetensors_Anatomy.docx",
       "sha256": "40070cac144e64e2382caa96854991b21b1f834221976899d07e307a0f29506a"
+    },
+    {
+      "bytes": 4235,
+      "path": "docs/UPGRADE_GUIDE_v1.1.md",
+      "sha256": "0225703de7d2c0f56710058629db8eb6ab8e60b84981bd7c6cb569db5b08abeb"
     },
     {
       "bytes": 14962,
@@ -188,24 +178,19 @@
       "sha256": "dfa72a0a1930684aed438a66d25ef58b4eefb9891ce82d16f27eb1e45518aa5b"
     },
     {
-      "bytes": 15768,
-      "path": "lean4/VLDGenomicAlgebra.lean",
-      "sha256": "a07f6fe5ef76947e1df09e7c034ec2140e7af820742c4b91e51618d4cf71261d"
-    },
-    {
       "bytes": 30214,
       "path": "lean4/verify_genomic_algebra_laws.py",
       "sha256": "a47a981ad315eea32c6d67fe262121a74d453a4d2c6d95894fd0bf57c63a1eea"
     },
     {
-      "bytes": 1298,
-      "path": "native/Makefile",
-      "sha256": "b790f29b871afc8d5590d8ebd14e5d31857eff9f73946e548543af16b393c1af"
+      "bytes": 15768,
+      "path": "lean4/VLDGenomicAlgebra.lean",
+      "sha256": "a07f6fe5ef76947e1df09e7c034ec2140e7af820742c4b91e51618d4cf71261d"
     },
     {
-      "bytes": 3584,
-      "path": "native/README.md",
-      "sha256": "42c8409a44cfaa1dfa0a42149b21453a877f4e3a6cedc36c0b871e603bf1e856"
+      "bytes": 1063,
+      "path": "LICENSE",
+      "sha256": "9a05cf22448bc765a227a90064abcdab21c2e5a9422437a1be12cb7d83f43602"
     },
     {
       "bytes": 5246,
@@ -228,14 +213,14 @@
       "sha256": "19909c62ee131c79061db809aec09b95d962a9b01bebf3c62d7c2df2c9a011ab"
     },
     {
-      "bytes": 38603,
-      "path": "native/gtn_codecs.h",
-      "sha256": "c5966eec5a39115ef84622a8393d95a2d663d5adfb7ca39810ddf23f6a1bc6cb"
-    },
-    {
       "bytes": 18421,
       "path": "native/gtn_codecs_v2_avx2.h",
       "sha256": "6c250ff326c54daa904fa6ec0181401ccb1e5e56067fb8416729323317eff2c7"
+    },
+    {
+      "bytes": 38603,
+      "path": "native/gtn_codecs.h",
+      "sha256": "c5966eec5a39115ef84622a8393d95a2d663d5adfb7ca39810ddf23f6a1bc6cb"
     },
     {
       "bytes": 10543,
@@ -283,9 +268,19 @@
       "sha256": "369d7e4f455eae934bf703b9f18961badcd08471387bedab3adf1a823b9c77e3"
     },
     {
+      "bytes": 1298,
+      "path": "native/Makefile",
+      "sha256": "b790f29b871afc8d5590d8ebd14e5d31857eff9f73946e548543af16b393c1af"
+    },
+    {
       "bytes": 6702,
       "path": "native/native_parity_receipt.json",
       "sha256": "08915a94a23f66729a0215aa605eedd14b4388aec21c4bc9a1e1ba06a639d4ec"
+    },
+    {
+      "bytes": 3584,
+      "path": "native/README.md",
+      "sha256": "42c8409a44cfaa1dfa0a42149b21453a877f4e3a6cedc36c0b871e603bf1e856"
     },
     {
       "bytes": 10479,
@@ -296,6 +291,11 @@
       "bytes": 1071,
       "path": "pyproject.toml",
       "sha256": "6ca9ff32e48731b33ce2648538f6d4f6cefa0d0043bdc84f1dc6e25244df0c58"
+    },
+    {
+      "bytes": 16251,
+      "path": "README.md",
+      "sha256": "d0095d90ae782d3401c88662213ed80c2d154f4e2d8ed9b16078ebb4bfc255f0"
     },
     {
       "bytes": 9048,
@@ -458,9 +458,9 @@
       "sha256": "74adb8322651493280b06b08527fc09943c5593f243b38ad02ad57b40b7e005a"
     },
     {
-      "bytes": 2058,
+      "bytes": 1980,
       "path": "src/vld_genomic_algebra/__init__.py",
-      "sha256": "9063a926c48d7a431fa86912cb397343cbc40f739b84ce52f1fea4fdfe51487d"
+      "sha256": "1065711338118a07ef635e7c276a2c0f494545a21f275872b944424b852ce3bc"
     },
     {
       "bytes": 8016,
@@ -496,6 +496,11 @@
       "bytes": 4635,
       "path": "src/vld_genomic_algebra/luts.py",
       "sha256": "fb500d572cf6049be892a82cf0ed8e02de08b295e8c42ebdeb8dc7328b2c435c"
+    },
+    {
+      "bytes": 11004,
+      "path": "src/vld_genomic_algebra/remote_safetensors.py",
+      "sha256": "21daee587eea48850f854f0b31f89e9acff86f6f317584f634bbd3018d8b0a7d"
     },
     {
       "bytes": 42187,
@@ -543,6 +548,11 @@
       "sha256": "d920987e11327201c3785cc054f231940cb914bca1e5a577c28b2dfa6f0530d2"
     },
     {
+      "bytes": 7773,
+      "path": "tests/test_remote_safetensors.py",
+      "sha256": "c682fb694584fd60b312fe9a4b7f24b0d81dea9e27f51ca61b804102dc759e39"
+    },
+    {
       "bytes": 2044,
       "path": "vdna/eg2_v11_unified.vdna",
       "sha256": "697f6f49d0f373ec450a44a7a7dad4067d2569d14577659bc24ec55ed224d8b9"
@@ -563,8 +573,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "14aec2c84201109a056a66b873e718ceeb4228bd4f61d2ef823b5eac960d5774",
+  "manifest_sha256": "9b7a04c1cdb0e7535409d8304ab78e6129dfaa7a677560f5fd40d0b0bfbc809d",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 16600096
+  "total_bytes": 16620986
 }

@@ -1,0 +1,182 @@
+import json
+import re
+import struct
+import tempfile
+import unittest
+from pathlib import Path
+
+from filevisor.contracts import ResourceBudget, SourceChangedError
+from filevisor.http_range import HTTPResponse, RemoteHTTPSource
+
+from vld_genomic_algebra.compiler import compile_safetensors_to_gtn
+from vld_genomic_algebra.remote_safetensors import (
+    RemoteSafetensorsError,
+    compile_remote_safetensors_to_gtn,
+)
+
+
+def make_safetensors():
+    first = [((index % 11) - 5) / 8 for index in range(64)]
+    second = [((index % 7) - 3) / 4 for index in range(64)]
+    first_bytes = struct.pack("<64f", *first)
+    second_bytes = struct.pack("<64f", *second)
+    header = {
+        "language_model.proj.weight": {
+            "dtype": "F32", "shape": [2, 32], "data_offsets": [0, len(first_bytes)]
+        },
+        "vision.proj.weight": {
+            "dtype": "F32", "shape": [2, 32],
+            "data_offsets": [len(first_bytes), len(first_bytes) + len(second_bytes)]
+        },
+    }
+    header_bytes = json.dumps(header, sort_keys=True, separators=(",", ":")).encode()
+    prefix = struct.pack("<Q", len(header_bytes))
+    return prefix + header_bytes + first_bytes + second_bytes, header_bytes, len(first_bytes)
+
+
+class MemoryHTTPTransport:
+    def __init__(self, payload, *, etag='"fixture-v1"', change_after_get=None):
+        self.payload = payload
+        self.etag = etag
+        self.change_after_get = change_after_get
+        self.get_count = 0
+        self.ranges = []
+
+    def request(self, method, url, headers, timeout, max_body_bytes):
+        common = {
+            "etag": self.etag or "",
+            "content-type": "application/octet-stream",
+            "accept-ranges": "bytes",
+            "content-encoding": "identity",
+        }
+        if method == "HEAD":
+            common["content-length"] = str(len(self.payload))
+            return HTTPResponse(200, common, b"")
+        if method != "GET":
+            return HTTPResponse(405, common, b"")
+        self.get_count += 1
+        if self.change_after_get is not None and self.get_count > self.change_after_get:
+            self.etag = '"fixture-v2"'
+            common["etag"] = self.etag
+        match = re.fullmatch(r"bytes=(\d+)-(\d+)", headers.get("Range", ""))
+        if not match:
+            return HTTPResponse(400, common, b"")
+        start, end = map(int, match.groups())
+        if headers.get("If-Match") and headers["If-Match"] != self.etag:
+            return HTTPResponse(412, common, b"")
+        if start >= len(self.payload):
+            return HTTPResponse(416, common, b"")
+        end = min(end, len(self.payload) - 1)
+        body = self.payload[start:end + 1]
+        common["content-range"] = f"bytes {start}-{end}/{len(self.payload)}"
+        common["content-length"] = str(len(body))
+        self.ranges.append((start, end))
+        return HTTPResponse(206, common, body)
+
+
+def make_source(payload, **transport_options):
+    transport = MemoryHTTPTransport(payload, **transport_options)
+
+    def resolver(host, port, type=None):
+        import socket
+        return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("8.8.8.8", 443))]
+
+    source = RemoteHTTPSource(
+        "https://models.example/model.safetensors",
+        allowed_hosts={"models.example"},
+        budget=ResourceBudget(
+            max_bytes=64, max_total_bytes=4096, max_requests=100,
+            max_memory_bytes=64, timeout_seconds=5,
+        ),
+        transport=transport,
+        resolver=resolver,
+    )
+    return source, transport
+
+
+def read_gtn_arena(path):
+    raw = Path(path).read_bytes()
+    header_length = struct.unpack_from("<Q", raw, 8)[0]
+    manifest = json.loads(raw[16:16 + header_length])
+    arena_start = 16 + header_length
+    arena_end = arena_start + manifest["arena_bytes"]
+    return manifest, raw[arena_start:arena_end]
+
+
+class RemoteSafetensorsCompilerTests(unittest.TestCase):
+    def test_remote_text_scope_compiles_only_selected_tensor_ranges(self):
+        payload, header_bytes, text_tensor_bytes = make_safetensors()
+        source, transport = make_source(payload)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            remote_output = root / "remote.gtn"
+            receipt_path = root / "remote.receipt.json"
+            receipt = compile_remote_safetensors_to_gtn(
+                source, remote_output, scope="text", range_chunk_bytes=64,
+                receipt_path=receipt_path,
+            )
+
+            local_source = root / "local.safetensors"
+            local_source.write_bytes(payload)
+            local_output = root / "local.gtn"
+            compile_safetensors_to_gtn(local_source, local_output, scope="text")
+
+            remote_manifest, remote_arena = read_gtn_arena(remote_output)
+            local_manifest, local_arena = read_gtn_arena(local_output)
+            self.assertEqual(remote_arena, local_arena)
+            self.assertEqual(remote_manifest["chromosomes"], local_manifest["chromosomes"])
+            self.assertEqual(remote_manifest["tensor_count"], 1)
+            self.assertEqual(receipt["selected_tensor_names"], ["language_model.proj.weight"])
+            self.assertEqual(receipt["remote_payload_bytes"], 8 + len(header_bytes) + text_tensor_bytes)
+            self.assertLess(receipt["remote_payload_bytes"], len(payload))
+            self.assertEqual(receipt["source_bytes_transferred"], receipt["remote_payload_bytes"])
+            self.assertTrue(all(item["response_status"] == 206 for item in receipt["ranges"]))
+            self.assertTrue(all(item["sha256"] for item in receipt["ranges"]))
+            self.assertEqual(json.loads(receipt_path.read_text()), receipt)
+
+            vision_start = 8 + len(header_bytes) + text_tensor_bytes
+            vision_end = len(payload) - 1
+            self.assertFalse(any(
+                not (end < vision_start or start > vision_end)
+                for start, end in transport.ranges
+            ))
+
+    def test_all_scope_fetches_both_modalities_and_preserves_tensor_arena(self):
+        payload, _, _ = make_safetensors()
+        source, _ = make_source(payload)
+        with tempfile.TemporaryDirectory() as directory:
+            receipt = compile_remote_safetensors_to_gtn(
+                source, Path(directory) / "all.gtn", scope="all",
+                range_chunk_bytes=64,
+            )
+            self.assertEqual(receipt["selected_tensor_count"], 2)
+            self.assertEqual(
+                set(receipt["selected_tensor_names"]),
+                {"language_model.proj.weight", "vision.proj.weight"},
+            )
+            self.assertEqual(receipt["remote_payload_bytes"], len(payload))
+
+    def test_unknown_revision_validator_is_refused_before_payload_reads(self):
+        payload, _, _ = make_safetensors()
+        source, transport = make_source(payload, etag=None)
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(RemoteSafetensorsError):
+                compile_remote_safetensors_to_gtn(
+                    source, Path(directory) / "refused.gtn", range_chunk_bytes=64
+                )
+        self.assertEqual(transport.get_count, 0)
+
+    def test_source_revision_drift_aborts_translation(self):
+        payload, _, _ = make_safetensors()
+        source, transport = make_source(payload, change_after_get=1)
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(SourceChangedError):
+                compile_remote_safetensors_to_gtn(
+                    source, Path(directory) / "drift.gtn", range_chunk_bytes=64
+                )
+            self.assertFalse((Path(directory) / "drift.gtn").exists())
+        self.assertGreaterEqual(transport.get_count, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
