@@ -583,7 +583,7 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "c47582cab703b334aa91d9db5054238151e5cb7d0753415b64851c641d1be9bc",
+  "manifest_sha256": "1e4cfc9fc76ea37c82745b2162a5f57dfc35977b17d476e72055249f21b8eced",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
   "total_bytes": 16640459
