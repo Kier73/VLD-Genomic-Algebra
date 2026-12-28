@@ -68,6 +68,7 @@ class GitHubModelPointerTests(unittest.TestCase):
         )
         self.assertEqual(result["commit_sha"], COMMIT)
         self.assertEqual(result["source"]["revision"], HOST_REVISION)
+        self.assertEqual(result["source"]["sha256"], None)
         self.assertEqual(result["model"]["selected_tensor_names"],
                          ["language_model.embed_tokens.weight"])
 
