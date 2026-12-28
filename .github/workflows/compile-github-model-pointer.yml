@@ -1,0 +1,65 @@
+name: Compile GitHub-pinned model pointer to GTN
+
+on:
+  workflow_dispatch:
+    inputs:
+      pointer_path:
+        description: Repository-relative model pointer JSON
+        required: true
+        default: model_sources/embeddinggemma2.model_source.json
+        type: string
+      max_total_bytes:
+        description: Maximum remote payload budget
+        required: true
+        default: "2147483648"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-model-pointer-to-gtn
+  cancel-in-progress: false
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Check out the pinned FileVisor range-source implementation
+        uses: actions/checkout@v4
+        with:
+          repository: Kier73/FileVisor
+          ref: 4ba584f0a504047da5060d78b2908c874b0b08c4
+          path: external/FileVisor
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install VLD and bounded range-source dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Fetch pinned GitHub pointer and compile selected external-host tensor ranges
+        env:
+          PYTHONPATH: ${{ github.workspace }}/external/FileVisor/src
+        run: |
+          python scripts/compile_github_model_pointer.py \
+            --repository "${GITHUB_REPOSITORY}" \
+            --pointer-path "${{ inputs.pointer_path }}" \
+            --commit-sha "${GITHUB_SHA}" \
+            --output artifacts/embeddinggemma2-text.gtn \
+            --receipt artifacts/embeddinggemma2-text.receipt.json \
+            --max-total-bytes "${{ inputs.max_total_bytes }}"
+      - name: Preserve compiled GTN and source-bound receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: github-model-pointer-gtn-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            artifacts/embeddinggemma2-text.gtn
+            artifacts/embeddinggemma2-text.receipt.json
+          if-no-files-found: error
+          retention-days: 30

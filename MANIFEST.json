@@ -1,6 +1,6 @@
 {
   "contains_float": false,
-  "file_count": 121,
+  "file_count": 128,
   "files": [
     {
       "bytes": 113,
@@ -11,6 +11,11 @@
       "bytes": 1379,
       "path": ".github/workflows/ci.yml",
       "sha256": "58ec46c94eaec6ee3197c0d77ece6c6b6ca82ca12df2a4e7aee707550dec9298"
+    },
+    {
+      "bytes": 2212,
+      "path": ".github/workflows/compile-github-model-pointer.yml",
+      "sha256": "ad2be6057bcd9c496af08c9f24f611b9e8ffea0f63a15c1266a725044fa07388"
     },
     {
       "bytes": 566,
@@ -108,6 +113,11 @@
       "sha256": "4a8a0fae5f0f870e4c21d54b7700dca11c2be1639c6d89a5f3924d9705b6d45c"
     },
     {
+      "bytes": 2677,
+      "path": "docs/GITHUB_MODEL_POINTER_INGESTION.md",
+      "sha256": "c6e45547680dfa562e0d5cdc9ea5aa219e649df1423b1ed62fdd567fa5eba310"
+    },
+    {
       "bytes": 3350,
       "path": "docs/GITHUB_RELEASE_INGESTION.md",
       "sha256": "5b60053158980632007c17f3af86acf2a7e8c43eaab141ba95253bc47750f40d"
@@ -196,6 +206,11 @@
       "bytes": 1063,
       "path": "LICENSE",
       "sha256": "9a05cf22448bc765a227a90064abcdab21c2e5a9422437a1be12cb7d83f43602"
+    },
+    {
+      "bytes": 472,
+      "path": "model_sources/embeddinggemma2.model_source.json",
+      "sha256": "c6ac657350bb4a236db0df4d5872f9028ab1aba88bdbbf45d791fe8770a5de5f"
     },
     {
       "bytes": 5246,
@@ -463,6 +478,11 @@
       "sha256": "74adb8322651493280b06b08527fc09943c5593f243b38ad02ad57b40b7e005a"
     },
     {
+      "bytes": 4834,
+      "path": "schemas/github_model_pointer_ingestion.v1.json",
+      "sha256": "c513d83d34f73b7ef60eaa61d69bd21d425df09fafc3b09a6096ca5addf874aa"
+    },
+    {
       "bytes": 4308,
       "path": "schemas/github_release_gtn_ingestion.v1.json",
       "sha256": "035bc26d40811cbabc75a80f9ee76b9685572a90315deafaa7a4ef8203901e43"
@@ -478,6 +498,11 @@
       "sha256": "caac3bfe5f09a5a1f5ab7e41e775c74cc666a46a428ccc266e90630a9205b81e"
     },
     {
+      "bytes": 3116,
+      "path": "scripts/compile_github_model_pointer.py",
+      "sha256": "7d39ad376b012cb896f202f0e0c481b04573925e8700345232824709923e699f"
+    },
+    {
       "bytes": 1980,
       "path": "src/vld_genomic_algebra/__init__.py",
       "sha256": "1065711338118a07ef635e7c276a2c0f494545a21f275872b944424b852ce3bc"
@@ -491,6 +516,11 @@
       "bytes": 42791,
       "path": "src/vld_genomic_algebra/compiler.py",
       "sha256": "eea23d50e8eab8279e4d8002cf5e3d19497d35f4ee6d696f2142ac804e7670c0"
+    },
+    {
+      "bytes": 9362,
+      "path": "src/vld_genomic_algebra/github_pointer.py",
+      "sha256": "72d67dd9d8a1107953999bc73d35347c3aa3cd8e2baa3b5e59059f4ad876d25f"
     },
     {
       "bytes": 7990,
@@ -573,6 +603,11 @@
       "sha256": "d920987e11327201c3785cc054f231940cb914bca1e5a577c28b2dfa6f0530d2"
     },
     {
+      "bytes": 11006,
+      "path": "tests/test_github_pointer_ingestion.py",
+      "sha256": "9c895b3ede0f8ec175ef9d4d510a09a782152b6b260f74cfd9532580e99033de"
+    },
+    {
       "bytes": 7168,
       "path": "tests/test_github_release_ingestion.py",
       "sha256": "9760b8973a841f363b196fb4348def14d9460240a6abc219a39b4cef464e8c92"
@@ -608,8 +643,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "8360adf7f051dc8add1e2bbd6f417d3fb02789ce5a2a94a1762d167ffe616da5",
+  "manifest_sha256": "fda401c0fb210a3d661e023c553c4fee9610f8361927908c5372587a0ad6aaa5",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 16673209
+  "total_bytes": 16706888
 }

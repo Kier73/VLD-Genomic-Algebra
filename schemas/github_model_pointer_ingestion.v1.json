@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vld.github-model-pointer-ingestion.v1",
+  "title": "GitHub-pinned model pointer to external-host GTN ingestion",
+  "type": "object",
+  "operationId": "compile_github_model_pointer_to_gtn",
+  "description": "Fetches a model pointer file from an exact Git commit in GitHub, resolves its revision-pinned external Safetensors URL through FileVisor, and compiles selected tensor ranges into GTN.",
+  "properties": {
+    "repository": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"},
+    "path": {"type": "string", "minLength": 1},
+    "commit_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "allowed_hosts": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true},
+    "output_path": {"type": "string", "minLength": 1},
+    "profile": {"type": "string", "enum": ["hybrid_v1", "q4_all", "q8_high"], "default": "hybrid_v1"},
+    "receipt_path": {"type": "string"}
+  },
+  "required": ["repository", "path", "commit_sha", "allowed_hosts", "output_path"],
+  "additionalProperties": false,
+  "$defs": {
+    "model_pointer": {
+      "type": "object",
+      "properties": {
+        "schema": {"const": "vld.github_model_pointer/1.0"},
+        "model": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "format": {"const": "safetensors"},
+            "scope": {"type": "string", "enum": ["text", "all"], "default": "text"},
+            "selected_tensor_names": {
+              "type": "array",
+              "items": {"type": "string", "minLength": 1},
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": ["name", "format"],
+          "additionalProperties": false
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "provider": {"type": "string", "minLength": 1},
+            "url": {"type": "string", "format": "uri"},
+            "revision": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+            "size": {"type": "integer", "minimum": 9},
+            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          },
+          "required": ["url", "revision"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["schema", "model", "source"],
+      "additionalProperties": false
+    }
+  },
+  "x-composition": {
+    "github_pointer_fetch": {
+      "operationId": "discover_github_model_pointer",
+      "properties": {
+        "repository": {"type": "string"},
+        "path": {"type": "string"},
+        "commit_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      },
+      "required": ["repository", "path", "commit_sha"]
+    },
+    "host_resolution": {
+      "operationId": "resolve_public_https_redirects",
+      "properties": {
+        "url": {"type": "string", "format": "uri"},
+        "allowed_hosts": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      },
+      "required": ["url", "allowed_hosts"]
+    },
+    "range_acquisition": {
+      "operationId": "RemoteHTTPSource",
+      "properties": {
+        "final_url": {"type": "string", "format": "uri"},
+        "allowed_hosts": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "budget": {"type": "object"}
+      },
+      "required": ["final_url", "allowed_hosts"]
+    },
+    "translation": {
+      "operationId": "compile_remote_safetensors_to_gtn",
+      "properties": {
+        "scope": {"type": "string", "enum": ["all", "text"]},
+        "selected_tensor_names": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  },
+  "x-invariants": [
+    "The GitHub pointer is fetched using an exact 40-character commit SHA, not a mutable branch name.",
+    "The pointer blob SHA and SHA-256 digest are retained in the receipt.",
+    "The external model URL must be credential-free HTTPS and contain the declared immutable model revision as a path segment.",
+    "The external host must be explicitly allowlisted before redirect resolution.",
+    "If pointer metadata declares an object size, the resolved host size must match exactly.",
+    "FileVisor must pin a strong or weak source revision and every selected tensor range must verify exact HTTP 206 coordinates and SHA-256.",
+    "Only selected Safetensors tensor ranges are fetched; remote model code is never executed."
+  ],
+  "x-epistemic-boundary": [
+    "The GitHub commit pins the pointer file, not the external model publisher's identity.",
+    "The host revision pins the model locator; range evidence independently verifies the bytes actually observed.",
+    "A declared whole-model SHA-256 is not verified during partial tensor ingestion.",
+    "Unobserved tensor bytes are not claimed to be verified."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "vld.github_model_pointer/1.0",
+  "model": {
+    "name": "google/embeddinggemma-2",
+    "format": "safetensors",
+    "scope": "text"
+  },
+  "source": {
+    "provider": "huggingface",
+    "url": "https://huggingface.co/google/embeddinggemma-2/resolve/75c274c824f336ceab700681334ea7f15c71edb5/model.safetensors",
+    "revision": "75c274c824f336ceab700681334ea7f15c71edb5",
+    "sha256": "197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79"
+  }
+}
