@@ -146,8 +146,10 @@ class GitHubModelPointerTests(unittest.TestCase):
                     "schema": "vld.genomic_algebra.remote_safetensors_receipt/1.0",
                     "selected_tensor_count": 1,
                     "output_gtn_sha256": output_digest,
-                    "master_istar8_u32": master_istar8,
-                    "master_val5": master_val5,
+                    "compiler_receipt": {
+                        "master_istar8_u32": master_istar8,
+                        "master_val5": master_val5,
+                    },
                 },
             ) as compiler, patch(
                 "vld_genomic_algebra.github_pointer.verify_compiled_gtn_container",
