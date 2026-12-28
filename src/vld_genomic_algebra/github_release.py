@@ -119,6 +119,7 @@ def discover_github_release_asset(
         or parsed.username is not None
         or parsed.password is not None
         or parsed.port not in (None, 443)
+        or parsed.query
         or parsed.fragment
     ):
         raise GitHubReleaseAssetError(
@@ -174,6 +175,11 @@ def compile_github_release_asset_to_gtn(
     final_url = getattr(resolution, "final_url", None)
     if not isinstance(final_url, str) or not final_url:
         raise GitHubReleaseAssetError("host resolver did not return a final safe URL")
+    resolved_size = getattr(resolution, "content_length", None)
+    if resolved_size != asset.size:
+        raise GitHubReleaseAssetError(
+            "resolved host object size differs from GitHub release asset metadata"
+        )
     source = source_factory(final_url, allowed_hosts=allowed_hosts)
     receipt = compile_remote_safetensors_to_gtn(
         source,
