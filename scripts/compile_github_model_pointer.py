@@ -18,6 +18,7 @@ DEFAULT_ALLOWED_HOSTS = {
     "cas-bridge.xethub.hf.co",
     "cas-server.xethub.hf.co",
     "transfer.xethub.hf.co",
+    "us.aws.cdn.hf.co",
 }
 
 

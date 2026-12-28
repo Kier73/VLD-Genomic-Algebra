@@ -1,0 +1,51 @@
+name: Probe GitHub-pinned external model host
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "model_sources/embeddinggemma2.model_source.json"
+      - "src/vld_genomic_algebra/github_pointer.py"
+      - "scripts/probe_github_model_pointer.py"
+      - ".github/workflows/probe-github-model-pointer.yml"
+  pull_request:
+    paths:
+      - "model_sources/embeddinggemma2.model_source.json"
+      - "src/vld_genomic_algebra/github_pointer.py"
+      - "scripts/probe_github_model_pointer.py"
+      - ".github/workflows/probe-github-model-pointer.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Check out pinned FileVisor
+        uses: actions/checkout@v4
+        with:
+          repository: Kier73/FileVisor
+          ref: 4ba584f0a504047da5060d78b2908c874b0b08c4
+          path: external/FileVisor
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install bounded host-probe dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Fetch GitHub pointer and verify one byte from the external model host
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONPATH: ${{ github.workspace }}/external/FileVisor/src
+        run: |
+          python scripts/probe_github_model_pointer.py \
+            --repository "${GITHUB_REPOSITORY}" \
+            --pointer-path model_sources/embeddinggemma2.model_source.json \
+            --commit-sha "${GITHUB_SHA}"
