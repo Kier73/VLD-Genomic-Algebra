@@ -1,6 +1,10 @@
 name: Compile GitHub-pinned model pointer to GTN
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/compile-github-model-pointer.yml"
   workflow_dispatch:
     inputs:
       pointer_path:
