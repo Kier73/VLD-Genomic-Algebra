@@ -293,9 +293,9 @@
       "sha256": "6ca9ff32e48731b33ce2648538f6d4f6cefa0d0043bdc84f1dc6e25244df0c58"
     },
     {
-      "bytes": 16251,
+      "bytes": 16472,
       "path": "README.md",
-      "sha256": "d0095d90ae782d3401c88662213ed80c2d154f4e2d8ed9b16078ebb4bfc255f0"
+      "sha256": "b85154af60b4e1a072262f86e91cda7e0bb5887e20e01fcd1cda015a323c7b3f"
     },
     {
       "bytes": 9048,
@@ -468,9 +468,9 @@
       "sha256": "fc0b1d3de43d6871d9c36fa626f8b8607049980c0fbf14f6abd2bdc43215d407"
     },
     {
-      "bytes": 41724,
+      "bytes": 42791,
       "path": "src/vld_genomic_algebra/compiler.py",
-      "sha256": "a1f8139b425e5d84dbe4e9e8d850bdedabe3e71eb56c0824e2fdc9d33b9bbbe0"
+      "sha256": "eea23d50e8eab8279e4d8002cf5e3d19497d35f4ee6d696f2142ac804e7670c0"
     },
     {
       "bytes": 18443,
@@ -498,9 +498,9 @@
       "sha256": "fb500d572cf6049be892a82cf0ed8e02de08b295e8c42ebdeb8dc7328b2c435c"
     },
     {
-      "bytes": 11004,
+      "bytes": 12074,
       "path": "src/vld_genomic_algebra/remote_safetensors.py",
-      "sha256": "21daee587eea48850f854f0b31f89e9acff86f6f317584f634bbd3018d8b0a7d"
+      "sha256": "2234919087996c87fd25fc2debafc578578a4e51a7911f6c766833d703df56e1"
     },
     {
       "bytes": 42187,
@@ -548,9 +548,9 @@
       "sha256": "d920987e11327201c3785cc054f231940cb914bca1e5a577c28b2dfa6f0530d2"
     },
     {
-      "bytes": 7773,
+      "bytes": 9655,
       "path": "tests/test_remote_safetensors.py",
-      "sha256": "c682fb694584fd60b312fe9a4b7f24b0d81dea9e27f51ca61b804102dc759e39"
+      "sha256": "d623af30743ac2c6d2c5e359b513271565a2620e7d51aaa20c3ed85eccd1aafa"
     },
     {
       "bytes": 2044,
@@ -573,8 +573,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "9b7a04c1cdb0e7535409d8304ab78e6129dfaa7a677560f5fd40d0b0bfbc809d",
+  "manifest_sha256": "b93b6f0138b5cf3ab133a496ac3130d1e4cfe2b617d597d90320cb1ed1254b92",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 16620986
+  "total_bytes": 16625226
 }
