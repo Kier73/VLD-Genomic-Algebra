@@ -197,9 +197,13 @@ def compile_github_model_pointer_to_gtn(
         receipt_path=None,
         **compiler_options,
     )
+    resolved_locator = getattr(resolution, "final_locator", None)
+    if not isinstance(resolved_locator, str) or not resolved_locator:
+        final_parts = urlsplit(final_url)
+        resolved_locator = f"{final_parts.scheme}://{final_parts.netloc}{final_parts.path}"
     receipt["github_model_pointer"] = {
         **pointer,
-        "resolved_url": final_url,
+        "resolved_locator": resolved_locator,
         "declared_model_sha256_status": (
             "not_verified_partial_ingestion"
             if pointer["source"]["sha256"] else "not_provided"
