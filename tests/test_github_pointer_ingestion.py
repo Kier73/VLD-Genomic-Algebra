@@ -72,6 +72,15 @@ class GitHubModelPointerTests(unittest.TestCase):
         self.assertEqual(result["model"]["selected_tensor_names"],
                          ["language_model.embed_tokens.weight"])
 
+    def test_declared_model_sha256_is_preserved_as_unverified_claim(self):
+        pointer = pointer_payload()
+        pointer["source"]["sha256"] = "d" * 64
+        result = discover_github_model_pointer(
+            "example/model-index", "model_source.json", COMMIT,
+            fetch_file=lambda _: github_contents(pointer),
+        )
+        self.assertEqual(result["source"]["sha256"], "d" * 64)
+
     def test_pointer_rejects_unpinned_commit_unsafe_url_and_untrusted_host(self):
         with self.assertRaisesRegex(GitHubModelPointerError, "full Git commit"):
             discover_github_model_pointer(
