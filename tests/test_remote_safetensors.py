@@ -6,7 +6,9 @@ import unittest
 from pathlib import Path
 
 from filevisor.contracts import ResourceBudget, SourceChangedError
-from filevisor.http_range import HTTPResponse, RemoteHTTPSource
+from filevisor.http_range import (
+    HTTPResponse, RemoteHTTPSource, resolve_public_https_redirects,
+)
 
 from vld_genomic_algebra.compiler import compile_safetensors_to_gtn
 from vld_genomic_algebra.remote_safetensors import (
@@ -74,22 +76,36 @@ class MemoryHTTPTransport:
         return HTTPResponse(206, common, body)
 
 
-def make_source(payload, **transport_options):
+def public_dns(host, port, type=None):
+    import socket
+    return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("8.8.8.8", 443))]
+
+
+class MemoryRedirectTransport:
+    def __init__(self, *responses):
+        self.responses = list(responses)
+        self.calls = []
+
+    def request(self, method, url, headers, timeout, max_body_bytes):
+        self.calls.append((method, url))
+        if not self.responses:
+            raise AssertionError("Unexpected redirect-resolution request")
+        return self.responses.pop(0)
+
+
+def make_source(payload, *, url="https://models.example/model.safetensors",
+                allowed_hosts=None, **transport_options):
     transport = MemoryHTTPTransport(payload, **transport_options)
 
-    def resolver(host, port, type=None):
-        import socket
-        return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("8.8.8.8", 443))]
-
     source = RemoteHTTPSource(
-        "https://models.example/model.safetensors",
-        allowed_hosts={"models.example"},
+        url,
+        allowed_hosts=allowed_hosts or {"models.example"},
         budget=ResourceBudget(
             max_bytes=64, max_total_bytes=4096, max_requests=100,
             max_memory_bytes=64, timeout_seconds=5,
         ),
         transport=transport,
-        resolver=resolver,
+        resolver=public_dns,
     )
     return source, transport
 
@@ -104,6 +120,50 @@ def read_gtn_arena(path):
 
 
 class RemoteSafetensorsCompilerTests(unittest.TestCase):
+    def test_allowlisted_model_host_redirect_flows_into_gtn_translation(self):
+        payload, header_bytes, text_tensor_bytes = make_safetensors()
+        allowed_hosts = {"models.example", "cdn.models.example"}
+        redirect_transport = MemoryRedirectTransport(
+            HTTPResponse(302, {
+                "location": "https://cdn.models.example/object/model.safetensors?token=secret",
+            }, b""),
+            HTTPResponse(200, {
+                "content-length": str(len(payload)),
+                "etag": '"fixture-v1"',
+                "content-encoding": "identity",
+            }, b""),
+        )
+        resolution = resolve_public_https_redirects(
+            "https://models.example/org/model/resolve/abc/model.safetensors",
+            allowed_hosts=allowed_hosts,
+            transport=redirect_transport,
+            resolver=public_dns,
+        )
+        source, _ = make_source(
+            payload, url=resolution.final_url, allowed_hosts=allowed_hosts
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            receipt = compile_remote_safetensors_to_gtn(
+                source,
+                Path(directory) / "host-resolved.gtn",
+                scope="text",
+                selected_tensor_names=["language_model.proj.weight"],
+                source_resolution=resolution,
+                range_chunk_bytes=64,
+            )
+            self.assertEqual(receipt["source_resolution"]["requested_locator"],
+                             "https://models.example/org/model/resolve/abc/model.safetensors")
+            self.assertEqual(receipt["source_resolution"]["final_locator"],
+                             "https://cdn.models.example/object/model.safetensors")
+            self.assertEqual(len(receipt["source_resolution"]["redirect_chain"]), 1)
+            self.assertEqual(receipt["selected_tensor_names"], ["language_model.proj.weight"])
+            self.assertEqual(
+                receipt["remote_payload_bytes"], 8 + len(header_bytes) + text_tensor_bytes
+            )
+            self.assertNotIn("token=secret", json.dumps(receipt))
+            manifest, _ = read_gtn_arena(Path(directory) / "host-resolved.gtn")
+            self.assertEqual(manifest["tensor_count"], 1)
+
     def test_remote_text_scope_compiles_only_selected_tensor_ranges(self):
         payload, header_bytes, text_tensor_bytes = make_safetensors()
         source, transport = make_source(payload)

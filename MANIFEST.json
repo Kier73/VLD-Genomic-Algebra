@@ -10,7 +10,7 @@
     {
       "bytes": 1279,
       "path": ".github/workflows/ci.yml",
-      "sha256": "fac233440463a3af482457895ee50f2fa225133d72e8ca1ea4bd5ccdd64976d9"
+      "sha256": "f39d9510896bed34fbca563edaee037ceafa03b941c2c7ac1508fa61bc8cd792"
     },
     {
       "bytes": 566,
@@ -293,9 +293,9 @@
       "sha256": "6ca9ff32e48731b33ce2648538f6d4f6cefa0d0043bdc84f1dc6e25244df0c58"
     },
     {
-      "bytes": 16472,
+      "bytes": 17987,
       "path": "README.md",
-      "sha256": "b85154af60b4e1a072262f86e91cda7e0bb5887e20e01fcd1cda015a323c7b3f"
+      "sha256": "581354a7a6f5d0154d76b0d8533bd4a75c1a45a961767b2056864da872071039"
     },
     {
       "bytes": 9048,
@@ -498,9 +498,9 @@
       "sha256": "fb500d572cf6049be892a82cf0ed8e02de08b295e8c42ebdeb8dc7328b2c435c"
     },
     {
-      "bytes": 12074,
+      "bytes": 14184,
       "path": "src/vld_genomic_algebra/remote_safetensors.py",
-      "sha256": "2234919087996c87fd25fc2debafc578578a4e51a7911f6c766833d703df56e1"
+      "sha256": "788a2f1956d564a122612c36df15243470e2e06be5c3b3cb16b2c3c5872ae7b2"
     },
     {
       "bytes": 42187,
@@ -548,9 +548,9 @@
       "sha256": "d920987e11327201c3785cc054f231940cb914bca1e5a577c28b2dfa6f0530d2"
     },
     {
-      "bytes": 9655,
+      "bytes": 12385,
       "path": "tests/test_remote_safetensors.py",
-      "sha256": "d623af30743ac2c6d2c5e359b513271565a2620e7d51aaa20c3ed85eccd1aafa"
+      "sha256": "c2b6722c960c36867be358404c5028b3d2e202fb415e9f6ccf823489d2d19b5a"
     },
     {
       "bytes": 2044,
@@ -573,8 +573,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "b93b6f0138b5cf3ab133a496ac3130d1e4cfe2b617d597d90320cb1ed1254b92",
+  "manifest_sha256": "e984360a34107aea4938def74e3dbf4823d8b83f7d2965035c5e5bbfa3909326",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 16625226
+  "total_bytes": 16631581
 }

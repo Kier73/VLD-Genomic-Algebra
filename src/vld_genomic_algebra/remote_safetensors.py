@@ -72,6 +72,7 @@ def compile_remote_safetensors_to_gtn(
     profile: str = "hybrid_v1",
     scope: str = "text",
     selected_tensor_names: list[str] | None = None,
+    source_resolution: Any | None = None,
     export_acgt: bool = False,
     receipt_path: Path | None = None,
     range_chunk_bytes: int = 1 << 20,
@@ -106,6 +107,39 @@ def compile_remote_safetensors_to_gtn(
         raise RemoteSafetensorsError(
             "multi-range compilation requires a strong or weak source revision validator"
         )
+
+    resolution_record = None
+    if source_resolution is not None:
+        final_locator = getattr(source_resolution, "final_locator", None)
+        requested_locator = getattr(source_resolution, "requested_locator", None)
+        if not isinstance(final_locator, str) or final_locator != descriptor.locator:
+            raise RemoteSafetensorsError("resolved object locator does not match the range source")
+        if not isinstance(requested_locator, str):
+            raise RemoteSafetensorsError("source resolution is missing its requested locator")
+        resolved_size = getattr(source_resolution, "content_length", None)
+        if resolved_size is not None and resolved_size != descriptor.size:
+            raise RemoteSafetensorsError("resolved object size differs from the pinned range source")
+        resolved_etag = getattr(source_resolution, "etag", None)
+        if resolved_etag is not None and resolved_etag != descriptor.etag:
+            raise RemoteSafetensorsError("resolved object ETag differs from the pinned range source")
+        redirect_chain = getattr(source_resolution, "redirect_chain", None)
+        if not isinstance(redirect_chain, (list, tuple)):
+            raise RemoteSafetensorsError("source resolution has an invalid redirect chain")
+        safe_chain = []
+        for hop in redirect_chain:
+            if (not isinstance(hop, (list, tuple)) or len(hop) != 3
+                    or type(hop[0]) is not int
+                    or not isinstance(hop[1], str) or not isinstance(hop[2], str)):
+                raise RemoteSafetensorsError("source resolution contains a malformed redirect hop")
+            safe_chain.append([hop[0], hop[1], hop[2]])
+        resolution_record = {
+            "requested_locator": requested_locator,
+            "final_locator": final_locator,
+            "redirect_chain": safe_chain,
+            "status": int(getattr(source_resolution, "status", 0)),
+            "content_length": resolved_size,
+            "etag": resolved_etag,
+        }
 
     budget = getattr(source, "budget", None)
     if budget is not None:
@@ -248,6 +282,7 @@ def compile_remote_safetensors_to_gtn(
             "schema": "vld.genomic_algebra.remote_safetensors_receipt/1.0",
             "contains_float": False,
             "source": source_identity,
+            "source_resolution": resolution_record,
             "scope": scope,
             "profile": profile,
             "selected_tensor_count": len(selected),
