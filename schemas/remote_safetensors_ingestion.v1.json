@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vld.remote-safetensors-ingestion.v1",
+  "title": "Remote Safetensors to GenomicTensor ingestion",
+  "type": "object",
+  "operationId": "compile_remote_safetensors_to_gtn",
+  "description": "Composes FileVisor model-host resolution and revision-pinned bounded range reads with the VLD GenomicTensor v1.0 compiler. The 100-byte GTN policy may select the tensor allowlist; this operation performs the actual numeric tensor translation.",
+  "properties": {
+    "source": {
+      "type": "object",
+      "title": "FileVisor RemoteHTTPSource",
+      "description": "A source exposing describe() and read_range(start, length), with a strong or weak validator and explicit HTTPS host allowlist."
+    },
+    "output_path": {
+      "type": "string",
+      "description": "Destination path for the sealed GenomicTensor .gtn container."
+    },
+    "profile": {
+      "type": "string",
+      "enum": [
+        "hybrid_v1",
+        "q4_all",
+        "q8_high"
+      ],
+      "default": "hybrid_v1"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "all",
+        "text"
+      ],
+      "default": "text"
+    },
+    "selected_tensor_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Exact tensor names selected from the pinned Safetensors header. Only these tensor payload ranges are fetched."
+    },
+    "source_resolution": {
+      "type": "object",
+      "title": "FileVisor ResolvedRemoteURL",
+      "description": "Optional output of resolve_public_https_redirects. Its final safe locator, content length, and ETag must agree with the subsequently pinned range source."
+    },
+    "range_chunk_bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1048576
+    },
+    "max_header_bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16777216
+    },
+    "chunk_rows": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1024
+    },
+    "export_acgt": {
+      "type": "boolean",
+      "default": false
+    },
+    "receipt_path": {
+      "type": "string",
+      "description": "Optional source-bound conversion receipt path."
+    }
+  },
+  "required": [
+    "source",
+    "output_path"
+  ],
+  "additionalProperties": false,
+  "x-composition": {
+    "host_resolution": {
+      "operationId": "resolve_public_https_redirects",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "allowed_hosts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "max_redirects": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8,
+          "default": 4
+        },
+        "timeout_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 120
+        }
+      },
+      "required": [
+        "url",
+        "allowed_hosts"
+      ]
+    },
+    "range_source": {
+      "operationId": "RemoteHTTPSource",
+      "properties": {
+        "final_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "allowed_hosts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "budget": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "final_url",
+        "allowed_hosts"
+      ]
+    }
+  },
+  "x-invariants": [
+    "Every tensor payload read must return HTTP 206 with exact requested coordinates and byte length.",
+    "Every range must retain the discovered source identity and revision identifier.",
+    "Multi-range compilation requires a strong or weak revision validator.",
+    "Selected tensor names must exist in the pinned header and belong to the requested scope.",
+    "Tensor shape, dtype, and byte offsets must agree before conversion.",
+    "The output receipt binds the source revision, safe redirect locators, range digests, selected tensor names, compiler receipt, and output digest."
+  ],
+  "x-security": [
+    "Only explicit allowlisted HTTPS hosts on port 443 are admitted.",
+    "Every redirect hop must resolve to public IP addresses.",
+    "Remote model code and build scripts are never executed.",
+    "Signed URL query strings are not written to locators or receipts."
+  ],
+  "x-limitations": [
+    "One Safetensors shard per invocation.",
+    "No automatic repository shard-index orchestration yet.",
+    "No partial tensor-row compilation yet.",
+    "A directly accessible object must expose a strong or weak revision validator."
+  ]
+}
