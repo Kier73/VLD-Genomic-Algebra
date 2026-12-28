@@ -10,7 +10,7 @@
     {
       "bytes": 1379,
       "path": ".github/workflows/ci.yml",
-      "sha256": "7c98a5ff25d0fc9220ca273dd3b00d61f018ebc62b8e8588a42a7a233eef7de0"
+      "sha256": "58ec46c94eaec6ee3197c0d77ece6c6b6ca82ca12df2a4e7aee707550dec9298"
     },
     {
       "bytes": 566,
@@ -295,7 +295,7 @@
     {
       "bytes": 18721,
       "path": "README.md",
-      "sha256": "60de23cabd922b640694009f54e540d6ee95b1b7199d4a2e04f99ed98e27d0f8"
+      "sha256": "f66e3c8aa86e1c1c59537ac617f07fdc4cef621b764a67d2a330e845093e4939"
     },
     {
       "bytes": 9048,
@@ -460,7 +460,7 @@
     {
       "bytes": 4703,
       "path": "schemas/remote_safetensors_ingestion.v1.json",
-      "sha256": "2bf6f0adfeeb72df15bd5959ee849cd0ede179353bdcfd22570f8940481be343"
+      "sha256": "caac3bfe5f09a5a1f5ab7e41e775c74cc666a46a428ccc266e90630a9205b81e"
     },
     {
       "bytes": 1980,
@@ -560,7 +560,7 @@
     {
       "bytes": 3341,
       "path": "tools/update_manifest.py",
-      "sha256": "15dc5cd2e637c926f563ef970b031e551d1ef9550d7601eec9f81ff126b10c88"
+      "sha256": "c1c2e9276831a02384611ef13448ca9d5f4baf31258bd6aa65d37437ff7edf6a"
     },
     {
       "bytes": 2044,
@@ -583,7 +583,7 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "59f27eed7385b7b56a5f215f20be5fb55cf59e702de404c8a9ea79a762621909",
+  "manifest_sha256": "c47582cab703b334aa91d9db5054238151e5cb7d0753415b64851c641d1be9bc",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
   "total_bytes": 16640459
