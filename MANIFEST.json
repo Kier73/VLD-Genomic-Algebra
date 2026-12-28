@@ -553,9 +553,9 @@
       "sha256": "0ca3367c040f8f946a350e569095ace9800b6243a4849568701a8be7fccf7e7c"
     },
     {
-      "bytes": 16200,
+      "bytes": 16610,
       "path": "src/vld_genomic_algebra/integrity.py",
-      "sha256": "35072d58a24b98c1ee727bde15c10f55a468a6700e814157f0b952639807c2b9"
+      "sha256": "995c4d59055810e39b0f0020b203797bf40262db03ff028e5291779c5d4ccc46"
     },
     {
       "bytes": 4318,
@@ -658,8 +658,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "e5079d42e88200dda784b00b4b1ef4069841ecd1af120db935823ac2e10b5cd3",
+  "manifest_sha256": "9c36a019aa18dd53f4bca777a918f4c789b405a7e883e3b1ded7923bd8e83f80",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 16727064
+  "total_bytes": 16727474
 }
