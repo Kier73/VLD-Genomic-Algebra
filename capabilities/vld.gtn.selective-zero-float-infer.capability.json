@@ -1,0 +1,225 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "gtn_container_version": "1.0",
+    "platforms": [
+      "windows",
+      "linux",
+      "darwin"
+    ],
+    "python": ">=3.11.0,<4.0.0",
+    "zero_float_runtime": true
+  },
+  "dependencies": [
+    {
+      "identity": "vld.model-manifest.selective-acquire",
+      "version_constraint": ">=1.0.0,<2.0.0"
+    }
+  ],
+  "executable_artifacts": [
+    {
+      "entrypoint": "vld_genomic_algebra.experiment_a:capability_selective_gtn_infer",
+      "id": "selective_gtn_infer_entrypoint",
+      "kind": "python_callable",
+      "path": "src/vld_genomic_algebra/experiment_a.py",
+      "pythonpath": [
+        "src"
+      ],
+      "sha256": "92adcd74009a992ef12178420b4b0212ad9c42f226518456c53d3369eecadaa5"
+    },
+    {
+      "entrypoint": "vld_genomic_algebra.gtn_zero_float_ops",
+      "id": "gtn_zero_float_ops_module",
+      "kind": "python_module",
+      "path": "src/vld_genomic_algebra/gtn_zero_float_ops.py",
+      "pythonpath": [
+        "src"
+      ],
+      "sha256": "e5ec18c3421eab451715c392c7e40a28d2cbae141af4eca250d72bc1c0f5e9e6"
+    }
+  ],
+  "identity": "vld.gtn.selective-zero-float-infer",
+  "input_contract": {
+    "additional_properties": false,
+    "properties": {
+      "intention": {
+        "enum": [
+          "embed_tokens_subset",
+          "layer_block_projection",
+          "locus_slice_inference"
+        ],
+        "type": "string"
+      },
+      "layer_index": {
+        "maximum": 3,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "profile": {
+        "enum": [
+          "hybrid_v1",
+          "q4_all",
+          "q8_high"
+        ],
+        "type": "string"
+      },
+      "token_ids": {
+        "items": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "min_items": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "intention"
+    ],
+    "type": "object"
+  },
+  "intention": {
+    "domain": "zero-float-gtn-inference",
+    "goal": "Translate selectively acquired HTTP-206 model slices into sealed zero-float GTN1 containers and execute bit-exact Q16.16 host inference",
+    "operations": [
+      "selective_gtn_translation",
+      "zero_float_q16_inference",
+      "parity_certification"
+    ],
+    "tags": [
+      "gtn1",
+      "zero-float",
+      "q16.16",
+      "selective-inference",
+      "experiment-a",
+      "model-without-downloading"
+    ]
+  },
+  "invariants": [
+    {
+      "description": "Selective GTN execution matches full-model Q16.16 reference with 0 LSB drift",
+      "field": "parity_exact",
+      "id": "bit_exact_full_model_parity",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "description": "Maximum absolute Q16.16 difference against full model is 0",
+      "field": "max_abs_diff_q16",
+      "id": "zero_lsb_diff",
+      "op": "eq",
+      "value": 0
+    },
+    {
+      "description": "Bytes transferred are strictly less than 15% of total model size",
+      "field": "acquisition_ratio_ppm",
+      "id": "strictly_partial_bytes",
+      "op": "lt",
+      "value": 150000
+    },
+    {
+      "description": "Translated GTN1 container carries verified 64-hex Master Seal SHA-256",
+      "field": "gtn_sha256",
+      "id": "sealed_gtn_digest",
+      "op": "sha256_hex"
+    },
+    {
+      "description": "Execution output receipt contains zero floating-point tokens",
+      "field": "zero_float_verified",
+      "id": "zero_float_output",
+      "op": "eq",
+      "value": true
+    }
+  ],
+  "output_contract": {
+    "additional_properties": false,
+    "properties": {
+      "acquisition_ratio_ppm": {
+        "maximum": 150000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "bytes_fetched": {
+        "minimum": 1,
+        "type": "integer"
+      },
+      "full_get_requests": {
+        "maximum": 0,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "gtn_sha256": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "intention": {
+        "type": "string"
+      },
+      "max_abs_diff_q16": {
+        "maximum": 0,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "output_dim": {
+        "minimum": 1,
+        "type": "integer"
+      },
+      "output_sha256": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "parity_exact": {
+        "type": "boolean"
+      },
+      "total_model_bytes": {
+        "minimum": 1,
+        "type": "integer"
+      },
+      "zero_float_verified": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "zero_float_verified",
+      "intention",
+      "bytes_fetched",
+      "total_model_bytes",
+      "acquisition_ratio_ppm",
+      "full_get_requests",
+      "output_dim",
+      "output_sha256",
+      "max_abs_diff_q16",
+      "parity_exact",
+      "gtn_sha256"
+    ],
+    "type": "object"
+  },
+  "provenance": {
+    "author": "VLD Genomic-Algebra",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "f7bbfb2510f85f4f665692904e1fa151aadd9b0dfdb631f99b9e28e17d61aa2e",
+    "producer": "vld_genomic_algebra.capability_export",
+    "source_repository": "VLD Genomic-Algebra",
+    "source_revision": "7c27c9e15974cc9e4a0f8944c253c7c227980ff5"
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "max_bytes_transferred": 4194304,
+    "max_memory_bytes": 536870912,
+    "max_wall_seconds": 45,
+    "network_policy": "loopback_only",
+    "requires_gpu": false,
+    "requires_native_rust": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "VLD Genomic-Algebra",
+  "source_revision": "7c27c9e15974cc9e4a0f8944c253c7c227980ff5",
+  "verification_evidence": {
+    "failed_count": 0,
+    "native_parity_verified": true,
+    "passed": true,
+    "status": "verified",
+    "suite": "tests/test_model_info_protocol.py",
+    "zero_float_ast_audited": true
+  },
+  "version": "1.0.0"
+}

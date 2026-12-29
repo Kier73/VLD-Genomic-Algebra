@@ -1,0 +1,217 @@
+{
+  "compatibility": {
+    "delta_patch_format": "GTNP1",
+    "envelope_schema": "vl.capability-envelope.v1",
+    "platforms": [
+      "windows",
+      "linux",
+      "darwin"
+    ],
+    "python": ">=3.11.0,<4.0.0",
+    "zero_float_runtime": true
+  },
+  "dependencies": [
+    {
+      "identity": "vld.gtn.selective-zero-float-infer",
+      "version_constraint": ">=1.0.0,<2.0.0"
+    }
+  ],
+  "executable_artifacts": [
+    {
+      "entrypoint": "vld_genomic_algebra.experiment_a:capability_delta_patch_repair",
+      "id": "delta_patch_repair_entrypoint",
+      "kind": "python_callable",
+      "path": "src/vld_genomic_algebra/experiment_a.py",
+      "pythonpath": [
+        "src"
+      ],
+      "sha256": "92adcd74009a992ef12178420b4b0212ad9c42f226518456c53d3369eecadaa5"
+    },
+    {
+      "entrypoint": "vld_genomic_algebra.gtn_zero_float_ops",
+      "id": "gtn_zero_float_ops_module",
+      "kind": "python_module",
+      "path": "src/vld_genomic_algebra/gtn_zero_float_ops.py",
+      "pythonpath": [
+        "src"
+      ],
+      "sha256": "e5ec18c3421eab451715c392c7e40a28d2cbae141af4eca250d72bc1c0f5e9e6"
+    }
+  ],
+  "identity": "vld.gtn.delta-patch-repair",
+  "input_contract": {
+    "additional_properties": false,
+    "properties": {
+      "patch_kind": {
+        "enum": [
+          "low_rank_q16",
+          "sparse_q16"
+        ],
+        "type": "string"
+      },
+      "rank": {
+        "maximum": 32,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "region_name": {
+        "min_length": 1,
+        "type": "string"
+      },
+      "top_k": {
+        "maximum": 4096,
+        "minimum": 16,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "patch_kind"
+    ],
+    "type": "object"
+  },
+  "intention": {
+    "domain": "algebraic-delta-repair",
+    "goal": "Apply cryptographically sealed zero-float GTNP1 algebraic delta-repair patches to translated GTN slices to reduce L2 drift without re-downloading full weights",
+    "operations": [
+      "verify_gtnp1_delta_patch",
+      "apply_zero_float_delta_repair",
+      "measure_l2_drift_reduction"
+    ],
+    "tags": [
+      "gtnp1",
+      "delta-patch",
+      "zero-float",
+      "drift-repair",
+      "low-rank-q16",
+      "sparse-q16"
+    ]
+  },
+  "invariants": [
+    {
+      "description": "Repaired Q16.16 L2 error is strictly lower than unrepaired GTN L2 error",
+      "field": "l2_error_after_q16",
+      "id": "strict_l2_drift_reduction",
+      "op": "field_lt_field",
+      "other_field": "l2_error_before_q16"
+    },
+    {
+      "description": "Sealed GTNP1 delta patch is strictly smaller than raw full tensor weights",
+      "field": "patch_bytes",
+      "id": "compact_patch_footprint",
+      "op": "field_lt_field",
+      "other_field": "raw_tensor_bytes"
+    },
+    {
+      "description": "Delta patch digest is a verified 64-hex SHA-256",
+      "field": "patch_sha256",
+      "id": "patch_sha256_verified",
+      "op": "sha256_hex"
+    },
+    {
+      "description": "Delta repair receipt contains zero floating-point tokens",
+      "field": "zero_float_verified",
+      "id": "zero_float_repair_receipt",
+      "op": "eq",
+      "value": true
+    }
+  ],
+  "output_contract": {
+    "additional_properties": false,
+    "properties": {
+      "cosine_after_ppm": {
+        "type": "integer"
+      },
+      "cosine_before_ppm": {
+        "type": "integer"
+      },
+      "drift_reduced": {
+        "type": "boolean"
+      },
+      "l2_error_after_q16": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "l2_error_before_q16": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "l2_reduction_ppm": {
+        "minimum": 1,
+        "type": "integer"
+      },
+      "patch_bytes": {
+        "minimum": 128,
+        "type": "integer"
+      },
+      "patch_id": {
+        "type": "string"
+      },
+      "patch_kind": {
+        "enum": [
+          "low_rank_q16",
+          "sparse_q16"
+        ],
+        "type": "string"
+      },
+      "patch_sha256": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "raw_tensor_bytes": {
+        "minimum": 128,
+        "type": "integer"
+      },
+      "region_name": {
+        "type": "string"
+      },
+      "zero_float_verified": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "zero_float_verified",
+      "region_name",
+      "patch_id",
+      "patch_kind",
+      "patch_bytes",
+      "raw_tensor_bytes",
+      "patch_sha256",
+      "l2_error_before_q16",
+      "l2_error_after_q16",
+      "l2_reduction_ppm",
+      "cosine_before_ppm",
+      "cosine_after_ppm",
+      "drift_reduced"
+    ],
+    "type": "object"
+  },
+  "provenance": {
+    "author": "VLD Genomic-Algebra",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "1f817045eba608ec1fde71cf5d4922d7c763bd720f78ec7a48979fe58b34dd7c",
+    "producer": "vld_genomic_algebra.capability_export",
+    "source_repository": "VLD Genomic-Algebra",
+    "source_revision": "7c27c9e15974cc9e4a0f8944c253c7c227980ff5"
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "max_bytes_transferred": 4194304,
+    "max_memory_bytes": 536870912,
+    "max_wall_seconds": 45,
+    "network_policy": "loopback_only",
+    "requires_gpu": false,
+    "requires_native_rust": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "VLD Genomic-Algebra",
+  "source_revision": "7c27c9e15974cc9e4a0f8944c253c7c227980ff5",
+  "verification_evidence": {
+    "failed_count": 0,
+    "passed": true,
+    "seal_format": "GTNP1-SL2-Val5-SHA256",
+    "status": "verified",
+    "suite": "tests/test_model_info_protocol.py",
+    "zero_float_runtime_apply": true
+  },
+  "version": "1.0.0"
+}

@@ -1,0 +1,528 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vl.model-manifest.v1",
+  "title": "Virtual Layer Addressable Model-Information Manifest v1",
+  "description": "Zero-float, revision-pinned, content-addressed structural manifest for selective HTTP-206 acquisition, zero-float GTN translation/execution, and algebraic delta-patch repair without downloading full models.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "contains_float",
+    "model_id",
+    "model_version",
+    "format",
+    "artifact",
+    "precision",
+    "dependencies",
+    "regions",
+    "delta_patches",
+    "capability_routing",
+    "provenance"
+  ],
+  "properties": {
+    "schema": {
+      "const": "vl.model-manifest.v1"
+    },
+    "contains_float": {
+      "const": false
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "safetensors",
+        "gtn1"
+      ]
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "filename",
+        "total_bytes",
+        "revision_etag",
+        "revision_strength",
+        "artifact_sha256",
+        "header_offset",
+        "header_length",
+        "data_base"
+      ],
+      "properties": {
+        "filename": {
+          "type": "string",
+          "minLength": 1
+        },
+        "total_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "revision_etag": {
+          "type": "string",
+          "minLength": 2
+        },
+        "revision_strength": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "weak"
+          ]
+        },
+        "artifact_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "header_offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "header_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "data_base": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seed_primary": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seed_secondary": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "model_config": {
+          "type": "object"
+        }
+      }
+    },
+    "precision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_representation",
+        "gtn_profile",
+        "runtime_fixed_point",
+        "contains_float"
+      ],
+      "properties": {
+        "default_representation": {
+          "type": "string",
+          "enum": [
+            "bf16",
+            "fp32",
+            "fp16",
+            "gtn_q8",
+            "gtn_hybrid",
+            "gtn_q4",
+            "gtn_exact_q16"
+          ]
+        },
+        "gtn_profile": {
+          "type": "string",
+          "enum": [
+            "hybrid_v1",
+            "q4_all",
+            "q8_high"
+          ]
+        },
+        "runtime_fixed_point": {
+          "type": "string",
+          "const": "Q16.16"
+        },
+        "contains_float": {
+          "const": false
+        }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtime",
+        "codecs",
+        "luts_sha256"
+      ],
+      "properties": {
+        "runtime": {
+          "type": "string",
+          "minLength": 1
+        },
+        "codecs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "luts_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "offset",
+          "length",
+          "sha256",
+          "shape",
+          "dtype",
+          "representation",
+          "precision",
+          "dependencies"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "shape": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "dtype": {
+            "type": "string",
+            "minLength": 1
+          },
+          "representation": {
+            "type": "string",
+            "enum": [
+              "bf16",
+              "fp32",
+              "fp16",
+              "gtn_q8",
+              "gtn_hybrid",
+              "gtn_q4",
+              "gtn_exact_q16"
+            ]
+          },
+          "precision": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "storage_dtype",
+              "bits_per_param_x100"
+            ],
+            "properties": {
+              "storage_dtype": {
+                "type": "string",
+                "minLength": 1
+              },
+              "bits_per_param_x100": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "row_addressable": {
+            "type": "boolean"
+          },
+          "row_stride_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "row_sha256_index": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "gtn_locus": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "codec_id",
+              "codec",
+              "rows",
+              "cols",
+              "cols_padded",
+              "block_size",
+              "istar8_seal",
+              "val5_checksum",
+              "zono_radius_q16"
+            ],
+            "properties": {
+              "codec_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "codec": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rows": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cols": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cols_padded": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "block_size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "istar8_seal": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 8,
+                "maxItems": 8
+              },
+              "val5_checksum": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "sum_mod_5_12",
+                  "v5_guard"
+                ],
+                "properties": {
+                  "sum_mod_5_12": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "v5_guard": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "zono_radius_q16": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "absorbed_into": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "delta_patches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "patch_id",
+          "target_region",
+          "target_locus_sha256",
+          "patch_kind",
+          "rows",
+          "cols",
+          "rank_or_nnz",
+          "length",
+          "sha256",
+          "istar8_seal",
+          "val5_checksum"
+        ],
+        "properties": {
+          "patch_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_region": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_locus_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "patch_kind": {
+            "type": "string",
+            "enum": [
+              "low_rank_q16",
+              "sparse_q16"
+            ]
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "cols": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "rank_or_nnz": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "resource_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 128
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "istar8_seal": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 8,
+            "maxItems": 8
+          },
+          "val5_checksum": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sum_mod_5_12",
+              "v5_guard"
+            ],
+            "properties": {
+              "sum_mod_5_12": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "v5_guard": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "calibration_metrics": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "capability_routing": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "description",
+          "execution_mode",
+          "required_regions"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "execution_mode": {
+            "type": "string",
+            "enum": [
+              "embed_tokens_subset",
+              "layer_block_projection",
+              "locus_slice_inference"
+            ]
+          },
+          "required_regions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "supports_row_slicing": {
+            "type": "boolean"
+          },
+          "row_sliced_region": {
+            "type": "string"
+          },
+          "optional_delta_patches": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "parameter_overrides": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_uri",
+        "source_revision",
+        "created_by",
+        "canonicalization",
+        "manifest_sha256"
+      ],
+      "properties": {
+        "source_uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonicalization": {
+          "const": "rfc8785-sorted-compact-ascii"
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

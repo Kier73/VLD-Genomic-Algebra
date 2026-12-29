@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import List, Optional
 
 from .compiler import VALID_PROFILES, VALID_SCOPES, compile_safetensors_to_gtn
+from .experiment_a import run_experiment_a
 from .luts import generate_luts_json
 from .ribosome import GtnRibosome, bench_gtn, tamper_test_gtn, verify_gtn
 from .trimodal_tier2 import (
@@ -84,6 +85,15 @@ def main(argv: Optional[List[str]] = None) -> int:
     # gen-luts
     p_lut = sub.add_parser("gen-luts", help="Regenerate pinned zero-float integer LUTs")
     p_lut.add_argument("--out", type=Path, default=None)
+
+    # experiment-a
+    p_expa = sub.add_parser(
+        "experiment-a",
+        help="Run Experiment A: Model Without Downloading (HTTP-206 -> GTN -> Zero-Float)",
+    )
+    p_expa.add_argument("--real-gtn", type=Path, default=None)
+    p_expa.add_argument("--no-real-gtn", action="store_true")
+    p_expa.add_argument("--receipt", type=Path, default=None)
 
     args = parser.parse_args(argv)
 
@@ -184,6 +194,15 @@ def main(argv: Optional[List[str]] = None) -> int:
         d = generate_luts_json(args.out)
         print(json.dumps({"lut_sha256": d["lut_sha256"], "contains_float": False}, indent=2))
         return 0
+
+    if args.cmd == "experiment-a":
+        rec = run_experiment_a(
+            real_gtn_path=args.real_gtn,
+            include_real_gtn_track=not args.no_real_gtn,
+            receipt_path=args.receipt,
+        )
+        print(json.dumps(rec, indent=2, sort_keys=True, allow_nan=False))
+        return 0 if rec["passed"] else 1
 
     return 2
 

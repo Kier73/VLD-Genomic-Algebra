@@ -1,0 +1,225 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "filevisor_http206": true,
+    "model_manifest_schema": "vl.model-manifest.v1",
+    "platforms": [
+      "windows",
+      "linux",
+      "darwin"
+    ],
+    "python": ">=3.11.0,<4.0.0"
+  },
+  "dependencies": [],
+  "executable_artifacts": [
+    {
+      "entrypoint": "vld_genomic_algebra.experiment_a:capability_selective_acquire",
+      "id": "selective_acquire_entrypoint",
+      "kind": "python_callable",
+      "path": "src/vld_genomic_algebra/experiment_a.py",
+      "pythonpath": [
+        "src"
+      ],
+      "sha256": "92adcd74009a992ef12178420b4b0212ad9c42f226518456c53d3369eecadaa5"
+    },
+    {
+      "entrypoint": "vld_genomic_algebra.model_info_protocol",
+      "id": "model_info_protocol_module",
+      "kind": "python_module",
+      "path": "src/vld_genomic_algebra/model_info_protocol.py",
+      "pythonpath": [
+        "src"
+      ],
+      "sha256": "e0baa8be88fd8dcf5b750a02536fbfef30f37dd6123e155408cda804039e3fe8"
+    }
+  ],
+  "identity": "vld.model-manifest.selective-acquire",
+  "input_contract": {
+    "additional_properties": false,
+    "properties": {
+      "intention": {
+        "enum": [
+          "embed_tokens_subset",
+          "layer_block_projection",
+          "locus_slice_inference"
+        ],
+        "type": "string"
+      },
+      "layer_index": {
+        "maximum": 3,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "range_chunk_bytes": {
+        "maximum": 1048576,
+        "minimum": 1024,
+        "type": "integer"
+      },
+      "token_ids": {
+        "items": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "min_items": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "intention"
+    ],
+    "type": "object"
+  },
+  "intention": {
+    "domain": "model-information-protocol",
+    "goal": "Selectively acquire minimal model tensor or locus byte ranges over HTTP-206 with strong-ETag pinning without downloading the full model",
+    "operations": [
+      "fetch_model_manifest",
+      "plan_regions_for_intention",
+      "acquire_http_206_ranges"
+    ],
+    "tags": [
+      "model-manifest",
+      "http-206",
+      "strong-etag",
+      "filevisor",
+      "selective-acquisition",
+      "model-without-downloading"
+    ]
+  },
+  "invariants": [
+    {
+      "description": "Acquired bytes must be strictly less than total model bytes",
+      "field": "bytes_fetched",
+      "id": "strictly_partial_acquisition",
+      "op": "field_lt_field",
+      "other_field": "total_model_bytes"
+    },
+    {
+      "description": "Selective acquisition ratio stays strictly below 150,000 ppm (15%)",
+      "field": "acquisition_ratio_ppm",
+      "id": "sub_15_percent_transfer",
+      "op": "lt",
+      "value": 150000
+    },
+    {
+      "description": "Zero full-object HTTP 200 GET requests permitted",
+      "field": "full_get_requests",
+      "id": "zero_full_file_gets",
+      "op": "eq",
+      "value": 0
+    },
+    {
+      "description": "Manifest provenance digest is a verified 64-hex SHA-256",
+      "field": "manifest_sha256",
+      "id": "manifest_digest_hex64",
+      "op": "sha256_hex"
+    },
+    {
+      "description": "Receipt contains zero floating-point tokens",
+      "field": "zero_float_verified",
+      "id": "zero_float_receipt",
+      "op": "eq",
+      "value": true
+    }
+  ],
+  "output_contract": {
+    "additional_properties": false,
+    "properties": {
+      "acquisition_ratio_ppm": {
+        "maximum": 150000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "bytes_fetched": {
+        "minimum": 1,
+        "type": "integer"
+      },
+      "etag": {
+        "min_length": 2,
+        "type": "string"
+      },
+      "full_get_requests": {
+        "maximum": 0,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "intention": {
+        "type": "string"
+      },
+      "manifest_sha256": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "range_requests": {
+        "minimum": 1,
+        "type": "integer"
+      },
+      "resolved_regions": {
+        "items": {
+          "type": "string"
+        },
+        "min_items": 1,
+        "type": "array"
+      },
+      "total_model_bytes": {
+        "minimum": 1,
+        "type": "integer"
+      },
+      "verified_region_count": {
+        "minimum": 1,
+        "type": "integer"
+      },
+      "zero_float_verified": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "zero_float_verified",
+      "intention",
+      "manifest_sha256",
+      "etag",
+      "bytes_fetched",
+      "total_model_bytes",
+      "acquisition_ratio_ppm",
+      "range_requests",
+      "full_get_requests",
+      "verified_region_count",
+      "resolved_regions"
+    ],
+    "type": "object"
+  },
+  "provenance": {
+    "author": "VLD Genomic-Algebra",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "e8a72fa468cd8c68a665ff5024ac73bd8ddd2b31cef77e6cf618bd53db17d783",
+    "producer": "vld_genomic_algebra.capability_export",
+    "source_repository": "VLD Genomic-Algebra",
+    "source_revision": "7c27c9e15974cc9e4a0f8944c253c7c227980ff5"
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "max_bytes_transferred": 4194304,
+    "max_memory_bytes": 268435456,
+    "max_wall_seconds": 30,
+    "network_policy": "loopback_only",
+    "requires_gpu": false,
+    "requires_native_rust": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "VLD Genomic-Algebra",
+  "source_revision": "7c27c9e15974cc9e4a0f8944c253c7c227980ff5",
+  "verification_evidence": {
+    "adversarial_checks": [
+      "http_412_mid_transfer_etag_drift_refused",
+      "chunk_sha256_1bit_tamper_refused",
+      "http_200_full_object_fallback_refused",
+      "unrequested_byte_range_guard_refused"
+    ],
+    "failed_count": 0,
+    "passed": true,
+    "protocol_schema": "vl.model-manifest.v1",
+    "status": "verified",
+    "suite": "tests/test_model_info_protocol.py"
+  },
+  "version": "1.0.0"
+}
