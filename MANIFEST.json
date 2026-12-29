@@ -278,9 +278,9 @@
       "sha256": "c5966eec5a39115ef84622a8393d95a2d663d5adfb7ca39810ddf23f6a1bc6cb"
     },
     {
-      "bytes": 18421,
+      "bytes": 18651,
       "path": "native/gtn_codecs_v2_avx2.h",
-      "sha256": "6c250ff326c54daa904fa6ec0181401ccb1e5e56067fb8416729323317eff2c7"
+      "sha256": "32a8f44b15a6bf5660ef693801f9d8d4b6a6b36a064a0784e0a53d90975072c0"
     },
     {
       "bytes": 10543,
@@ -708,8 +708,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "9628dfb8bb54b10794fec61ba92da94a4e18420201e0c8966895e79d3ba06989",
+  "manifest_sha256": "4f8b4e911553f1536f7cf6b68d0f2ba6f8355d218d030e9ff0d0b5fb30cfc46f",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 16981881
+  "total_bytes": 16982111
 }

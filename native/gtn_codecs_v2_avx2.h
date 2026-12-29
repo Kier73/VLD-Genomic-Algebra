@@ -49,8 +49,18 @@ static inline int32_t gtn_load_i32_le(const uint8_t *p) {
     return (int32_t)u;
 }
 
+#ifndef GTN_ALIGNAS
+#if defined(_MSC_VER)
+#define GTN_ALIGNAS(n) __declspec(align(n))
+#elif defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
+#define GTN_ALIGNAS(n) _Alignas(n)
+#else
+#define GTN_ALIGNAS(n) __attribute__((aligned(n)))
+#endif
+#endif
+
 /* 2 KB L1-resident LUT for FWHT_TERNARY5 (256 x 8 bytes = 2048 bytes exact) */
-static int8_t gtn_t5_lut[256][8] __attribute__((aligned(64)));
+static GTN_ALIGNAS(64) int8_t gtn_t5_lut[256][8];
 static int gtn_t5_lut_ready = 0;
 
 static inline void gtn_init_ternary5_lut(void) {
@@ -403,7 +413,7 @@ static inline void gtn_gemv_ternary5_avx2_range(
             const uint8_t *p = gp + 4;
             const int16_t *xg = x16 + (g << 5);
 
-            int8_t wbuf[32] __attribute__((aligned(32)));
+            GTN_ALIGNAS(32) int8_t wbuf[32];
             memcpy(wbuf +  0, gtn_t5_lut[p[0]], 5);
             memcpy(wbuf +  5, gtn_t5_lut[p[1]], 5);
             memcpy(wbuf + 10, gtn_t5_lut[p[2]], 5);
