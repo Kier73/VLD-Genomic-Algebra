@@ -1,0 +1,171 @@
+name: Publish addressable zero-float GTN model release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Public prerelease tag for the addressable GTN model
+        required: true
+        default: eg2-text-hybrid-v1
+        type: string
+      max_total_bytes:
+        description: Maximum remote source bytes permitted during compilation
+        required: true
+        default: "2147483648"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-addressable-gtn-${{ inputs.release_tag }}
+  cancel-in-progress: false
+
+jobs:
+  publish-and-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Check out pinned FileVisor range-source implementation
+        uses: actions/checkout@v4
+        with:
+          repository: Kier73/FileVisor
+          ref: 4ba584f0a504047da5060d78b2908c874b0b08c4
+          path: external/FileVisor
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install VLD and pinned range-source dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+        env:
+          PYTHONPATH: ${{ github.workspace }}/external/FileVisor/src
+
+      - name: Compile the commit-pinned external model pointer into GTN1
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONPATH: ${{ github.workspace }}/external/FileVisor/src
+          MAX_TOTAL_BYTES: ${{ inputs.max_total_bytes }}
+        run: |
+          mkdir -p artifacts
+          python scripts/compile_github_model_pointer.py \
+            --repository "${GITHUB_REPOSITORY}" \
+            --pointer-path model_sources/embeddinggemma2.model_source.json \
+            --commit-sha "${GITHUB_SHA}" \
+            --output artifacts/eg2_text_hybrid_v1.gtn \
+            --receipt artifacts/eg2_text_hybrid_v1.compile-receipt.json \
+            --max-total-bytes "${MAX_TOTAL_BYTES}"
+
+      - name: Verify the compiled GTN1 container and all locus seals
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from vld_genomic_algebra.ribosome import verify_gtn
+          path = Path("artifacts/eg2_text_hybrid_v1.gtn")
+          result = verify_gtn(path, check_loci=True)
+          if not result.get("passed"):
+              raise SystemExit(f"GTN1 verification failed: {result}")
+          print(json.dumps({
+              "status": "verified",
+              "bytes": path.stat().st_size,
+              "sha256": result.get("sha256"),
+              "loci_checked": result.get("loci_checked"),
+          }, sort_keys=True))
+          PY
+
+      - name: Publish the GTN asset as a GitHub prerelease
+        uses: softprops/action-gh-release@v2
+        with:
+          token: ${{ github.token }}
+          tag_name: ${{ inputs.release_tag }}
+          name: EmbeddingGemma-2 text — hybrid GTN1
+          prerelease: true
+          draft: false
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          body: |
+            Addressable zero-float GTN1 compilation from the commit-pinned
+            Hugging Face model pointer in this repository.
+
+            The release manifest is generated only after probing the published
+            asset's actual CDN ETag and Content-Length. Selective HTTP-206
+            inference is then executed against the public release URL.
+          files: |
+            artifacts/eg2_text_hybrid_v1.gtn
+            artifacts/eg2_text_hybrid_v1.compile-receipt.json
+
+      - name: Probe the published asset and seal vl.model-manifest.v1
+        env:
+          PYTHONPATH: ${{ github.workspace }}/external/FileVisor/src
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          python scripts/build_release_model_manifest.py \
+            --gtn artifacts/eg2_text_hybrid_v1.gtn \
+            --asset-url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}/eg2_text_hybrid_v1.gtn" \
+            --output artifacts/eg2_text_hybrid_v1.model-manifest.json
+
+      - name: Publish the sealed addressable model manifest
+        uses: softprops/action-gh-release@v2
+        with:
+          token: ${{ github.token }}
+          tag_name: ${{ inputs.release_tag }}
+          prerelease: true
+          draft: false
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          files: artifacts/eg2_text_hybrid_v1.model-manifest.json
+
+      - name: Execute one live remote Q16.16 layer projection over HTTP-206
+        env:
+          PYTHONPATH: ${{ github.workspace }}/external/FileVisor/src
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          python scripts/probe_live_release_inference.py \
+            --release-base-url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}" \
+            --model-asset /eg2_text_hybrid_v1.gtn \
+            --manifest-asset /eg2_text_hybrid_v1.model-manifest.json \
+            --layer-index 0 \
+            --max-total-bytes 8388608 \
+            --max-ratio-ppm 10000 \
+            --output receipts/live-remote-inference.json
+
+      - name: Dual-audit the live remote inference receipt
+        run: |
+          python verifiers/audit_receipts.py receipts/live-remote-inference.json
+          node verifiers/audit_receipts.mjs receipts/live-remote-inference.json
+
+      - name: Publish the dual-audited remote inference receipt
+        uses: softprops/action-gh-release@v2
+        with:
+          token: ${{ github.token }}
+          tag_name: ${{ inputs.release_tag }}
+          prerelease: true
+          draft: false
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          files: receipts/live-remote-inference.json
+
+      - name: Preserve model, manifest, and receipts as workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: addressable-gtn-release-${{ github.run_id }}
+          path: |
+            artifacts/eg2_text_hybrid_v1.gtn
+            artifacts/eg2_text_hybrid_v1.compile-receipt.json
+            artifacts/eg2_text_hybrid_v1.model-manifest.json
+            receipts/live-remote-inference.json
+          if-no-files-found: error
+          retention-days: 30
