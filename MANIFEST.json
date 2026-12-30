@@ -688,9 +688,9 @@
       "sha256": "317b3dc17290e4c141633b8371eb06a5b0a391e101f96d88ff3e2e6f63e812ef"
     },
     {
-      "bytes": 29331,
+      "bytes": 29763,
       "path": "tests/test_model_info_protocol.py",
-      "sha256": "5efd9be04a8333aba2b1e40e9b02ab745eee586796844ce85726db1e3a437fd2"
+      "sha256": "4bda9c3f7d0d3cba3684736cbda3b4fdc9e3235aa122e866c10544e73fc32f33"
     },
     {
       "bytes": 13667,
@@ -723,8 +723,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "aa3fd2a3de65d7af93eeef3d71df541b19a895b265f8abf30cad5621a9d88c12",
+  "manifest_sha256": "1ac5442bf7c11041fcc7415c4d6a30c1911b1b17a50dd558ceadbc6d2403b69a",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 17011898
+  "total_bytes": 17012330
 }
