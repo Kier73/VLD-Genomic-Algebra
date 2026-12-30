@@ -193,7 +193,9 @@
       "parity_exact",
       "gtn_sha256"
     ],
-    "type": "object"
+    "type": "object",
+    "schema": "vl.contract.v1",
+    "media_type": "application/json"
   },
   "provenance": {
     "author": "VLD Genomic-Algebra",
