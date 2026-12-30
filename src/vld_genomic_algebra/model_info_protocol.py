@@ -30,7 +30,7 @@ from dataclasses import dataclass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Self
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 import numpy as np
 
@@ -1549,11 +1549,15 @@ class SelectiveModelClient:
         max_total_bytes: int = 32 << 20,
         max_requests: int = 4096,
         timeout_seconds: float = 15.0,
+        allowed_redirect_hosts: set[str] | None = None,
+        max_redirects: int = 5,
     ) -> None:
         if (base_url is None) == (range_source is None):
             raise ValueError("Provide exactly one of base_url or range_source")
         if type(range_chunk_bytes) is not int or range_chunk_bytes < 1:
             raise ValueError("range_chunk_bytes must be a positive integer")
+        if type(max_redirects) is not int or max_redirects < 0:
+            raise ValueError("max_redirects must be a non-negative integer")
         self.base_url = base_url.rstrip("/") if base_url else None
         self.range_source = range_source
         self.require_strong_etag = bool(require_strong_etag)
@@ -1561,6 +1565,21 @@ class SelectiveModelClient:
         self.max_total_bytes = int(max_total_bytes)
         self.max_requests = int(max_requests)
         self.timeout_seconds = float(timeout_seconds)
+        origin_host = urlsplit(self.base_url).hostname.lower() if self.base_url else None
+        if allowed_redirect_hosts is None:
+            self.allowed_redirect_hosts = (
+                {"release-assets.githubusercontent.com"}
+                if origin_host == "github.com"
+                else set()
+            )
+        else:
+            if not isinstance(allowed_redirect_hosts, set) or any(
+                not isinstance(host, str) or not host.strip()
+                for host in allowed_redirect_hosts
+            ):
+                raise ValueError("allowed_redirect_hosts must be a set of non-empty hostnames")
+            self.allowed_redirect_hosts = {host.lower().rstrip(".") for host in allowed_redirect_hosts}
+        self.max_redirects = max_redirects
 
         self.request_count: int = 0
         self.range_request_count: int = 0
@@ -1579,38 +1598,86 @@ class SelectiveModelClient:
     ) -> tuple[int, dict[str, str], bytes]:
         if self.base_url is None:
             raise ProtocolIntegrityError("HTTP request called without base_url")
-        if self.request_count >= self.max_requests:
-            raise ProtocolIntegrityError("Request budget exhausted")
-        self.request_count += 1
-
-        parsed = urlsplit(self.base_url)
-        scheme = parsed.scheme.lower()
-        host = parsed.hostname
-        if scheme not in ("http", "https") or not host:
+        if method not in ("GET", "HEAD"):
+            raise ProtocolIntegrityError(f"Unsupported HTTP method {method!r}")
+        initial = urlsplit(self.base_url)
+        if initial.scheme.lower() not in ("http", "https") or not initial.hostname:
             raise ProtocolIntegrityError(f"Unsupported base_url: {self.base_url!r}")
-        port = parsed.port or (443 if scheme == "https" else 80)
-        full_path = (parsed.path.rstrip("/") + path) if parsed.path else path
+        origin_host = initial.hostname.lower()
+        current_url = self.base_url.rstrip("/") + path
+        seen_urls: set[str] = set()
 
-        conn: http.client.HTTPConnection
-        if scheme == "https":
-            conn = http.client.HTTPSConnection(host, port, timeout=self.timeout_seconds)
-        else:
-            conn = http.client.HTTPConnection(host, port, timeout=self.timeout_seconds)
-        try:
-            req_headers = {
-                "User-Agent": "VLD-ModelProtocol/1.0",
-                "Accept": "*/*",
-                "Accept-Encoding": "identity",
-            }
-            if headers:
-                req_headers.update(headers)
-            conn.request(method, full_path, headers=req_headers)
-            resp = conn.getresponse()
-            body = b"" if method == "HEAD" else resp.read(self.max_total_bytes + 1)
-            resp_headers = {str(k).lower(): str(v).strip() for k, v in resp.getheaders()}
-            return int(resp.status), resp_headers, body
-        finally:
-            conn.close()
+        for redirect_count in range(self.max_redirects + 1):
+            if current_url in seen_urls:
+                raise ProtocolIntegrityError("HTTP redirect loop detected")
+            seen_urls.add(current_url)
+            if self.request_count >= self.max_requests:
+                raise ProtocolIntegrityError("Request budget exhausted")
+            self.request_count += 1
+
+            parsed = urlsplit(current_url)
+            scheme = parsed.scheme.lower()
+            host = (parsed.hostname or "").lower()
+            if scheme not in ("http", "https") or not host:
+                raise ProtocolIntegrityError(f"Unsupported request URL: {current_url!r}")
+            if parsed.username is not None or parsed.password is not None or parsed.fragment:
+                raise ProtocolIntegrityError("Credential-bearing or fragment-bearing request URL refused")
+            port = parsed.port or (443 if scheme == "https" else 80)
+            full_path = parsed.path or "/"
+            if parsed.query:
+                full_path += "?" + parsed.query
+
+            conn: http.client.HTTPConnection
+            if scheme == "https":
+                conn = http.client.HTTPSConnection(host, port, timeout=self.timeout_seconds)
+            else:
+                conn = http.client.HTTPConnection(host, port, timeout=self.timeout_seconds)
+            try:
+                req_headers = {
+                    "User-Agent": "VLD-ModelProtocol/1.0",
+                    "Accept": "*/*",
+                    "Accept-Encoding": "identity",
+                }
+                if headers:
+                    req_headers.update(headers)
+                if host != origin_host:
+                    for sensitive in ("authorization", "cookie", "proxy-authorization"):
+                        req_headers.pop(sensitive, None)
+                        req_headers.pop(sensitive.title(), None)
+                conn.request(method, full_path, headers=req_headers)
+                resp = conn.getresponse()
+                status = int(resp.status)
+                resp_headers = {str(k).lower(): str(v).strip() for k, v in resp.getheaders()}
+                if status in (301, 302, 303, 307, 308):
+                    location = resp_headers.get("location")
+                    if not location:
+                        raise ProtocolIntegrityError("HTTP redirect omitted Location")
+                    if redirect_count >= self.max_redirects:
+                        raise ProtocolIntegrityError("HTTP redirect limit exceeded")
+                    target = urljoin(current_url, location)
+                    target_parts = urlsplit(target)
+                    target_host = (target_parts.hostname or "").lower()
+                    if (
+                        target_parts.scheme.lower() != "https"
+                        or not target_host
+                        or target_parts.username is not None
+                        or target_parts.password is not None
+                        or target_parts.fragment
+                        or target_parts.port not in (None, 443)
+                    ):
+                        raise ProtocolIntegrityError("Redirect target must be credential-free HTTPS on port 443")
+                    if target_host != origin_host and target_host not in self.allowed_redirect_hosts:
+                        raise ProtocolIntegrityError(
+                            f"Redirect host {target_host!r} is not allowlisted"
+                        )
+                    current_url = target
+                    continue
+                body = b"" if method == "HEAD" else resp.read(self.max_total_bytes + 1)
+                return status, resp_headers, body
+            finally:
+                conn.close()
+
+        raise ProtocolIntegrityError("HTTP redirect limit exceeded")
 
     def fetch_manifest(self, path: str = "/manifest.json") -> dict[str, Any]:
         """Retrieve and strictly validate vl.model-manifest.v1 from the remote server."""

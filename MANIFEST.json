@@ -140,7 +140,7 @@
     {
       "bytes": 5991,
       "path": "capabilities/vld.model-manifest.selective-acquire.capability.json",
-      "sha256": "8e3e33e98cd64f62ea6bf1802fa89d5c9cf67f283839a1660bb9cd658dbd53da"
+      "sha256": "c9618756cebba396d6e56cdc7172bffb0c4489ec22d1641ffa05468a7b58532b"
     },
     {
       "bytes": 2677,
@@ -603,9 +603,9 @@
       "sha256": "fb500d572cf6049be892a82cf0ed8e02de08b295e8c42ebdeb8dc7328b2c435c"
     },
     {
-      "bytes": 101665,
+      "bytes": 105498,
       "path": "src/vld_genomic_algebra/model_info_protocol.py",
-      "sha256": "e0baa8be88fd8dcf5b750a02536fbfef30f37dd6123e155408cda804039e3fe8"
+      "sha256": "83049fe98d99d3b028a6847faf5773fde84e8ac0d48d0269da4edef2ca6da40d"
     },
     {
       "bytes": 17768,
@@ -673,9 +673,9 @@
       "sha256": "317b3dc17290e4c141633b8371eb06a5b0a391e101f96d88ff3e2e6f63e812ef"
     },
     {
-      "bytes": 26322,
+      "bytes": 29331,
       "path": "tests/test_model_info_protocol.py",
-      "sha256": "f103270751cd1fa3f7bc8f75c1448b9bc39b6b6873c82f691a263e6a8f4423fb"
+      "sha256": "5efd9be04a8333aba2b1e40e9b02ab745eee586796844ce85726db1e3a437fd2"
     },
     {
       "bytes": 13667,
@@ -708,8 +708,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "4f8b4e911553f1536f7cf6b68d0f2ba6f8355d218d030e9ff0d0b5fb30cfc46f",
+  "manifest_sha256": "eeba01a3dbdb4ae1f529dd1fe7a79ab669c28406676a535c8eb6ca4d6d586a2f",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 16982111
+  "total_bytes": 16988953
 }

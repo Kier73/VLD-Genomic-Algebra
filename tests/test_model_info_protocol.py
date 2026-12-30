@@ -591,3 +591,90 @@ def test_exported_capability_envelopes_14_fields_hashes_and_entrypoints():
         check=True,
     )
     assert "[AUDIT PASS]" in p_js.stdout
+
+
+# ---------------------------------------------------------------------------
+# GitHub Release redirect handling: preserve Range/If-Match, pin the CDN host
+# ---------------------------------------------------------------------------
+def test_selective_client_follows_allowlisted_github_release_redirect(monkeypatch):
+    import vld_genomic_algebra.model_info_protocol as protocol
+
+    calls = []
+    responses = [
+        type("Response", (), {
+            "status": 302,
+            "getheaders": lambda self: [("Location", "https://release-assets.githubusercontent.com/assets/model.gtn?token=opaque")],
+            "read": lambda self, limit=-1: b"",
+        })(),
+        type("Response", (), {
+            "status": 206,
+            "getheaders": lambda self: [("ETag", '"asset-revision"'), ("Content-Range", "bytes 0-3/4")],
+            "read": lambda self, limit=-1: b"GTN1",
+        })(),
+    ]
+
+    class FakeConnection:
+        def __init__(self, host, port, timeout):
+            self.host = host
+            self.port = port
+
+        def request(self, method, path, headers):
+            calls.append((self.host, self.port, method, path, dict(headers)))
+
+        def getresponse(self):
+            return responses.pop(0)
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(protocol.http.client, "HTTPSConnection", FakeConnection)
+    client = SelectiveModelClient(
+        base_url="https://github.com/Kier73/VLD-Genomic-Algebra/releases/download/v1",
+        max_requests=4,
+    )
+    status, headers, body = client._http_request("GET", "/model.gtn", {"Range": "bytes=0-3"})
+
+    assert status == 206
+    assert headers["etag"] == '"asset-revision"'
+    assert body == b"GTN1"
+    assert [call[0] for call in calls] == [
+        "github.com",
+        "release-assets.githubusercontent.com",
+    ]
+    assert calls[0][3] == "/Kier73/VLD-Genomic-Algebra/releases/download/v1/model.gtn"
+    assert calls[1][3] == "/assets/model.gtn?token=opaque"
+    assert calls[1][4]["Range"] == "bytes=0-3"
+    assert client.request_count == 2
+
+
+def test_selective_client_rejects_unallowlisted_release_redirect(monkeypatch):
+    import vld_genomic_algebra.model_info_protocol as protocol
+
+    class FakeResponse:
+        status = 302
+
+        def getheaders(self):
+            return [("Location", "https://attacker.example/model.gtn")]
+
+        def read(self, limit=-1):
+            return b""
+
+    class FakeConnection:
+        def __init__(self, host, port, timeout):
+            pass
+
+        def request(self, method, path, headers):
+            pass
+
+        def getresponse(self):
+            return FakeResponse()
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(protocol.http.client, "HTTPSConnection", FakeConnection)
+    client = SelectiveModelClient(
+        base_url="https://github.com/Kier73/VLD-Genomic-Algebra/releases/download/v1"
+    )
+    with pytest.raises(ModelProtocolError, match="not allowlisted"):
+        client._http_request("HEAD", "/model.gtn")

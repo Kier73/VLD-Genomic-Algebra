@@ -30,7 +30,7 @@
       "pythonpath": [
         "src"
       ],
-      "sha256": "e0baa8be88fd8dcf5b750a02536fbfef30f37dd6123e155408cda804039e3fe8"
+      "sha256": "83049fe98d99d3b028a6847faf5773fde84e8ac0d48d0269da4edef2ca6da40d"
     }
   ],
   "identity": "vld.model-manifest.selective-acquire",
@@ -191,7 +191,7 @@
   "provenance": {
     "author": "VLD Genomic-Algebra",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "e8a72fa468cd8c68a665ff5024ac73bd8ddd2b31cef77e6cf618bd53db17d783",
+    "envelope_sha256": "4afa80ec49b1bf148babd34dfa704ac6af9aae24a42d3474f7caf5eb46be28f3",
     "producer": "vld_genomic_algebra.capability_export",
     "source_repository": "VLD Genomic-Algebra",
     "source_revision": "7c27c9e15974cc9e4a0f8944c253c7c227980ff5"
