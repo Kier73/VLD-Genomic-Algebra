@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from vld_genomic_algebra.github_release import (
     GitHubReleaseAssetError,
@@ -17,6 +17,31 @@ from vld_genomic_algebra.model_info_protocol import is_strong_etag
 
 
 ALLOWED_FINAL_HOSTS = {"release-assets.githubusercontent.com"}
+ALLOWED_REDIRECT_HOSTS = {"github.com", *ALLOWED_FINAL_HOSTS}
+
+
+class _BoundedReleaseRedirectHandler(HTTPRedirectHandler):
+    def __init__(self, max_redirects: int = 5) -> None:
+        super().__init__()
+        self.max_redirects = max_redirects
+        self.redirect_count = 0
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if self.redirect_count >= self.max_redirects:
+            raise GitHubReleaseAssetError("GitHub Release redirect limit exceeded")
+        target = urlsplit(newurl)
+        target_host = (target.hostname or "").lower()
+        if (
+            target.scheme.lower() != "https"
+            or target_host not in ALLOWED_REDIRECT_HOSTS
+            or target.username is not None
+            or target.password is not None
+            or target.fragment
+            or target.port not in (None, 443)
+        ):
+            raise GitHubReleaseAssetError("Release redirect target is not on the HTTPS GitHub allowlist")
+        self.redirect_count += 1
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def probe_release_asset(asset_url: str, *, timeout_seconds: int = 30) -> tuple[str, int, str]:
@@ -44,7 +69,8 @@ def probe_release_asset(asset_url: str, *, timeout_seconds: int = 30) -> tuple[s
         method="HEAD",
     )
     try:
-        with urlopen(request, timeout=timeout_seconds) as response:
+        opener = build_opener(_BoundedReleaseRedirectHandler(max_redirects=5))
+        with opener.open(request, timeout=timeout_seconds) as response:
             final = urlsplit(response.geturl())
             final_host = (final.hostname or "").lower()
             if (
