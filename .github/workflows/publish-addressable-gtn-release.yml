@@ -22,13 +22,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish-and-probe:
+  publish-model:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    outputs:
+      release_base_url: ${{ steps.release-url.outputs.base_url }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+
+      - name: Validate release tag input
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          if [[ ! "${RELEASE_TAG}" =~ ^[A-Za-z0-9._-]{1,64}$ ]]; then
+            echo "Release tag must contain only ASCII letters, digits, dot, underscore, or hyphen."
+            exit 1
+          fi
 
       - name: Check out pinned FileVisor range-source implementation
         uses: actions/checkout@v4
@@ -41,10 +52,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
 
       - name: Install VLD and pinned range-source dependencies
         run: |
@@ -101,8 +108,8 @@ jobs:
             Hugging Face model pointer in this repository.
 
             The release manifest is generated only after probing the published
-            asset's actual CDN ETag and Content-Length. Selective HTTP-206
-            inference is then executed against the public release URL.
+            asset's actual CDN ETag and Content-Length. A separate, clean runner
+            then performs selective HTTP-206 inference with no local model weights.
           files: |
             artifacts/eg2_text_hybrid_v1.gtn
             artifacts/eg2_text_hybrid_v1.compile-receipt.json
@@ -128,13 +135,52 @@ jobs:
           fail_on_unmatched_files: true
           files: artifacts/eg2_text_hybrid_v1.model-manifest.json
 
-      - name: Execute one live remote Q16.16 layer projection over HTTP-206
+      - name: Export public release URL for the clean inference runner
+        id: release-url
         env:
-          PYTHONPATH: ${{ github.workspace }}/external/FileVisor/src
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
+          echo "base_url=https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}" >> "${GITHUB_OUTPUT}"
+
+  remote-inference:
+    needs: publish-model
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Check out pinned FileVisor range-source implementation
+        uses: actions/checkout@v4
+        with:
+          repository: Kier73/FileVisor
+          ref: 4ba584f0a504047da5060d78b2908c874b0b08c4
+          path: external/FileVisor
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install VLD and pinned range-source dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+        env:
+          PYTHONPATH: ${{ github.workspace }}/external/FileVisor/src
+
+      - name: Execute remote Q16.16 inference with no local model weights
+        env:
+          PYTHONPATH: ${{ github.workspace }}/external/FileVisor/src
+          RELEASE_BASE_URL: ${{ needs.publish-model.outputs.release_base_url }}
+        run: |
           python scripts/probe_live_release_inference.py \
-            --release-base-url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}" \
+            --release-base-url "${RELEASE_BASE_URL}" \
             --model-asset /eg2_text_hybrid_v1.gtn \
             --manifest-asset /eg2_text_hybrid_v1.model-manifest.json \
             --layer-index 0 \
@@ -158,14 +204,10 @@ jobs:
           fail_on_unmatched_files: true
           files: receipts/live-remote-inference.json
 
-      - name: Preserve model, manifest, and receipts as workflow artifacts
+      - name: Preserve the inference receipt as a workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: addressable-gtn-release-${{ github.run_id }}
-          path: |
-            artifacts/eg2_text_hybrid_v1.gtn
-            artifacts/eg2_text_hybrid_v1.compile-receipt.json
-            artifacts/eg2_text_hybrid_v1.model-manifest.json
-            receipts/live-remote-inference.json
+          name: addressable-gtn-live-inference-${{ github.run_id }}
+          path: receipts/live-remote-inference.json
           if-no-files-found: error
           retention-days: 30
