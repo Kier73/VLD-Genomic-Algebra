@@ -75,7 +75,9 @@
     "required": [
       "intention"
     ],
-    "type": "object"
+    "type": "object",
+    "schema": "vl.contract.v1",
+    "media_type": "application/json"
   },
   "intention": {
     "domain": "zero-float-gtn-inference",
