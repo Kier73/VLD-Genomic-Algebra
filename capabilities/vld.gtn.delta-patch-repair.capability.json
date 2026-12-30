@@ -185,7 +185,9 @@
       "cosine_after_ppm",
       "drift_reduced"
     ],
-    "type": "object"
+    "type": "object",
+    "schema": "vl.contract.v1",
+    "media_type": "application/json"
   },
   "provenance": {
     "author": "VLD Genomic-Algebra",
