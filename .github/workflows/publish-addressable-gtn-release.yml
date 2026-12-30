@@ -81,8 +81,8 @@ jobs:
           print(json.dumps({
               "status": "verified",
               "bytes": path.stat().st_size,
-              "sha256": result.get("sha256"),
-              "loci_checked": result.get("loci_checked"),
+              "sha256": result.get("master_sha256"),
+              "loci_checked": result.get("loci_count"),
           }, sort_keys=True))
           PY
 
