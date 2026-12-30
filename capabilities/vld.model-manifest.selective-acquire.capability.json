@@ -188,7 +188,9 @@
       "verified_region_count",
       "resolved_regions"
     ],
-    "type": "object"
+    "type": "object",
+    "schema": "vl.contract.v1",
+    "media_type": "application/json"
   },
   "provenance": {
     "author": "VLD Genomic-Algebra",
