@@ -23,9 +23,9 @@
       "sha256": "be49ad82e0422bf70e6c700b68efeb5b75e88c357fba4b4e9f8d6a71d3d18817"
     },
     {
-      "bytes": 6449,
+      "bytes": 7763,
       "path": ".github/workflows/publish-addressable-gtn-release.yml",
-      "sha256": "2b468b17133dd3a672c5f2c94ca8e9893a59e64f658da8e8a04fc3e56e4a76fb"
+      "sha256": "d35eef2634d9e3b0bc86be04068526b344e4e14c98a7857419c987bd2a3c0130"
     },
     {
       "bytes": 566,
@@ -723,8 +723,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "1ac5442bf7c11041fcc7415c4d6a30c1911b1b17a50dd558ceadbc6d2403b69a",
+  "manifest_sha256": "05e3c775131e8413ea13c9aa137e41e2bb14d688ba0fa27a7fc6b298a06e6ca2",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 17012330
+  "total_bytes": 17013644
 }
