@@ -173,6 +173,50 @@ class GitHubReleaseIngestionTests(unittest.TestCase):
             self.assertEqual(stored["github_release_asset"]["asset_id"], 202)
 
 
+
+    def test_release_model_manifest_uses_observed_strong_cdn_etag(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            safetensors = root / "source.safetensors"
+            gtn = root / "model.gtn"
+            create_experiment_a_safetensors_model(
+                safetensors,
+                vocab_size=128,
+                d_model=32,
+                ffn_dim=64,
+                num_layers=1,
+                embed_proj_dim=32,
+            )
+            compile_safetensors_to_gtn(safetensors, gtn, profile="hybrid_v1", scope="all")
+            asset_url = (
+                "https://github.com/Kier73/VLD-Genomic-Algebra/releases/"
+                "download/test-tag/eg2_text_hybrid_v1.gtn"
+            )
+            manifest = build_release_model_manifest(
+                gtn,
+                asset_url=asset_url,
+                asset_etag='"github-cdn-strong-etag"',
+                asset_size=gtn.stat().st_size,
+            )
+
+            self.assertEqual(manifest["provenance"]["source_uri"], asset_url)
+            self.assertEqual(manifest["artifact"]["revision_etag"], '"github-cdn-strong-etag"')
+            self.assertEqual(manifest["artifact"]["revision_strength"], "strong")
+            self.assertTrue(manifest["artifact"]["artifact_sha256"])
+            self.assertEqual(
+                manifest["provenance"]["manifest_sha256"],
+                compute_manifest_sha256(manifest),
+            )
+            self.assertEqual(validate_model_manifest(manifest), manifest)
+
+            with self.assertRaisesRegex(GitHubReleaseAssetError, "strong ETag"):
+                build_release_model_manifest(
+                    gtn,
+                    asset_url=asset_url,
+                    asset_etag='W/"weak"',
+                    asset_size=gtn.stat().st_size,
+                )
+
 if __name__ == "__main__":
     unittest.main()
 
