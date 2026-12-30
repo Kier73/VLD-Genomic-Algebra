@@ -8,6 +8,7 @@ import re
 import socket
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -231,6 +232,12 @@ def test_live_http206_adversarial_guards_412_tamper_200_weak_and_unrequested(tmp
                 intention="layer_block_projection",
                 params={"layer_index": 0},
             )
+        # The threaded loopback server records its audit entry immediately after
+        # writing the 412 response. Wait briefly for that server-side record rather
+        # than racing the handler thread after the client has received the response.
+        deadline = time.monotonic() + 1.0
+        while not any(e["status"] == 412 for e in srv.audit_log) and time.monotonic() < deadline:
+            time.sleep(0.001)
         assert any(e["status"] == 412 for e in srv.audit_log)
         srv._mutate_etag_after_gets = None
         srv.mutate_etag(manifest["artifact"]["revision_etag"])

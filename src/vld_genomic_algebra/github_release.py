@@ -149,6 +149,66 @@ def discover_github_release_asset(
     )
 
 
+
+def build_release_model_manifest(
+    gtn_path: Path,
+    *,
+    asset_url: str,
+    asset_etag: str,
+    asset_size: int,
+    model_id: str = "google-embeddinggemma2-text",
+    model_version: str = "1.0.0",
+) -> dict[str, Any]:
+    """Build a signed model manifest pinned to the *observed* public Release asset ETag.
+
+    The GTN file's SHA-256 remains the content identity. The HTTP ETag is a separate
+    revision validator and must come from a live HEAD of the published asset; deriving
+    it from the local file digest would incorrectly assume the host's validator format.
+    """
+    from .model_info_protocol import (
+        build_manifest_from_gtn,
+        compute_manifest_sha256,
+        is_strong_etag,
+        validate_model_manifest,
+    )
+
+    if not isinstance(asset_url, str) or len(asset_url) > 4096:
+        raise GitHubReleaseAssetError("asset_url must be a bounded HTTPS GitHub Release URL")
+    parsed = urlsplit(asset_url)
+    if (
+        parsed.scheme != "https"
+        or parsed.hostname != "github.com"
+        or parsed.username is not None
+        or parsed.password is not None
+        or parsed.port not in (None, 443)
+        or parsed.query
+        or parsed.fragment
+        or "/releases/download/" not in parsed.path
+    ):
+        raise GitHubReleaseAssetError(
+            "asset_url must be a credential-free HTTPS github.com /releases/download/ URL"
+        )
+    if not is_strong_etag(asset_etag):
+        raise GitHubReleaseAssetError("published asset must expose a strong ETag")
+    if type(asset_size) is not int or asset_size < 1:
+        raise GitHubReleaseAssetError("asset_size must be a positive integer")
+
+    path = Path(gtn_path)
+    if not path.is_file() or path.stat().st_size != asset_size:
+        raise GitHubReleaseAssetError("local GTN size differs from the published Release asset")
+
+    manifest = build_manifest_from_gtn(
+        path,
+        model_id=model_id,
+        model_version=model_version,
+        source_uri=asset_url,
+    )
+    manifest["artifact"]["revision_etag"] = asset_etag
+    manifest["artifact"]["revision_strength"] = "strong"
+    manifest["provenance"]["manifest_sha256"] = "0" * 64
+    manifest["provenance"]["manifest_sha256"] = compute_manifest_sha256(manifest)
+    return validate_model_manifest(manifest)
+
 def compile_github_release_asset_to_gtn(
     repository: str,
     tag: str,
