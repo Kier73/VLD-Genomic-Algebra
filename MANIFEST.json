@@ -140,7 +140,7 @@
     {
       "bytes": 5991,
       "path": "capabilities/vld.model-manifest.selective-acquire.capability.json",
-      "sha256": "8e3e33e98cd64f62ea6bf1802fa89d5c9cf67f283839a1660bb9cd658dbd53da"
+      "sha256": "c9618756cebba396d6e56cdc7172bffb0c4489ec22d1641ffa05468a7b58532b"
     },
     {
       "bytes": 2677,
@@ -708,7 +708,7 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "74abb90cdd380ab03eb1065c6dcdb39a330efd26742754094b4665f1e5111d98",
+  "manifest_sha256": "eeba01a3dbdb4ae1f529dd1fe7a79ab669c28406676a535c8eb6ca4d6d586a2f",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
   "total_bytes": 16988953
