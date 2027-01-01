@@ -33,16 +33,6 @@
       "sha256": "09d03ec9f696185035456232ab44631846fad0cb7f56788a94a39152f7594bfc"
     },
     {
-      "bytes": 1063,
-      "path": "LICENSE",
-      "sha256": "9a05cf22448bc765a227a90064abcdab21c2e5a9422437a1be12cb7d83f43602"
-    },
-    {
-      "bytes": 19177,
-      "path": "README.md",
-      "sha256": "a9915007708cd2f41f5de42ac1d408df59aae91a4b09ca799ca4215f6ed2db29"
-    },
-    {
       "bytes": 42961,
       "path": "apps_script/EG2_vDNA_Ribosome.gs",
       "sha256": "6a9b6338e78fd1b93f6ce5edb457fc44f80045e8f962beaa224bee3351fe08d6"
@@ -133,19 +123,19 @@
       "sha256": "4a8a0fae5f0f870e4c21d54b7700dca11c2be1639c6d89a5f3924d9705b6d45c"
     },
     {
-      "bytes": 5663,
+      "bytes": 4832,
       "path": "capabilities/vld.gtn.delta-patch-repair.capability.json",
-      "sha256": "800fecfd7006324ad96410c54ee54f5db04b80194f24064b08f954a9fc7c5366"
+      "sha256": "f8e5befbc8eddf0b47e43f1250d131a856594cb25bad146d0ad6f345c02db0a2"
     },
     {
-      "bytes": 5852,
+      "bytes": 4724,
       "path": "capabilities/vld.gtn.selective-zero-float-infer.capability.json",
-      "sha256": "7b7bce35ae52ffbda1f3f36af223fca7d928f628e413b93c53d712c6e06bea58"
+      "sha256": "517099660dc8fe925493e9f44589cf687b9b0d5332f0eeb48c41428f05e8a031"
     },
     {
-      "bytes": 5991,
+      "bytes": 4872,
       "path": "capabilities/vld.model-manifest.selective-acquire.capability.json",
-      "sha256": "c9618756cebba396d6e56cdc7172bffb0c4489ec22d1641ffa05468a7b58532b"
+      "sha256": "4c90777f5da12e270287d8cd5b217463cd3d849aea6a36b0077c6f0a994d4fcc"
     },
     {
       "bytes": 2677,
@@ -156,11 +146,6 @@
       "bytes": 3350,
       "path": "docs/GITHUB_RELEASE_INGESTION.md",
       "sha256": "5b60053158980632007c17f3af86acf2a7e8c43eaab141ba95253bc47750f40d"
-    },
-    {
-      "bytes": 4235,
-      "path": "docs/UPGRADE_GUIDE_v1.1.md",
-      "sha256": "0225703de7d2c0f56710058629db8eb6ab8e60b84981bd7c6cb569db5b08abeb"
     },
     {
       "bytes": 2029197,
@@ -181,6 +166,11 @@
       "bytes": 3159,
       "path": "docs/reports/GITHUB_MODEL_POINTER_GTN_BUILD_52217325523.md",
       "sha256": "892fd2a518519b31bbe30071dc9538d85532c16d948046256028acd1da258645"
+    },
+    {
+      "bytes": 4235,
+      "path": "docs/UPGRADE_GUIDE_v1.1.md",
+      "sha256": "0225703de7d2c0f56710058629db8eb6ab8e60b84981bd7c6cb569db5b08abeb"
     },
     {
       "bytes": 14962,
@@ -233,29 +223,24 @@
       "sha256": "dfa72a0a1930684aed438a66d25ef58b4eefb9891ce82d16f27eb1e45518aa5b"
     },
     {
-      "bytes": 15768,
-      "path": "lean4/VLDGenomicAlgebra.lean",
-      "sha256": "a07f6fe5ef76947e1df09e7c034ec2140e7af820742c4b91e51618d4cf71261d"
-    },
-    {
       "bytes": 30214,
       "path": "lean4/verify_genomic_algebra_laws.py",
       "sha256": "a47a981ad315eea32c6d67fe262121a74d453a4d2c6d95894fd0bf57c63a1eea"
     },
     {
+      "bytes": 15768,
+      "path": "lean4/VLDGenomicAlgebra.lean",
+      "sha256": "a07f6fe5ef76947e1df09e7c034ec2140e7af820742c4b91e51618d4cf71261d"
+    },
+    {
+      "bytes": 1063,
+      "path": "LICENSE",
+      "sha256": "9a05cf22448bc765a227a90064abcdab21c2e5a9422437a1be12cb7d83f43602"
+    },
+    {
       "bytes": 472,
       "path": "model_sources/embeddinggemma2.model_source.json",
       "sha256": "c6ac657350bb4a236db0df4d5872f9028ab1aba88bdbbf45d791fe8770a5de5f"
-    },
-    {
-      "bytes": 1298,
-      "path": "native/Makefile",
-      "sha256": "b790f29b871afc8d5590d8ebd14e5d31857eff9f73946e548543af16b393c1af"
-    },
-    {
-      "bytes": 3584,
-      "path": "native/README.md",
-      "sha256": "42c8409a44cfaa1dfa0a42149b21453a877f4e3a6cedc36c0b871e603bf1e856"
     },
     {
       "bytes": 5246,
@@ -278,14 +263,14 @@
       "sha256": "19909c62ee131c79061db809aec09b95d962a9b01bebf3c62d7c2df2c9a011ab"
     },
     {
-      "bytes": 38603,
-      "path": "native/gtn_codecs.h",
-      "sha256": "c5966eec5a39115ef84622a8393d95a2d663d5adfb7ca39810ddf23f6a1bc6cb"
-    },
-    {
       "bytes": 18651,
       "path": "native/gtn_codecs_v2_avx2.h",
       "sha256": "32a8f44b15a6bf5660ef693801f9d8d4b6a6b36a064a0784e0a53d90975072c0"
+    },
+    {
+      "bytes": 38603,
+      "path": "native/gtn_codecs.h",
+      "sha256": "c5966eec5a39115ef84622a8393d95a2d663d5adfb7ca39810ddf23f6a1bc6cb"
     },
     {
       "bytes": 10543,
@@ -333,9 +318,19 @@
       "sha256": "369d7e4f455eae934bf703b9f18961badcd08471387bedab3adf1a823b9c77e3"
     },
     {
+      "bytes": 1298,
+      "path": "native/Makefile",
+      "sha256": "b790f29b871afc8d5590d8ebd14e5d31857eff9f73946e548543af16b393c1af"
+    },
+    {
       "bytes": 6702,
       "path": "native/native_parity_receipt.json",
       "sha256": "08915a94a23f66729a0215aa605eedd14b4388aec21c4bc9a1e1ba06a639d4ec"
+    },
+    {
+      "bytes": 3584,
+      "path": "native/README.md",
+      "sha256": "42c8409a44cfaa1dfa0a42149b21453a877f4e3a6cedc36c0b871e603bf1e856"
     },
     {
       "bytes": 10479,
@@ -346,6 +341,11 @@
       "bytes": 1071,
       "path": "pyproject.toml",
       "sha256": "6ca9ff32e48731b33ce2648538f6d4f6cefa0d0043bdc84f1dc6e25244df0c58"
+    },
+    {
+      "bytes": 19177,
+      "path": "README.md",
+      "sha256": "a9915007708cd2f41f5de42ac1d408df59aae91a4b09ca799ca4215f6ed2db29"
     },
     {
       "bytes": 9048,
@@ -723,8 +723,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "05e3c775131e8413ea13c9aa137e41e2bb14d688ba0fa27a7fc6b298a06e6ca2",
+  "manifest_sha256": "d3642bf5a7bc495ed453bb6c6fa7af963446aaae7836d9e5ead7c9b95fc45db3",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 17013644
+  "total_bytes": 17010566
 }

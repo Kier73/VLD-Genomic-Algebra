@@ -8,7 +8,10 @@
       "darwin"
     ],
     "python": ">=3.11.0,<4.0.0",
-    "zero_float_runtime": true
+    "zero_float_runtime": true,
+    "protocol_version": "vl.capability-envelope.v1",
+    "python_min": "3.11.0",
+    "zero_float_wire": true
   },
   "dependencies": [
     {
@@ -40,44 +43,18 @@
   ],
   "identity": "vld.gtn.selective-zero-float-infer",
   "input_contract": {
-    "additional_properties": false,
-    "properties": {
-      "intention": {
-        "enum": [
-          "embed_tokens_subset",
-          "layer_block_projection",
-          "locus_slice_inference"
-        ],
-        "type": "string"
-      },
-      "layer_index": {
-        "maximum": 3,
-        "minimum": 0,
-        "type": "integer"
-      },
-      "profile": {
-        "enum": [
-          "hybrid_v1",
-          "q4_all",
-          "q8_high"
-        ],
-        "type": "string"
-      },
-      "token_ids": {
-        "items": {
-          "minimum": 0,
-          "type": "integer"
-        },
-        "min_items": 1,
-        "type": "array"
-      }
-    },
-    "required": [
+    "schema": "vl.contract.v1",
+    "media_type": "application/json",
+    "required_fields": [
       "intention"
     ],
-    "type": "object",
-    "schema": "vl.contract.v1",
-    "media_type": "application/json"
+    "field_types": {
+      "intention": "str",
+      "layer_index": "int",
+      "profile": "str",
+      "token_ids": "list"
+    },
+    "required_invariants": []
   },
   "intention": {
     "domain": "zero-float-gtn-inference",
@@ -97,113 +74,54 @@
     ]
   },
   "invariants": [
-    {
-      "description": "Selective GTN execution matches full-model Q16.16 reference with 0 LSB drift",
-      "field": "parity_exact",
-      "id": "bit_exact_full_model_parity",
-      "op": "eq",
-      "value": true
-    },
-    {
-      "description": "Maximum absolute Q16.16 difference against full model is 0",
-      "field": "max_abs_diff_q16",
-      "id": "zero_lsb_diff",
-      "op": "eq",
-      "value": 0
-    },
-    {
-      "description": "Bytes transferred are strictly less than 15% of total model size",
-      "field": "acquisition_ratio_ppm",
-      "id": "strictly_partial_bytes",
-      "op": "lt",
-      "value": 150000
-    },
-    {
-      "description": "Translated GTN1 container carries verified 64-hex Master Seal SHA-256",
-      "field": "gtn_sha256",
-      "id": "sealed_gtn_digest",
-      "op": "sha256_hex"
-    },
-    {
-      "description": "Execution output receipt contains zero floating-point tokens",
-      "field": "zero_float_verified",
-      "id": "zero_float_output",
-      "op": "eq",
-      "value": true
-    }
+    "bit_exact_full_model_parity",
+    "sealed_gtn_digest",
+    "strictly_partial_bytes",
+    "zero_float_output",
+    "zero_lsb_diff"
   ],
   "output_contract": {
-    "additional_properties": false,
-    "properties": {
-      "acquisition_ratio_ppm": {
-        "maximum": 150000,
-        "minimum": 1,
-        "type": "integer"
-      },
-      "bytes_fetched": {
-        "minimum": 1,
-        "type": "integer"
-      },
-      "full_get_requests": {
-        "maximum": 0,
-        "minimum": 0,
-        "type": "integer"
-      },
-      "gtn_sha256": {
-        "pattern": "^[0-9a-f]{64}$",
-        "type": "string"
-      },
-      "intention": {
-        "type": "string"
-      },
-      "max_abs_diff_q16": {
-        "maximum": 0,
-        "minimum": 0,
-        "type": "integer"
-      },
-      "output_dim": {
-        "minimum": 1,
-        "type": "integer"
-      },
-      "output_sha256": {
-        "pattern": "^[0-9a-f]{64}$",
-        "type": "string"
-      },
-      "parity_exact": {
-        "type": "boolean"
-      },
-      "total_model_bytes": {
-        "minimum": 1,
-        "type": "integer"
-      },
-      "zero_float_verified": {
-        "type": "boolean"
-      }
-    },
-    "required": [
-      "zero_float_verified",
-      "intention",
-      "bytes_fetched",
-      "total_model_bytes",
+    "schema": "vl.contract.v1",
+    "media_type": "application/json",
+    "provided_fields": [
       "acquisition_ratio_ppm",
+      "bytes_fetched",
       "full_get_requests",
+      "gtn_sha256",
+      "intention",
+      "max_abs_diff_q16",
       "output_dim",
       "output_sha256",
-      "max_abs_diff_q16",
       "parity_exact",
-      "gtn_sha256"
+      "total_model_bytes",
+      "zero_float_verified"
     ],
-    "type": "object",
-    "schema": "vl.contract.v1",
-    "media_type": "application/json"
+    "field_types": {
+      "acquisition_ratio_ppm": "int",
+      "bytes_fetched": "int",
+      "full_get_requests": "int",
+      "gtn_sha256": "str",
+      "intention": "str",
+      "max_abs_diff_q16": "int",
+      "output_dim": "int",
+      "output_sha256": "str",
+      "parity_exact": "bool",
+      "total_model_bytes": "int",
+      "zero_float_verified": "bool"
+    },
+    "guaranteed_invariants": []
   },
   "provenance": {
     "author": "VLD Genomic-Algebra",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "7c971b90815abf0b8d16e83743e809d6ab7fc1f2bf3c938aed4938a1f53b29f3",
+    "envelope_sha256": "ad84bd229bac5d574cfe49be82b3db148a9c4890af940cb39061244b2c50b6bd",
     "producer": "vld_genomic_algebra.capability_export",
     "source_repository": "VLD Genomic-Algebra",
-    "source_revision": "7c27c9e15974cc9e4a0f8944c253c7c227980ff5"
+    "source_revision": "7c27c9e15974cc9e4a0f8944c253c7c227980ff5",
+    "created_by": "VLD Genomic-Algebra",
+    "lineage_kind": "atomic_peer",
+    "parent_capabilities": [],
+    "supersedes": null
   },
   "resource_requirements": {
     "deterministic": true,
@@ -212,7 +130,11 @@
     "max_wall_seconds": 45,
     "network_policy": "loopback_only",
     "requires_gpu": false,
-    "requires_native_rust": false
+    "requires_native_rust": false,
+    "max_memory_mb": 512,
+    "max_time_ms": 45000,
+    "network_required": true,
+    "external_packages": []
   },
   "schema": "vl.capability-envelope.v1",
   "source_repository": "VLD Genomic-Algebra",
@@ -221,9 +143,19 @@
     "failed_count": 0,
     "native_parity_verified": true,
     "passed": true,
-    "status": "verified",
+    "status": "VERIFIED",
     "suite": "tests/test_model_info_protocol.py",
-    "zero_float_ast_audited": true
+    "zero_float_ast_audited": true,
+    "verifier": "GitHub Actions VLD Genomic-Algebra CI",
+    "workflow": "VLD Genomic-Algebra CI",
+    "workflow_run_id": 52679924480,
+    "source_revision": "70b31dd2237ac9de508deb8b3e3b9ac0eb8b43e2",
+    "result": "success",
+    "checks_passed": 1,
+    "test_vectors": [
+      "tests/test_model_info_protocol.py"
+    ],
+    "evidence_digest": "4cdc6f51f2c5497d7bd469ff4bdc827e9d834025544f9ebc00fbc3576f73a6f6"
   },
   "version": "1.0.0"
 }
