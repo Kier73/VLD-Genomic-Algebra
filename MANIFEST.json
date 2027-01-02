@@ -1,6 +1,6 @@
 {
   "contains_float": false,
-  "file_count": 144,
+  "file_count": 146,
   "files": [
     {
       "bytes": 113,
@@ -38,9 +38,9 @@
       "sha256": "9a05cf22448bc765a227a90064abcdab21c2e5a9422437a1be12cb7d83f43602"
     },
     {
-      "bytes": 19177,
+      "bytes": 7587,
       "path": "README.md",
-      "sha256": "a9915007708cd2f41f5de42ac1d408df59aae91a4b09ca799ca4215f6ed2db29"
+      "sha256": "67a060d963995cbde306ee5db5c99407acf007fdb80eab30a91e245e73da3550"
     },
     {
       "bytes": 42961,
@@ -156,6 +156,16 @@
       "bytes": 3350,
       "path": "docs/GITHUB_RELEASE_INGESTION.md",
       "sha256": "5b60053158980632007c17f3af86acf2a7e8c43eaab141ba95253bc47750f40d"
+    },
+    {
+      "bytes": 3958,
+      "path": "docs/STATUS.md",
+      "sha256": "b9227ff546fe92df0d4ba2f372d97b199c08f9aff7117cc05cc48d5e7c125ee9"
+    },
+    {
+      "bytes": 4879,
+      "path": "docs/THEORY.md",
+      "sha256": "f769fe49a39524eaaa68aec80fb1802b8e8aafa0c12786bae2b45f38b84636fc"
     },
     {
       "bytes": 4235,
@@ -723,8 +733,8 @@
       "sha256": "f36119c809233c00269beba1d3dd7c60ad4b69fb8924cf6459963e2f57e4fc5b"
     }
   ],
-  "manifest_sha256": "2f0c3cb2b0d56eb9d5f00f8e4760e7c1edc079d6bf37c2340a8b28c695fdc6de",
+  "manifest_sha256": "dae2c34e9db3aac1095656e8f78b79ccd2b8dbb91320428dca2c5fc1a760249a",
   "max_file_bytes": 5483330,
   "schema": "vld.genomic_algebra.repo_manifest/1.0",
-  "total_bytes": 17010967
+  "total_bytes": 17008214
 }
