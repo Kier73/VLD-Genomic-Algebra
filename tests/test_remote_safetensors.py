@@ -1,14 +1,28 @@
 import hashlib
 import json
+import os
 import re
 import struct
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
+_WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
+for _cand in (
+    Path(os.environ["FILEVISOR_SRC_DIR"]) if os.environ.get("FILEVISOR_SRC_DIR") else None,
+    _WORKSPACE_ROOT / "FileVisor-main" / "src",
+    _WORKSPACE_ROOT / "FileVisor" / "src",
+):
+    if _cand is not None and _cand.is_dir() and str(_cand) not in sys.path:
+        sys.path.insert(0, str(_cand))
+        break
+
 from filevisor.contracts import ResourceBudget, SourceChangedError
 from filevisor.http_range import (
-    HTTPResponse, RemoteHTTPSource, resolve_public_https_redirects,
+    HTTPResponse,
+    RemoteHTTPSource,
+    resolve_public_https_redirects,
 )
 
 from vld_genomic_algebra.compiler import compile_safetensors_to_gtn
@@ -262,23 +276,21 @@ class RemoteSafetensorsCompilerTests(unittest.TestCase):
     def test_unknown_tensor_allowlist_is_refused_before_weight_reads(self):
         payload, header_bytes, _ = make_safetensors()
         source, transport = make_source(payload)
-        with tempfile.TemporaryDirectory() as directory:
-            with self.assertRaises(RemoteSafetensorsError):
-                compile_remote_safetensors_to_gtn(
-                    source, Path(directory) / "unknown.gtn", scope="all",
-                    selected_tensor_names=["missing.weight"], range_chunk_bytes=64,
-                )
+        with tempfile.TemporaryDirectory() as directory, self.assertRaises(RemoteSafetensorsError):
+            compile_remote_safetensors_to_gtn(
+                source, Path(directory) / "unknown.gtn", scope="all",
+                selected_tensor_names=["missing.weight"], range_chunk_bytes=64,
+            )
         data_start = 8 + len(header_bytes)
         self.assertFalse(any(end >= data_start for _, end in transport.ranges))
 
     def test_unknown_revision_validator_is_refused_before_payload_reads(self):
         payload, _, _ = make_safetensors()
         source, transport = make_source(payload, etag=None)
-        with tempfile.TemporaryDirectory() as directory:
-            with self.assertRaises(RemoteSafetensorsError):
-                compile_remote_safetensors_to_gtn(
-                    source, Path(directory) / "refused.gtn", range_chunk_bytes=64
-                )
+        with tempfile.TemporaryDirectory() as directory, self.assertRaises(RemoteSafetensorsError):
+            compile_remote_safetensors_to_gtn(
+                source, Path(directory) / "refused.gtn", range_chunk_bytes=64
+            )
         self.assertEqual(transport.get_count, 0)
 
     def test_source_revision_drift_aborts_translation(self):
